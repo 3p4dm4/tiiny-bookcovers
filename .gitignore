@@ -11,6 +11,14 @@ legacy/**/*.jpeg
 # Dati di lavoro: PDF dei libri, testo estratto, immagini grezze, copertine impaginate
 data/
 
+# Python caches (python rule)
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
 # Editor / SO
 .DS_Store
 *.swp

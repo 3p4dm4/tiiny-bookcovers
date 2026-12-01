@@ -1,51 +1,54 @@
-# tiiny_covers — copertina da un libro
+# tiiny_covers — book covers from a book, all on Tiiny
 
-App per rifare, dato un libro, il percorso che ha funzionato il 1–2/12/2026 per
-«Cenere e sole»: ricerca sul genere → idee da più modelli → prompt a emblema →
-immagini sul Tiiny → copertine impaginate da confrontare (affiancate + miniatura 160 px).
+Given a book (PDF, subtitle, blurb, constraints), produce **composed book covers to compare**: contact
+sheet, 160-px thumbnail proof, static gallery. It is the workflow that worked for *Cenere e sole*
+(1–2 Dec 2026, kept in `legacy/`) turned into software. Every model call — text, vision, image — runs on
+the **Tiiny Pocket**; the laptop only orchestrates, verifies and composes.
 
-Modelli: GLM `cloud/glm-5.4` (autorizzato da the owner per questo compito) e locali
-`qwen3.8-27b-mtp`, `halogen-flashnext` con ragionamento alto. Tutto via gateway `:4000`.
-Immagini: `Tongyi-MAI/Z-Image-Turbo` sul Tiiny Pocket (`tiiny run image`).
+## Status
 
-## Stato
-
-**DISCOVER.** Materiale di partenza importato intatto in `legacy/sdn_cop/`
-(snapshot di `/tmp/sdn_cop`). Nessun codice dell'app ancora: prima della forma
-(CLI / galleria web / da telefono) serve la conferma di the owner — vedi `.project/status.yaml`.
+**PLAN.** Concept and technical decisions: [`docs/concept.md`](docs/concept.md) (single source of truth
+for *what/why*). How the work is done and proven: [`docs/process.md`](docs/process.md). Workstream state:
+`.project/status.yaml`. Blocking question Q1 (NPU headroom on the device) is there. No application code yet.
 
 ## Layout
 
 ```
 tiiny_covers/
-├── README.md              questo file
-├── .project/status.yaml   stato del workstream (phase, decisioni aperte)
-├── legacy/                base di partenza, non modificata
-│   ├── README.md          provenienza, inventario per passo della pipeline, cosa manca
-│   └── sdn_cop/           snapshot letterale di /tmp/sdn_cop (solo testo in git)
-└── data/                  (gitignored) PDF, immagini grezze, copertine impaginate
+├── README.md              this file — how to run
+├── docs/concept.md        concept, pipeline, deterministic enforcement, UX, decisions, observed constraints
+├── docs/process.md        workflow, codebase rules, Definition of Done, review packet, device etiquette
+├── .project/status.yaml   workstream state (phase, decisions, open questions)
+├── legacy/                starting material, unmodified (see legacy/README.md)
+│   └── sdn_cop/           literal snapshot of /tmp/sdn_cop (text only in git)
+├── src/tiiny_covers/      the app (planned: cli, extract, research, tiiny_client, ideas, prompts,
+│                          render, compose, gallery, pipeline, audit)
+├── tests/                 pytest; only tiiny_client and HTTP are mocked
+├── config/                static config
+└── data/                  (gitignored) one folder per book: book.toml, text, research, ideas, renders, covers, gallery.html
 ```
 
-Ciclo di vita: `legacy/` è riferimento da sostituire passo per passo con i moduli
-dell'app; ogni file lì è eliminabile quando il passo corrispondente è coperto.
+Lifecycle: `legacy/` is a reference to be replaced step by step; each file there is deletable once the
+app covers and verifies that step.
 
-## Eseguire gli script di partenza (così come sono)
+## Running the legacy scripts (as they are)
 
-Richiedono PIL nel venv condiviso e i font indicati dentro gli script.
-Sono cablati su «Cenere e sole» (titolo, sottotitolo, autore, 832×1280).
+Hard-wired to *Cenere e sole* (title, subtitle, author, 832×1280, fonts). Need PIL in the shared venv.
 
 ```bash
-P=~/Progetti/_SHARED/venv/bin/python3   # venv condiviso (mai pip di sistema)
-$P legacy/sdn_cop/tools/compose2.py legacy/sdn_cop/v2 legacy/sdn_cop/v2/cop   # impagina + CONFRONTO.png + MINIATURE_160px.png
-$P legacy/sdn_cop/tools/enlarge.py in.png out.png                               # solo ingrandimento emblema
-bash legacy/sdn_cop/v2/gen.sh                                                   # coda Tiiny (legge prompts.tsv, salta i file già presenti)
+P=~/Progetti/_SHARED/venv/bin/python3   # shared venv (never system pip)
+$P legacy/sdn_cop/tools/compose2.py legacy/sdn_cop/v2 legacy/sdn_cop/v2/cop   # compose + CONFRONTO.png + MINIATURE_160px.png
+$P legacy/sdn_cop/tools/enlarge.py in.png out.png                               # emblem enlargement only
+bash legacy/sdn_cop/v2/gen.sh                                                   # Tiiny queue (reads prompts.tsv, skips existing)
 ```
 
-`gen.sh` scrive nella sua cartella e **non fa unload** di altri modelli: così deve restare.
+`gen.sh` writes in its own folder and **never unloads** other models: it must stay that way.
 
-## Regole di progetto
+## Project rules
 
-- Ogni chiamata a un modello passa dal gateway `http://127.0.0.1:4000` (`fleet_loader.gateway_call`); mai porte dirette.
-- Tiiny: `script -qec "tiiny load -y <Model ID>" /dev/null` per caricare; **mai** `tiiny unload` di modelli altrui.
-- Modelli cloud solo con autorizzazione esplicita di the owner per il compito (`cloud/glm-5.4` vale per questo progetto).
-- Fonti: solo quelle indicate da the owner; il lavoro di altre sessioni si chiede prima di usarlo.
+- All model calls go through the Tiiny CLI, wrapped in one module; never fleet/gateway at runtime.
+- Tiiny: `script -qec "tiiny load -y <Model ID>" /dev/null` to load; **never** `tiiny unload`.
+- Cloud or paid models only with the owner's explicit authorization for the task.
+- Sources: only the ones the owner indicates; ask before using another session's work.
+- UI: gallery built to the `ui-check` rules (tokens, focus, reduced motion), audited rendered with `ui-review`.
+- Language: English for code, docs, UI and commits; book content keeps its own language.

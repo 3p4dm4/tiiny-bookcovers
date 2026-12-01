@@ -1,11 +1,21 @@
 project: tiiny_covers
 status: active
-phase: discover
+phase: plan
 branch: main
 last_updated: '2026-12-02'
 sprint: none
 sprint_status: none
-pending_decision: forma del deliverable (CLI / galleria web / da telefono) da confermare con the owner prima di scrivere codice
+decisions:
+  deliverable: 'lean CLI (Typer) + static single-file HTML gallery with ui-check/ui-review gates'
+  engine: 'all model work on Tiiny (VLM text+vision, Z-Image-Turbo images); no gateway at runtime'
+  language: 'English for code, docs, UI, commits; book content keeps its language'
+  concept: docs/concept.md
+open_questions:
+  - 'Q1 blocking: free NPU >=33% (unload MiniMax-H3-Turbo 49%) to load Huihui-Ornith 48% - the owner decides'
+  - 'Q2: default VLM = huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo (256K ctx)'
+to_verify:
+  - 'tiiny run -f <txt|pdf> document attachment and --json output shape (needs a loaded VLM)'
+  - 'IBS image URL still live; fonts present on this machine'
 material:
   imported_from: /tmp/sdn_cop
   imported_on: '2026-12-02'

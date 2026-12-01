@@ -1,0 +1,83 @@
+# tiiny_covers — Process
+
+How the work is done and how a change is proven. *What and why*: `docs/concept.md`. *How to run*: `README.md`.
+Each fact lives in one place (§6).
+
+## 1. Workflow (flowstate-workflow)
+
+DISCOVER → PLAN → SPEC → SPRINT-BRIEF → EXECUTE → CHECK → close.
+
+- **DISCOVER** — done 2026-12-02: legacy imported (`legacy/`), Tiiny surface observed (concept §6).
+- **PLAN** — `docs/concept.md`: pipeline, enforcement, UX, decisions with alternatives (§5).
+- **SPEC** — per sprint, `docs/specs/<NNN>-<slug>.md`: scope, files, acceptance criteria (template in
+  `_SHARED/.cseflowstate`). Entry point once Q1 (concept §9) is answered.
+- **SPRINT-BRIEF** — TOON tasks in `sprints/<NNN>.toon` (`@status @effort @deps`).
+- **EXECUTE** — one task in progress at a time. Karpathy principles for the phase, kept in context:
+  `python3 _SHARED/llm_tools/karpathy_review.py --prompt-only --phase <PLAN|SPEC|EXECUTE|CHECK>`.
+- **CHECK** — the review packet (§4). **Close** — against the Definition of Done (§3).
+
+## 2. Rules of the codebase (enforced, not hoped)
+
+- One job per module, ≤ 300 lines (concept §5a). `utils.py`, `common.py`, `misc.py`, `helpers.py` are
+  forbidden module names: a helper gets a home that names its job.
+- Deterministic pipeline (concept §3a): validators gate every step; no step sees unvalidated output;
+  budgets and checkpoints are code, not discipline.
+- No duplicates (concept §2.6): grep before adding a constant, helper, path literal or doc paragraph.
+- Mock only the I/O boundary (`tiiny_client`, HTTP). Tests verify behaviour, not `mock.called`.
+- English everywhere except book content. Conventional Commits, one logical change per commit, body
+  carrying the evidence: `Verified: pytest 34 passed; ui_check --strict clean; run --dry-run ok`.
+
+## 3. Definition of Done (per change)
+
+- [ ] `pytest -q` green; the new behaviour has a test that fails without the change.
+- [ ] AST no-bypass test green: import boundaries, no `unload`, path literals only from `paths.py`.
+- [ ] UI touched → `ui_check.py src/tiiny_covers/templates/ --strict` clean **and** `ui_review.py` run on the
+      rendered gallery (local `http.server`); report read, blocking findings fixed, a new capture taken
+      before writing "fixed".
+- [ ] Docs touched → full re-read of the changed section; YAML → `yaml.safe_load`.
+- [ ] Device touched (a model was loaded) → `tiiny top` before/after in the commit body; nothing unloaded.
+- [ ] `python -m tiiny_covers run data/<book> --dry-run` prints the planned commands without errors.
+
+## 4. Review packet (a reviewer runs exactly this, from the project root)
+
+```bash
+cd ~/Progetti/02_SOFTWARE/tiiny_covers
+P=~/Progetti/_SHARED/venv/bin/python3
+$P -m pytest -q                                                   # tests + AST no-bypass
+$P -m tiiny_covers run data/<book> --dry-run                      # planned commands, no device use
+$P -m tiiny_covers audit data/<book>                              # state hash chain vs disk
+$P ../_SHARED/skills/ui-check/scripts/ui_check.py src/tiiny_covers/templates/ --strict
+$P -m http.server 8765 -d data/<book> &                           # then, afterwards: kill %1
+$P ../_SHARED/skills/ui-review/scripts/ui_review.py http://127.0.0.1:8765/gallery.html \
+    --out /tmp/ui-review/tiiny-covers --purpose 'compare composed book covers'
+git log -1 --format=%B                                            # evidence in the body
+```
+
+`<book>` is a folder under `data/` (the first one is created by sprint 1). Review reports and captures go
+to `/tmp/ui-review/` and are summarised in the commit body, not committed.
+
+## 5. Device etiquette (Tiiny Pocket)
+
+- Preflight reads `tiiny status` / `tiiny top`; the app stops with the fix command when the NPU is full.
+- `load -y` only for the models listed in `book.toml`; **never `unload`** (test-guarded).
+- `--dry-run` before any real run; one heavy model at a time; durations in the commit body.
+- Observed 2026-12-02: 84 % compute used, no VLM loaded — Q1 (concept §9) blocks every text/vision step.
+
+## 6. Single sources of truth
+
+| Fact | Lives in |
+|---|---|
+| what/why, pipeline, enforcement, decisions | `docs/concept.md` |
+| how to run | `README.md` |
+| how we work, Definition of Done, review packet | this file |
+| workstream state, open questions, to-verify | `.project/status.yaml` |
+| per-book parameters | `data/<book>/book.toml` |
+| file layout under `data/<book>/` | `src/tiiny_covers/paths.py` |
+| prompt wording (brief, personas, research, gallery copy) | `src/tiiny_covers/templates/` |
+| defaults: image size, fonts, palette, budgets | `src/tiiny_covers/config.py` |
+| what happened in a run | `data/<book>/state.json` (hash-chained run log) |
+
+## 7. Learning loop
+
+A mistake becomes a rule — here or in `docs/concept.md` — with its date and the evidence, and the rule is
+enforced by a test or a gate whenever that is possible (FlowState "learned rules").
