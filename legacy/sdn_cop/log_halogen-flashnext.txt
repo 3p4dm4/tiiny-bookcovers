@@ -1,0 +1,2 @@
+halogen-flashnext ERR 600 s <HTTPError 503: 'Service Unavailable'>
+b'{"error": {"message": "All backends unavailable for \'halogen-flashnext\' (primary halogen-flashnext skipped: call_failed on 192.168.2.115:8740)", "type": "service_unavailable", "reason": "call_failed", "model": "halogen-flashnext", "backend": "192.168.2.115:8740"}}'

@@ -1,0 +1,1 @@
+cloud/glm-5.4 OK 208 s 8170 chars {'completion_tokens': 16000, 'completion_tokens_details': {'reasoning_tokens': 13412}, 'prompt_tokens': 35909, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 51909}

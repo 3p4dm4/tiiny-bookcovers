@@ -1,0 +1,16 @@
+# Bytecode
+__pycache__/
+*.pyc
+
+# Immagini: copertine IBS di terzi (copyright) e render Tiiny (~55 MB).
+# Restano su disco, non in git. Inventario in legacy/README.md.
+legacy/**/*.png
+legacy/**/*.jpg
+legacy/**/*.jpeg
+
+# Dati di lavoro: PDF dei libri, testo estratto, immagini grezze, copertine impaginate
+data/
+
+# Editor / SO
+.DS_Store
+*.swp

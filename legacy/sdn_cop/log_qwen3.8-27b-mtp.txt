@@ -1,0 +1,1 @@
+qwen3.8-27b-mtp OK 182 s 11297 chars {'prompt_tokens': 32028, 'total_tokens': 43250, 'completion_tokens': 11222, 'prompt_tokens_details': {'cached_tokens': 0, 'created_cache_tokens': 30784, 'multimodal_tokens': None}, 'completion_tokens_details': {'reasoning_tokens': 8191}}
