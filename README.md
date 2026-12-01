@@ -35,7 +35,7 @@ Richiedono PIL nel venv condiviso e i font indicati dentro gli script.
 Sono cablati su «Cenere e sole» (titolo, sottotitolo, autore, 832×1280).
 
 ```bash
-P=_SHARED/venv/bin/python3   # ~/Progetti/_SHARED/venv
+P=~/Progetti/_SHARED/venv/bin/python3   # venv condiviso (mai pip di sistema)
 $P legacy/sdn_cop/tools/compose2.py legacy/sdn_cop/v2 legacy/sdn_cop/v2/cop   # impagina + CONFRONTO.png + MINIATURE_160px.png
 $P legacy/sdn_cop/tools/enlarge.py in.png out.png                               # solo ingrandimento emblema
 bash legacy/sdn_cop/v2/gen.sh                                                   # coda Tiiny (legge prompts.tsv, salta i file già presenti)
