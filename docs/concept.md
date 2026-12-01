@@ -39,8 +39,8 @@ orchestrates, verifies and composes.
 | 2 | `research` | shelf ISBNs in config (search automation: phase 2) | code: download covers (IBS image URL), contact sheets large + 160 px → **Tiiny VLM** `run -f provino.jpg`: recurring schemes, thumbnail verdicts, clichés, free space | `research/*.jpg`, `research/analysis.md` | sheets exist, answer parses |
 | 3 | `ideas` | text + subtitle + blurb + constraints + `analysis.md` | **Tiiny VLM** (256K ctx) × personas × samples → 5 proposals each, literal citation + page | `ideas/<persona>.md`, `ideas/citations.json` | **code**: every citation found in text (normalized), page ±1; proposals with 0 verified citations dropped |
 | 4 | `prompts` | verified ideas | **Tiiny VLM** → emblem prompts: one symbol, flat ground, empty upper third, no text, drawn technique, ≤ 90 words EN | `prompts.json` | code: word count, banned patterns (full scene + title), "no text" present |
-| 5 | `render` | `prompts.json` | `tiiny run image -m Tongyi-MAI/Z-Image-Turbo --size 832:1280 --steps 9`, queue, skip existing, timeout 900 s | `renders/<name>.png` | file exists + dimensions; VLM QC (phase 2) |
-| 6 | `compose` | renders + typography config | PIL: enlarge emblem, author / bicolor title / subtitle, ink chosen by luminance; sheets | `covers/*.png`, `CONFRONTO.png`, `MINIATURE_160px.png` | images open, 832×1280 |
+| 5 | `render` | `prompts.json` | `tiiny run image -m Tongyi-MAI/Z-Image-Turbo --size <image.size> --steps <image.steps>`, queue, skip existing, timeout 900 s | `renders/<name>.png` | file exists + dimensions; VLM QC (phase 2) |
+| 6 | `compose` | renders + typography config | PIL: enlarge emblem, author / bicolor title / subtitle, ink chosen by luminance; sheets | `covers/*.png`, `CONFRONTO.png`, `MINIATURE_160px.png` | images open, configured size |
 | 7 | `gallery` | all of the above | Jinja2 → `gallery.html` (one file, embedded thumbnails) | `gallery.html` | `ui_check.py` clean; `ui_review.py` on the rendered page |
 | 8 | `redo` | cover names | re-render → compose → gallery for the named covers only | — | same as 5–7 |
 
@@ -72,8 +72,8 @@ the pipeline advances — a fluent answer is never a green signal.
 | research | every downloaded ISBN is a JPEG of the expected size; both sheets exist; analysis has the 4 required sections |
 | ideas | ≥ `min_proposals` proposals parsed, each with name, concept, style, citation; **≥ 1 citation found in the text** (normalized: whitespace, quotes, dashes, accents) with page ± 1 |
 | prompts | one prompt per surviving proposal; ≤ 90 words; English; contains "no text"; no banned pattern (lettering, title, scene-with-text); unique names |
-| render | one PNG per prompt, 832×1280, not blank (std-dev above threshold) |
-| compose | one PNG per render, 832×1280; both sheets present |
+| render | one PNG per prompt, configured size, not blank (std-dev above threshold) |
+| compose | one PNG per render, configured size; both sheets present |
 | gallery | file exists and contains every cover name (`ui_check.py` on the template is a `pytest` gate, not a per-run gate) |
 
 **No-bypass** (AST test in `tests/`): only `tiiny_client.py` may import `subprocess`/`httpx` to reach the
