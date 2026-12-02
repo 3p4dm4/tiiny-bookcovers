@@ -1,0 +1,31 @@
++-------------------------------------------+-----------------------------------------------------+-------------------+---------+------+
+|Name                                       |Model ID                                             |Type               |NPU Usage|Source|
++-------------------------------------------+-----------------------------------------------------+-------------------+---------+------+
+|MOSS-TTS-Local-Transformer-v1.5            |OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5        |Text-to-Speech     |57%      |Store |
+|MOSS-Transcribe-Diarize                    |OpenMOSS-Team/MOSS-Transcribe-Diarize                |ASR                |6%       |Store |
+|d3-mini                                    |vllm-sr/d3-mini                                      |Text Classification|26%      |Store |
+|OmniVoice                                  |k2-fsa/OmniVoice                                     |Text-to-Speech     |2%       |Store |
+|VoxCPM2                                    |openbmb/VoxCPM2                                      |Text-to-Speech     |7%       |Store |
+|empero-ai/Qwen3.8-35B-A3B-Distill          |empero-ai/Qwen3.8-35B-A3B-Distill                    |Image-Text-to-Text |47%      |Custom|
+|FLUX.2-klein-4B                            |black-forest-labs/FLUX.2-klein-4B                    |Text-to-Image      |19%      |Store |
+|Qwen3.6-35B-A3B                            |Qwen/Qwen3.6-35B-A3B                                 |Image-Text-to-Text |47%      |Store |
+|Arete-27B-Turbo                            |NousResearch/Arete-27B-Turbo                         |Image-Text-to-Text |56%      |Store |
+|gemma-4-26B-A4B-it-Turbo                   |google/gemma-4-26B-A4B-it-Turbo                      |Image-Text-to-Text |44%      |Store |
+|Qwen3-ASR-1.7B                             |Qwen/Qwen3-ASR-1.7B                                  |ASR                |8%       |Store |
+|clef                                       |Cloudflare/clef                                      |Text Classification|62%      |Store |
+|flint                                      |RecursiveSI/flint                                    |Text Generation    |52%      |Store |
+|VibeVoice-1.5B                             |microsoft/VibeVoice-1.5B                             |Text-to-Speech     |8%       |Store |
+|supertonic-3                               |Supertone/supertonic-3                               |Text-to-Speech     |0%       |Store |
+|Qwen3.6-35B-A3B-Turbo                      |Qwen/Qwen3.6-35B-A3B-Turbo                           |Image-Text-to-Text |49%      |Store |
+|AceStep-XL-Turbo                           |ACE-Step/AceStep-XL-Turbo                            |Music Generation   |35%      |Store |
+|Z-Image-Turbo                              |Tongyi-MAI/Z-Image-Turbo                             |Text-to-Image      |23%      |Store |
+|Qwen3-VoiceClone-1.7B                      |Qwen/Qwen3-TTS-12Hz-1.7B-Base                        |Text-to-Speech     |8%       |Store |
+|Qwen3.8-27B                                |Qwen/Qwen3.8-27B                                     |Image-Text-to-Text |52%      |Store |
+|gemma-4-31B-it                             |google/gemma-4-31B-it                                |Image-Text-to-Text |53%      |Store |
+|MiniMax-H3-Turbo                           |lightx2v/MiniMax-H3-Turbo                            |Text-to-Video      |49%      |Store |
+|Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo|huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo|Image-Text-to-Text |48%      |Store |
+|d3                                         |vllm-sr/d3                                           |Text Classification|81%      |Store |
+|gpt-oss-20b                                |openai/gpt-oss-20b                                   |Text Generation    |27%      |Store |
+|Whisper-large-v3-turbo                     |openai/Whisper-large-v3-turbo                        |ASR                |5%       |Store |
+|Qwen3-Embedding-0.6B                       |Qwen/Qwen3-Embedding-0.6B                            |Text Embedding     |1%       |Store |
++-------------------------------------------+-----------------------------------------------------+-------------------+---------+------+

@@ -25,7 +25,7 @@ orchestrates, verifies and composes.
    vision QC pass (phase 2); every step is idempotent and restartable.
 4. **Lean MVP, with craft where the user looks:** CLI ergonomics and the gallery. The gallery is built
    to the `ui-check` design-system rules from the first commit and audited rendered with `ui-review`.
-5. **Never disturb the device.** `load -y` only for models listed in the book config; **never `unload`**.
+5. **Never disturb the device.** `tiiny load <model_id>` only for models listed in the book config; **never `unload`**.
 6. **A fact lives in one place** (see the table in `docs/process.md` §6): step semantics → `docs/concept.md`;
    how to run → `README.md`; how we work → `docs/process.md`; state → `.project/status.yaml`; per-book
    parameters → `data/<book>/book.toml`; file layout → `paths.py`; prompt wording → `templates/`; defaults
@@ -62,7 +62,7 @@ the pipeline advances — a fluent answer is never a green signal.
    | state | how it is read | what the app does |
    |---|---|---|
    | `running` | listed in `tiiny top` | proceeds |
-   | `not running` | downloaded (`tiiny ls`), absent from `tiiny top` | **loads it** (`tiiny load -y`), re-reads `tiiny top`, records before/after NPU usage |
+   | `not running` | downloaded (`tiiny ls -d`), absent from `tiiny top` | **loads it** (`tiiny load <id>`), re-reads `tiiny top`, records before/after NPU usage |
    | `missing` | absent from `tiiny ls` | stops that phase with the exact `tiiny download <id>`; downloads only with `--download` (opt-in: 9–17 GB, store-dependent) |
    | `cannot load` | NPU headroom (`tiiny status`) < the model's share (`tiiny ls`) | stops with exit 2 and the exact unload(s) that would free enough; **never unloads** |
 
@@ -188,7 +188,9 @@ The gallery template keeps the `.html` extension because `ui_check.py` does not 
   any size with both sides divisible by 16 is allowed (832×1280 ✓). Legacy: ~147 s per image.
 - Linux `MAX_ARG_STRLEN` = 128 KB per argument → `-p "$(cat brief.md)"` (135 KB) **cannot** work. The book
   must travel as a document attachment `-f` (⚠) or as a trimmed prompt with the instructions in `-s`.
-- `tiiny run` flags: `-p -s -f -m -t --thinking-depth --json`. `tiiny run image`: `-p -o --size --steps`.
+- CLI flags (observed 2026-12-02, `--help`): `tiiny load <model_id>` (no `-y`); `tiiny ls -d | -l | -r` (downloaded,
+  loaded, remote); `tiiny run -p -s -f -m -t --thinking-depth`; `tiiny run image -p -m -o --size --steps` (defaults
+  `512:512`, 9 steps; **no negative-prompt flag**); `--json` not honoured by `top`/`status`.
   `tiiny vault add | index | query`. Global `--json` where supported.
 - Legacy evidence: GLM burned 13 412 of 16 000 tokens in reasoning and truncated (prompt design must budget
   reasoning); qwen invented half a citation (the code check is mandatory, not optional).

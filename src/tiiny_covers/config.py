@@ -31,7 +31,7 @@ SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 DEFAULTS: dict[str, Any] = {
     "book": {"title": "", "author": "", "title_parts": [], "subtitle": [], "language": "it", "pdf": "book.pdf", "blurb": ""},
     "models": {"vlm": DEFAULT_VLM, "image": DEFAULT_IMAGE_MODEL},
-    "image": {"size": DEFAULT_IMAGE_SIZE, "steps": 8, "negative": ""},
+    "image": {"size": DEFAULT_IMAGE_SIZE, "steps": 9},  # steps: `tiiny run image` default, used by the legacy renders
     # legacy tools/compose2.py values; lengths in canvas pixels
     "typography": {
         "title_font": NOTO + "NotoSerifDisplay-Regular.ttf", "title_size": 124, "title_y": 105,

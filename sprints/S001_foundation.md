@@ -40,10 +40,10 @@ no-bypass AST test, `ui_check` gate, end-to-end offline run, `ui_review` of the 
 - venv packages: see A1. Python 3.12.3. `pdftotext` 24.02 is present; PyMuPDF is the extractor (pages).
 - Tiiny: device `192.168.2.114`, service 0.1.58. `tiiny status`: NPU-COMPUTE 84.0 %. `tiiny top`:
   MiniMax-H3-Turbo 49, VoxCPM2 7, Whisper-large-v3-turbo 5, Z-Image-Turbo 23 — no VLM loaded.
-  `tiiny ls`: 28 rows, columns `Name | Model ID | Type | NPU Usage | Source`; VLMs 47–53 %.
-  `tiiny load <model_id> [-y]`, `tiiny unload <model_id> | --all`,
-  `tiiny run image -p -m -o --size --steps`, `tiiny run -p -s -f -m -t --thinking-depth`.
-  All outputs captured in `tests/fixtures/tiiny/{top,ls,status}.txt`.
+  `tiiny ls -d`: 27 downloaded models (columns `Name | Model ID | Type | NPU Usage | Source`; Huihui-Ornith is
+  among them); VLMs 47–53 %. `tiiny load <model_id>` (no `-y`), `tiiny unload <model_id> | --all`,
+  `tiiny run image -p -m -o --size --steps` (defaults `512:512`, 9 steps; no negative flag), `tiiny run -p -s -f -m -t --thinking-depth`.
+  All outputs captured in `tests/fixtures/tiiny/{top,ls,ls_downloaded,ls_loaded,status}.txt`.
 - Legacy: `tools/compose2.py` (author top, bicolor title, subtitle), `tools/enlarge.py` (emblem by
   background difference, `TOP=400`, `cy=840`, feathered paste), `tools/compose.py::sheet()`.
   Renders 832×1280, 13 of 13 (`--size 832:1280`, colon). `prompts.tsv`: `name<TAB>prompt`, 13 rows.
