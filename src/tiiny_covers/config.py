@@ -28,10 +28,11 @@ SIZE_RE = re.compile(r"^(\d+):(\d+)$")
 MODEL_ID_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 
+COVER_URL = "https://www.ibs.it/images/{isbn}_0_0_536_0_75.jpg"
 DEFAULTS: dict[str, Any] = {
     "book": {"title": "", "author": "", "title_parts": [], "subtitle": [], "language": "it", "pdf": "book.pdf", "blurb": ""},
     "models": {"vlm": DEFAULT_VLM, "image": DEFAULT_IMAGE_MODEL},
-    "image": {"size": DEFAULT_IMAGE_SIZE, "steps": 9},  # steps: `tiiny run image` default, used by the legacy renders
+    "image": {"size": DEFAULT_IMAGE_SIZE, "steps": 9, "min_std": 6.0},  # steps: `tiiny run image` default (legacy); min_std: luminance std-dev below which a render is blank
     # legacy tools/compose2.py values; lengths in canvas pixels
     "typography": {
         "title_font": NOTO + "NotoSerifDisplay-Regular.ttf", "title_size": 124, "title_y": 105,
@@ -50,7 +51,7 @@ DEFAULTS: dict[str, Any] = {
     # wall-clock seconds per phase, and per device call
     "budgets": {"extract": 60, "research": 600, "ideas": 1800, "prompts": 900, "render": 3600, "compose": 120,
                 "gallery": 60, "call_timeout": 900},
-    "research": {"isbns": []},
+    "research": {"isbns": [], "cover_url": COVER_URL, "cover_min_width": 160},  # COVER_URL: legacy rif/00_RIFERIMENTI.md
     "ideas": {"personas": ["art_director", "bookseller", "illustrator"], "samples": 2, "min_proposals": 5},
     "prompts": {"max_words": 90},
     # external gates (FlowState skills); override in book.toml if the monorepo lives elsewhere
@@ -171,7 +172,8 @@ def validate(merged: dict[str, Any]) -> list[str]:
     v += _check(isinstance(ideas["samples"], int) and ideas["samples"] >= 1, "ideas.samples: int >= 1")
     v += _check(isinstance(ideas["min_proposals"], int) and ideas["min_proposals"] >= 1, "ideas.min_proposals: int >= 1")
     v += _check(isinstance(merged["prompts"]["max_words"], int) and 10 <= merged["prompts"]["max_words"] <= 300, "prompts.max_words: int 10..300")
-    v += _check(isinstance(merged["research"]["isbns"], list), "research.isbns: list of ISBN strings")
+    v += _check(isinstance(merged["research"]["isbns"], list) and all(isinstance(i, str) and i.replace("-", "").isdigit() and len(i.replace("-", "")) in (10, 13) for i in merged["research"]["isbns"]), "research.isbns: list of ISBN-10/13 strings")
+    v += _check("{isbn}" in merged["research"]["cover_url"] and merged["research"]["cover_url"].startswith("https://"), "research.cover_url: https URL containing {isbn}")
     v += _check(_font_ok(merged["tools"]["ui_check"]) or Path(os.path.expanduser(merged["tools"]["ui_check"])).is_file(), "tools.ui_check: ui_check.py not found")
     return v
 
@@ -272,6 +274,18 @@ class BookConfig:
     @property
     def max_words(self) -> int:
         return self.raw["prompts"]["max_words"]
+
+    @property
+    def min_std(self) -> float:
+        return float(self.raw["image"]["min_std"])
+
+    @property
+    def cover_url(self) -> str:
+        return self.raw["research"]["cover_url"]
+
+    @property
+    def cover_min_width(self) -> int:
+        return int(self.raw["research"]["cover_min_width"])
 
     @property
     def ui_check(self) -> Path:

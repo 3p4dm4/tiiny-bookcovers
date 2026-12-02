@@ -111,3 +111,37 @@ def render_book(tmp_path: Path, real_font: Path) -> BookPaths:
 def real_config(render_book: BookPaths) -> BookConfig:
     """Config whose fonts Pillow can load (lives in the render_book directory)."""
     return BookConfig.load(render_book.config)
+
+
+# ---------------------------------------------------------------- device boundary fake
+class FakeClient:
+    """Stands in for TiinyClient: canned text answers keyed by a prompt substring, images written as noisy PNGs."""
+
+    def __init__(self, answers: dict[str, str] | None = None, blank: bool = False, size: tuple[int, int] = (832, 1280)):
+        self.answers = answers or {}
+        self.blank = blank
+        self.size = size
+        self.calls: list[tuple] = []
+
+    def run_text(self, prompt: str, model: str, timeout: int, **flags) -> str:
+        self.calls.append(("text", prompt, model, timeout, flags))
+        return next((answer for key, answer in self.answers.items() if key in prompt), "")
+
+    def run_image(self, prompt: str, output: Path, model: str, size: str, steps: int, timeout: int) -> Path:
+        self.calls.append(("image", prompt, output, model, size, steps, timeout))
+        output.parent.mkdir(parents=True, exist_ok=True)
+        img = Image.new("RGB", self.size, IVORY) if self.blank else Image.effect_noise(self.size, 60).convert("RGB")
+        img.save(output)
+        return output
+
+
+@pytest.fixture
+def make_ctx(tmp_path: Path):
+    """Factory: `make_ctx(fake)` -> (RunContext bound to the fake, log lines list)."""
+    from tiiny_covers.tiiny_client import RunContext
+
+    def make(fake: FakeClient) -> tuple[RunContext, list[str]]:
+        lines: list[str] = []
+        return RunContext(fake, 0, False, log=lines.append), lines
+
+    return make

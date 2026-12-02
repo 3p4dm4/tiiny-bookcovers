@@ -15,16 +15,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from jinja2 import Environment, FileSystemLoader, select_autoescape
 from PIL import Image
 
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.state import Record
+from tiiny_covers.templates import render_template
 from tiiny_covers.tiiny_client import RunContext
 
 STEP = "gallery"
-TEMPLATES = Path(__file__).parent / "templates"
 THUMB_WIDTH = 160
 PHASE_LABELS = {"extract": "Text", "research": "Research", "ideas": "Ideas", "prompts": "Prompts",
                 "render": "Renders", "compose": "Covers", "gallery": "Gallery"}
@@ -91,8 +90,7 @@ def build_context(paths: BookPaths, config: BookConfig, records: list[Record]) -
 
 
 def render(context: dict[str, Any]) -> str:
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES)), autoescape=select_autoescape(("html",)), trim_blocks=True, lstrip_blocks=True)
-    return env.get_template("gallery.html").render(**context)
+    return render_template("gallery.html", **context)
 
 
 def run_ui_check(script: Path, target: Path) -> list[str]:

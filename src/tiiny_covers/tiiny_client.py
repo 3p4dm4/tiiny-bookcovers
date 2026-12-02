@@ -196,6 +196,7 @@ def build_run_cmd(prompt: str, model: str, system: str | None = None, files: lis
 
 # ---------------------------------------------------------------- execution boundary
 Runner = Callable[[list[str], int], tuple[int, str]]
+ARG_SAFE = 100_000  # Linux caps one argv string at 128 KiB; longer prompts travel as `-f` attachments
 
 
 def default_runner(argv: list[str], timeout: int) -> tuple[int, str]:

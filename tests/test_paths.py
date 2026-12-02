@@ -9,7 +9,7 @@ import pytest
 from tiiny_covers.paths import STEP_DIRS, BookPaths, book_dir, find_project_root, slugify
 
 
-ARG_METHODS = {"idea_file": "p", "render": "x", "cover": "x", "under_root": "renders/x.png"}
+ARG_METHODS = {"idea_file": "p", "research_cover": "9780000000000", "render": "x", "cover": "x", "under_root": "renders/x.png"}
 
 
 def test_every_file_is_under_the_book_root(book: BookPaths):
