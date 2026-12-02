@@ -21,7 +21,7 @@ EXIT_OK, EXIT_FAILED, EXIT_NOT_READY = 0, 1, 2
 UNREACHABLE = "unreachable"
 ENTRY_ERR = (TiinyError, FileNotFoundError, ValueError, OSError, state.StateError)  # what a step may raise; anything else is a bug
 VERSION = {name: 1 for name in ("extract", "research", "ideas", "prompts", "render", "compose", "gallery")}  # bump a step when its code or template changes
-VERSION["gallery"] = 2  # 2: cards reflow at 320 px (ui-review 2026-12-01)
+VERSION["gallery"] = 3  # 2: cards reflow at 320 px; 3: long unbreakable words wrap in cards (ui-review 2026-12-02)
 
 
 @dataclass(frozen=True)

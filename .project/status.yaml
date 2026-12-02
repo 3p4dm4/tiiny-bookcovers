@@ -18,6 +18,7 @@ review_2026_12_02:
     - 'P1-4 config: personas whitelist; P1-6 min_proposals <= 5 x samples'
     - 'P1-5 ideas/prompts: malformed JSON is a problem, never a traceback; pipeline validate backstop'
   mutation_check: 'each fix caught by at least one test when reverted (7 mutations run, all killed)'
+  fixture: 'per A5: legacy/sdn_cop/v2/*.png (12) + prompts.tsv (12 rows used; G4 row has no render), built by scripts/make_fixture_book.py'
 decisions:
   deliverable: 'lean CLI (Typer) + static single-file HTML gallery with ui-check/ui-review gates'
   engine: 'all model work on Tiiny (VLM text+vision, Z-Image-Turbo images); no gateway at runtime'
@@ -40,8 +41,8 @@ test_count: 135
 test_status: green
 acceptance_2026_12_02:
   dry_run: 'run data/cenere_e_sole --dry-run -> exit 0; research/ideas/prompts cannot load (NPU 84% used, MiniMax-H3-Turbo 49%), render running'
-  real_run: 'run -> extract skipped, research stopped, exit 2; extract/compose/gallery checkpointed by run --offline'
+  real_run: 'run -> extract skipped, research stopped, exit 2; extract/compose/gallery (12 covers) checkpointed by run --offline'
   audit: 'no drift'
   ui_check: 'strict: 0 findings'
-  ui_review: '320/1280, axe-core 4.14.0: 0 blocking, 0 should-fix after the card reflow fix, 1 note (no skip link)'
+  ui_review: '320/1280, axe-core 4.14.0: 0 blocking, 0 should-fix after two fixes (card reflow 320 px; overflow-wrap in cards, found with the real prompts), 1 note (no skip link)'
   model_calls: 0

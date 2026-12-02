@@ -105,7 +105,7 @@ button:hover { border-color: var(--color-accent); }
 .card__open img { width: 100%; height: auto; display: block; transition: transform var(--space-4) ease-out; }
 .card__open:hover img { transform: scale(1.02); }
 .card__open img[data-size="thumb"] { width: var(--thumb-width); margin: var(--space-4) auto; }
-.card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+.card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); overflow-wrap: anywhere; }
 .card__name { margin: 0; font-size: var(--fs-lg); line-height: 1.25; }
 .card__prompt { margin: 0; font-size: var(--fs-sm); color: var(--color-muted); }
 .lightbox { border: 0; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-lg); max-width: calc(100% - var(--space-8)); }

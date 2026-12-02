@@ -37,7 +37,7 @@ tiiny_covers/
 ```bash
 cd ~/Progetti/02_SOFTWARE/tiiny_covers
 P=~/Progetti/_SHARED/venv/bin/python3   # shared venv; the package is installed editable
-$P scripts/make_fixture_book.py            # data/cenere_e_sole: 94 pages, 14 legacy renders, 23 shelf ISBNs
+$P scripts/make_fixture_book.py            # data/cenere_e_sole: 94 pages, 12 legacy renders + prompts, 23 shelf ISBNs
 $P -m tiiny_covers run data/cenere_e_sole --dry-run     # exit 0, no device use: readiness + planned commands
 $P -m tiiny_covers run data/cenere_e_sole --offline     # exit 0: extract, compose, gallery (checkpointed)
 $P -m tiiny_covers run data/cenere_e_sole               # today: extract skipped, research stopped → exit 2
@@ -73,8 +73,9 @@ what is done.
 
 ## Known notes (ui-review 2026-12-02, 320/1280 px, axe-core 4.14.0)
 
-0 blocking, 0 should-fix after the card reflow fix (gallery `#version` 2); 1 note: no skip link — the page
-has one `<main>` and no navigation.
+0 blocking, 0 should-fix after two fixes — cards reflow at 320 px, long words wrap inside a card (gallery
+`#version` 3; with the real prompts the +30 % expansion made 24 cards overflow) — re-captured; 1 note: no skip
+link, the page has one `<main>` and no navigation.
 
 ## Running the legacy scripts (as they are)
 

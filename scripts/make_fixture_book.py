@@ -4,6 +4,8 @@
 
 `legacy/` keeps the brief and the reference table in git; the renders are on disk only (inventory in
 `legacy/README.md`), and so is everything under `data/` — this script is the way to regenerate them.
+Sprint 1 assumption A5: the renders are `legacy/sdn_cop/v2/*.png` and their prompts come from
+`legacy/sdn_cop/v2/prompts.tsv` (`name<TAB>prompt`); a render without a row keeps an empty prompt.
 
 book.pdf is paginated by size (~1600 chars per page at line boundaries; the brief has one paragraph per line): the page numbers in
 `legacy/` citations do NOT match it. The renders are the 15 legacy v2 renders, copied as they are;
@@ -24,9 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "legacy" / "sdn_cop"
 TARGET = ROOT / "data" / "cenere_e_sole"
 PAGE_CHARS = 1600
-RENDERS = ("D1_finestra_accesa", "D2b_bicchiere_medio", "D2_bicchiere_luce", "D2c_bicchiere_grande", "D3_cerchio_mano",
-           "G1_bicchiere_matite_notte", "G2_bicchiere_inchiostro", "G3_bicchiere_sagoma_seduto", "L1_bicchiere_notte",
-           "L2_lampadina_sole", "L3_omino_luna", "R1_cenere_sole_acquerello", "R2_mezzo_sole_xilografia", "R3_disco_chiaro_matite")
 
 
 def _paragraphs(text: str) -> list[str]:
@@ -58,6 +57,15 @@ def _full_text() -> str:
     return body.split("\n## ", 1)[0].strip()
 
 
+def _renders() -> list[Path]:
+    return sorted((LEGACY / "v2").glob("*.png"))
+
+
+def _prompts() -> dict[str, str]:
+    rows = (LEGACY / "v2" / "prompts.tsv").read_text(encoding="utf-8").splitlines()
+    return {cols[0]: cols[1] for line in rows if line.strip() for cols in [line.split("\t", 1)] if len(cols) == 2}
+
+
 def _isbns() -> list[str]:
     return sorted(set(re.findall(r"978\d{10}", (LEGACY / "rif" / "00_RIFERIMENTI.md").read_text(encoding="utf-8"))))
 
@@ -85,13 +93,15 @@ def build(target: Path = TARGET) -> Path:
     (target / "book.toml").write_text(BOOK_TOML.format(isbns=json.dumps(_isbns())), encoding="utf-8")
     renders = target / "renders"
     renders.mkdir(exist_ok=True)
+    recorded = _prompts()
     names = []
-    for name in RENDERS:
-        shutil.copy2(LEGACY / "v2" / "cop" / f"{name}.png", renders / f"{name}.png")
-        names.append(name)
-    prompts = {n: {"prompt": "", "concept": n.split("_", 1)[1].replace("_", " ")} for n in names}
-    (target / "prompts.json").write_text(json.dumps(prompts, indent=1), encoding="utf-8")
-    print(f"{target}: {len(pages)} pages, {len(names)} renders, {len(_isbns())} shelf ISBNs")
+    for source in _renders():
+        shutil.copy2(source, renders / source.name)
+        names.append(source.stem)
+    prompts = {n: {"prompt": recorded.get(n, ""), "concept": n.split("_", 1)[1].replace("_", " ")} for n in names}
+    (target / "prompts.json").write_text(json.dumps(prompts, indent=1, ensure_ascii=False), encoding="utf-8")
+    without = [n for n in names if n not in recorded]
+    print(f"{target}: {len(pages)} pages, {len(names)} renders ({len(without)} without a recorded prompt: {without}), {len(_isbns())} shelf ISBNs")
     return target
 
 
