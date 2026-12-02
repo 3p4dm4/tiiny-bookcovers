@@ -35,6 +35,23 @@ def test_elided_citations_are_verified_piece_by_piece():
     assert not verify.check(PAGES, "«Che cos’è il Buddha?» … il mare era di vetro", 1).ok
 
 
+def test_an_elision_can_cross_a_page_break_and_fragments_must_stay_in_order():
+    pages = {1: "alpha beta", 2: "gamma delta", 3: "epsilon", 4: "zeta"}
+    assert verify.find_in_window(pages, "alpha … gamma", 1) == 1
+    assert verify.find_in_window(pages, "gamma … alpha", 2) is None  # reversed order: not the book's sentence
+    assert verify.find_in_window(pages, "alpha … epsilon", 2) == 1 and verify.find_in_window(pages, "alpha … zeta", 2) is None  # found = first page; zeta is outside the ±1 window
+    assert verify.locate(pages, "beta … zeta") == 1 and verify.locate(pages, "zeta … alpha") is None
+
+
+def test_a_stray_page_number_on_a_summary_or_index_page_does_not_hijack_the_mapping():
+    before = {1: "14\nSommario", 2: "14\nCapitolo primo", 3: "15\nsecondo", 4: "16\nterzo"}
+    assert verify.printed_page_numbers(before) == {14: 2, 15: 3, 16: 4}  # offset 12 wins; the summary «14» (offset 13) is dropped
+    after = {1: "14\nCapitolo primo", 2: "15\nsecondo", 3: "16\nterzo", 4: "99\nIndice"}
+    printed = verify.printed_page_numbers(after)
+    assert printed == {14: 1, 15: 2, 16: 3} and 99 not in printed  # the index page «99» (offset 95) is dropped
+    assert verify.resolve_page(14, printed) == 1 and verify.resolve_page(99, printed) == 99
+
+
 def test_printed_page_numbers_map_to_page_indices():
     printed = verify.printed_page_numbers(PAGES)
     assert printed == {14: 3}

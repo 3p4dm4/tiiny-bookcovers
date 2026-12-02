@@ -17,7 +17,7 @@ from tiiny_covers.config import BookConfig
 from tiiny_covers.extract import parse_pages
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.templates import render_template
-from tiiny_covers.tiiny_client import ARG_SAFE, RunContext
+from tiiny_covers.tiiny_client import ARG_SAFE, RunContext, build_run_cmd, format_cmd
 
 STEP = "ideas"
 PERSONAS = {
@@ -79,6 +79,18 @@ def build_prompt(config: BookConfig, persona: str, analysis: str, book_text: str
     return prompt, ["text.txt"]
 
 
+def plan(paths: BookPaths, config: BookConfig) -> list[str]:
+    """One text command per persona × sample (prompt text summarised)."""
+    book_text = paths.text.read_text(encoding="utf-8") if paths.text.is_file() else ""
+    analysis = paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else ""
+    commands = []
+    for persona in config.personas:
+        prompt, files = build_prompt(config, persona, analysis, book_text)
+        for _ in range(config.samples):
+            commands.append(format_cmd(build_run_cmd(f"<prompt: {len(prompt)} chars>", config.model("vlm"), SYSTEM, [paths.text] if files else None)))
+    return commands
+
+
 def verify_all(pages: dict[int, str], proposals: list[Proposal]) -> tuple[list[dict], list[dict], list[dict]]:
     """(verified, dropped, checks): a proposal is verified when its citation is found on the claimed page ± 1."""
     printed = verify.printed_page_numbers(pages)
@@ -92,8 +104,12 @@ def verify_all(pages: dict[int, str], proposals: list[Proposal]) -> tuple[list[d
 
 
 def load_verified(paths: BookPaths) -> tuple[list[dict], list[dict]]:
-    data = json.loads(paths.citations.read_text(encoding="utf-8"))
-    return data["verified"], data["dropped"]
+    """(verified, dropped) from ideas/citations.json; ValueError with a sentence when the file is malformed."""
+    try:
+        data = json.loads(paths.citations.read_text(encoding="utf-8"))
+        return data["verified"], data["dropped"]
+    except (OSError, ValueError, TypeError, KeyError) as e:
+        raise ValueError(f"ideas/citations.json: unreadable or malformed ({type(e).__name__})") from None
 
 
 def run(paths: BookPaths, config: BookConfig, ctx: RunContext) -> str:
@@ -119,7 +135,10 @@ def validate(paths: BookPaths, config: BookConfig) -> list[str]:
     problems = [f"ideas/{p}.md missing" for p in config.personas if not paths.idea_file(p).is_file()]
     if not paths.citations.is_file():
         return problems + ["ideas/citations.json missing"]
-    verified, dropped = load_verified(paths)
+    try:
+        verified, dropped = load_verified(paths)
+    except ValueError as e:
+        return problems + [str(e)]
     if len(verified) + len(dropped) < config.min_proposals:
         problems.append(f"ideas: {len(verified) + len(dropped)} proposals parsed, need {config.min_proposals}")
     if not verified:

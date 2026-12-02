@@ -26,6 +26,7 @@ MONTserrat = "~/.fonts/Montserrat-Regular.ttf"
 
 SIZE_RE = re.compile(r"^(\d+):(\d+)$")
 MODEL_ID_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+PROPOSALS_PER_SAMPLE = 5  # templates/ideas.md asks for FIVE cover proposals per sample
 SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 
 COVER_URL = "https://www.ibs.it/images/{isbn}_0_0_536_0_75.jpg"
@@ -171,6 +172,10 @@ def validate(merged: dict[str, Any]) -> list[str]:
     v += _check(bool(ideas["personas"]) and all(SLUG_RE.match(p) for p in ideas["personas"]), "ideas.personas: non-empty list of slugs [a-z0-9_]")
     v += _check(isinstance(ideas["samples"], int) and ideas["samples"] >= 1, "ideas.samples: int >= 1")
     v += _check(isinstance(ideas["min_proposals"], int) and ideas["min_proposals"] >= 1, "ideas.min_proposals: int >= 1")
+    from tiiny_covers.ideas import PERSONAS  # local import: ideas depends on config
+    v += _check(all(p in PERSONAS for p in ideas["personas"]), f"ideas.personas: known personas {sorted(PERSONAS)}")
+    v += _check(isinstance(ideas["min_proposals"], int) and isinstance(ideas["samples"], int) and ideas["min_proposals"] <= PROPOSALS_PER_SAMPLE * ideas["samples"],
+                f"ideas.min_proposals: at most {PROPOSALS_PER_SAMPLE} x ideas.samples (the template asks for {PROPOSALS_PER_SAMPLE} proposals per sample)")
     v += _check(isinstance(merged["prompts"]["max_words"], int) and 10 <= merged["prompts"]["max_words"] <= 300, "prompts.max_words: int 10..300")
     v += _check(isinstance(merged["research"]["isbns"], list) and all(isinstance(i, str) and i.replace("-", "").isdigit() and len(i.replace("-", "")) in (10, 13) for i in merged["research"]["isbns"]), "research.isbns: list of ISBN-10/13 strings")
     v += _check("{isbn}" in merged["research"]["cover_url"] and merged["research"]["cover_url"].startswith("https://"), "research.cover_url: https URL containing {isbn}")

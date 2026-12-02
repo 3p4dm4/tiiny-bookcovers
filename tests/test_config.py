@@ -54,6 +54,8 @@ def test_title_parts_must_rebuild_the_title():
         ({"typography": {"palette_dark": {"sole": [300, 0, 0]}}}, "palette_dark.sole"),
         ({"emblem": {"max_scale": 1.0}}, "min_scale <= max_scale"),
         ({"ideas": {"personas": ["Art Director"]}}, "ideas.personas"),
+        ({"ideas": {"personas": ["translator"]}}, "ideas.personas: known personas ['art_director', 'bookseller', 'illustrator']"),
+        ({"ideas": {"samples": 1, "min_proposals": 6}}, "ideas.min_proposals: at most 5 x ideas.samples"),
         ({"prompts": {"max_words": 5}}, "prompts.max_words"),
         ({"budgets": {"render": -1}}, "budgets.render"),
         ({"typographie": {"title_size": 10}}, "unknown key: typographie"),

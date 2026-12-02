@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from tiiny_covers import ideas
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
@@ -99,3 +101,13 @@ def test_validate_reports_missing_files_too_few_proposals_and_no_verified(make_b
     data["verified"], data["dropped"] = [], data["dropped"] + [{"name": "x", "reason": "not found in the text"}]
     book.citations.write_text(json.dumps(data), encoding="utf-8")
     assert "ideas: no proposal with a verified citation" in ideas.validate(book, config)
+
+
+def test_a_malformed_citations_file_is_a_problem_not_a_traceback(make_book, make_ctx, font_file):
+    book, config = _book(make_book, font_file)
+    ideas.run(book, config, make_ctx(FakeClient(ANSWERS))[0])
+    for broken in ("{not json", '{"verified": "x"}', '{"verified": []}'):
+        book.citations.write_text(broken, encoding="utf-8")
+        assert ideas.validate(book, config) == [f"ideas/citations.json: unreadable or malformed ({'JSONDecodeError' if broken == '{not json' else 'KeyError' if 'dropped' not in broken else 'TypeError'})"]
+    with pytest.raises(ValueError, match="ideas/citations.json: unreadable or malformed"):
+        ideas.load_verified(book)

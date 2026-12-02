@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections import Counter
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping
 
@@ -29,37 +30,51 @@ def fragments(citation: str) -> list[str]:
 
 
 def printed_page_numbers(pages: Mapping[int, str]) -> dict[int, int]:
-    """Printed page number → page index, from pages that begin or end with an isolated integer."""
-    mapping: dict[int, int] = {}
+    """Printed page number → page index, from pages that begin or end with an isolated integer.
+
+    Real page numbers follow the index at a constant offset; a stray isolated number (a summary, an index page) sits at another
+    offset and is dropped, so it cannot hijack the resolution of «p. N»."""
+    candidates: list[tuple[int, int]] = []
     for index, body in pages.items():
         lines = [line for line in body.splitlines() if line.strip()]
         for candidate in (lines[:1] + lines[-1:]) if lines else []:
             match = _ISOLATED_NUMBER.match(candidate)
             if match:
-                mapping.setdefault(int(match.group(1)), index)
-    return mapping
+                candidates.append((index, int(match.group(1))))
+    if not candidates:
+        return {}
+    offsets = Counter(printed - index for index, printed in candidates)
+    offset = offsets.most_common(1)[0][0]
+    return {printed: index for index, printed in candidates if printed - index == offset}
 
 
 def resolve_page(claimed: int, printed: Mapping[int, int]) -> int:
     return printed.get(claimed, claimed)
 
 
+def _in_order(bodies: Mapping[int, str], wanted: list[str]) -> int | None:
+    """Page of the first fragment when the fragments appear in order on non-decreasing pages (an elision may cross a page break)."""
+    order = sorted(n for n, body in bodies.items() if body.strip())
+    first, position = None, 0
+    for w in wanted:
+        for i in range(position, len(order)):
+            if w in bodies[order[i]]:
+                first = order[i] if first is None else first
+                position = i
+                break
+        else:
+            return None
+    return first
+
+
 def find_in_window(pages: Mapping[int, str], citation: str, index: int, window: int = 1) -> int | None:
     wanted = [normalize(f) for f in fragments(citation)]
-    for n in range(index - window, index + window + 1):
-        body = normalize(pages.get(n, ""))
-        if body.strip() and all(w in body for w in wanted):
-            return n
-    return None
+    return _in_order({n: normalize(pages.get(n, "")) for n in range(index - window, index + window + 1)}, wanted)
 
 
 def locate(pages: Mapping[int, str], citation: str) -> int | None:
-    """First page index containing the citation anywhere (for the report, not for acceptance)."""
-    wanted = [normalize(f) for f in fragments(citation)]
-    for n in sorted(pages):
-        if all(w in normalize(pages[n]) for w in wanted):
-            return n
-    return None
+    """First page index of a span containing the citation anywhere (for the report, not for acceptance)."""
+    return _in_order({n: normalize(body) for n, body in pages.items()}, [normalize(f) for f in fragments(citation)])
 
 
 @dataclass(frozen=True)
