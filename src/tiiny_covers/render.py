@@ -9,14 +9,20 @@ from PIL import Image, ImageStat
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.prompts import load
-from tiiny_covers.tiiny_client import RunContext
+from tiiny_covers.tiiny_client import RunContext, build_image_cmd, format_cmd
 
 STEP = "render"
 
 
-def plan(paths: BookPaths, names: tuple[str, ...] = ()) -> list[tuple[str, str]]:
+def pending(paths: BookPaths, names: tuple[str, ...] = ()) -> list[tuple[str, str]]:
     """(name, prompt) pairs still to render: everything not on disk, plus the `names` asked for (redo)."""
     return [(n, e["prompt"]) for n, e in sorted(load(paths).items()) if n in names or not paths.render(n).is_file()]
+
+
+def plan(paths: BookPaths, config: BookConfig) -> list[str]:
+    """The exact image commands a run would execute (prompt text summarised)."""
+    return [format_cmd(build_image_cmd(f"<prompt: {len(prompt)} chars>", paths.render(name), config.model("image"),
+                                       f"{config.image_size[0]}x{config.image_size[1]}", config.image_steps)) for name, prompt in pending(paths)]
 
 
 def is_blank(path, min_std: float) -> bool:
@@ -25,7 +31,7 @@ def is_blank(path, min_std: float) -> bool:
 
 
 def run(paths: BookPaths, config: BookConfig, ctx: RunContext, names: tuple[str, ...] = ()) -> str:
-    todo = plan(paths, names)
+    todo = pending(paths, names)
     skipped = len(load(paths)) - len(todo)
     for name, prompt in todo:
         started = time.monotonic()

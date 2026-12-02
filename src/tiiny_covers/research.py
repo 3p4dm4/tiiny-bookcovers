@@ -17,7 +17,7 @@ from tiiny_covers import compose
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.templates import render_template
-from tiiny_covers.tiiny_client import RunContext
+from tiiny_covers.tiiny_client import RunContext, build_run_cmd, format_cmd
 
 STEP = "research"
 SECTIONS = ("Recurring schemes", "Thumbnail verdicts", "Clichés to avoid", "Free space")
@@ -45,8 +45,16 @@ def build_prompt(config: BookConfig) -> str:
                            language=config.language, sections=SECTIONS)
 
 
+def plan(paths: BookPaths, config: BookConfig) -> list[str]:
+    prompt = build_prompt(config)
+    return [format_cmd(build_run_cmd(f"<prompt: {len(prompt)} chars>", config.model("vlm"), SYSTEM, [paths.provino, paths.provino_miniature]))]
+
+
 def run(paths: BookPaths, config: BookConfig, ctx: RunContext, fetch: Fetcher = default_fetch) -> str:
     paths.ensure_dirs()
+    if not config.isbns:
+        ctx.log("[research] no shelf ISBNs configured: nothing to analyse")
+        return "0 shelf covers"
     covers = []
     for isbn in config.isbns:
         dst = paths.research_cover(isbn)

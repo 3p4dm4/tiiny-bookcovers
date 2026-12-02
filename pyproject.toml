@@ -29,7 +29,7 @@ tiiny-covers = "tiiny_covers.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-tiiny_covers = ["templates/*.html", "templates/*.txt"]
+tiiny_covers = ["templates/*.html", "templates/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

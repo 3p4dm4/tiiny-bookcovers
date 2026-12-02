@@ -113,15 +113,42 @@ def real_config(render_book: BookPaths) -> BookConfig:
     return BookConfig.load(render_book.config)
 
 
+def write_pdf(path: Path, texts: list[str]) -> Path:
+    """A PDF with one page per text (PyMuPDF), for the extract step."""
+    import pymupdf
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    doc = pymupdf.open()
+    for text in texts:
+        doc.new_page().insert_text((72, 72), text, fontsize=11)
+    doc.save(str(path))
+    doc.close()
+    return path
+
+
 # ---------------------------------------------------------------- device boundary fake
 class FakeClient:
     """Stands in for TiinyClient: canned text answers keyed by a prompt substring, images written as noisy PNGs."""
 
-    def __init__(self, answers: dict[str, str] | None = None, blank: bool = False, size: tuple[int, int] = (832, 1280)):
+    def __init__(self, answers: dict[str, str] | None = None, blank: bool = False, size: tuple[int, int] = (832, 1280),
+                 states: dict[str, str] | None = None):
         self.answers = answers or {}
         self.blank = blank
         self.size = size
+        self.states = states or {}  # model id -> RUNNING | NOT_RUNNING | MISSING | CANNOT_LOAD (default RUNNING)
         self.calls: list[tuple] = []
+
+    def ensure_loaded(self, model_id: str, dry_run: bool = False):
+        from tiiny_covers.tiiny_client import EnsureResult, ModelState
+
+        kind = self.states.get(model_id, "running")
+        self.calls.append(("ensure", model_id, dry_run))
+        before = ModelState(model_id, kind, need=48, free=16.0, suggestions=("tiiny unload acme/Other (49%)",))
+        if kind == "not running" and not dry_run:
+            self.states[model_id] = "running"
+            return EnsureResult(before, f"loaded (16% free -> 68% free): tiiny load {model_id}", ModelState(model_id, "running", 48, 68.0))
+        action = {"missing": f"missing: tiiny download {model_id}", "cannot load": "cannot load: NPU 84% used, need 48%, free >= 33%: tiiny unload acme/Other (49%)"}
+        return EnsureResult(before, action.get(kind, f"would load: tiiny load {model_id}" if dry_run else f"tiiny load {model_id}"))
 
     def run_text(self, prompt: str, model: str, timeout: int, **flags) -> str:
         self.calls.append(("text", prompt, model, timeout, flags))

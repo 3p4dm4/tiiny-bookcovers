@@ -153,17 +153,19 @@ def up_to_date(records: list[Record], step: str, inputs: dict[str, str], outputs
 def audit(paths: BookPaths, records: list[Record]) -> list[str]:
     """Everything that does not hold anymore: chain problems + outputs missing or changed."""
     problems = list(verify_chain(records))
+    latest: dict[str, tuple[Record, str]] = {}  # an output rewritten by a later step is judged by that later record
     for rec in records:
-        if rec.status not in (STATUS_OK, STATUS_SKIPPED):
+        if rec.status in (STATUS_OK, STATUS_SKIPPED):
+            for rel, digest in rec.outputs.items():
+                latest[rel] = (rec, digest)
+    for rel, (rec, digest) in sorted(latest.items()):
+        try:
+            current = file_digest(paths.under_root(rel))
+        except ValueError:
+            problems.append(f"record {rec.seq} ({rec.step}): output {rel} escapes the book directory")
             continue
-        for rel, digest in rec.outputs.items():
-            try:
-                current = file_digest(paths.under_root(rel))
-            except ValueError:
-                problems.append(f"record {rec.seq} ({rec.step}): output {rel} escapes the book directory")
-                continue
-            if current != digest:
-                problems.append(f"record {rec.seq} ({rec.step}): output {rel} is {current}, recorded {digest[:12]}")
+        if current != digest:
+            problems.append(f"record {rec.seq} ({rec.step}): output {rel} is {current}, recorded {digest[:12]}")
     return problems
 
 
