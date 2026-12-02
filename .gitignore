@@ -22,3 +22,6 @@ htmlcov/
 # Editor / SO
 .DS_Store
 *.swp
+
+# graphify knowledge graph (local artifact, regenerable with /graphify . --update)
+graphify-out/
