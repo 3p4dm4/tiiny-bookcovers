@@ -56,6 +56,11 @@ unload (never), other languages, full-size runs (all 23 ISBNs, all proposals).
   and crashed on a book whose research had not run (S001's dry-run stopped earlier because the VLM could not
   load). NPU-full path observed read-only: `Qwen/Qwen3.6-35B-A3B` → `cannot load, need 47, free 16`, suggestion
   `tiiny unload huihui… (48 %)` never issued; unknown model → `missing`.
+- **T3 research, real, 2026-12-03:** `run --step research` → ok in **208.8 s** (23 ISBNs downloaded in 13 s, all
+  found; VLM call with the two contact sheets (1280×5460 + 1100×1252) ≈ 3.3 min), analysis 529 words with the four
+  headings, validate clean, checkpoint seq 8. Finding: the analysis came out **in English** although the prompt says
+  "Write in it" — accepted as a declared choice (model-facing intermediate artifact; the prompts for the image model
+  are English by design); the language that matters is the one printed on the covers, checked by T6.
 
 ## Files
 

@@ -9,7 +9,7 @@ sprint_doc: sprints/S002_real_run.md
 sprint_toon: sprints/S002_real_run.toon
 current_focus: S002_real_run
 last_sprint_closed: S001_foundation
-sprint_status_next: 'T0 resolved by the owner 2026-12-02 (Huihui loaded, 48%); T1+T2 done 2026-12-03 (probes, strip_reasoning, dry-run crash fixed, 141 tests); T3 real research next'
+sprint_status_next: 'T0 resolved by the owner 2026-12-02 (Huihui loaded, 48%); T1-T3 done 2026-12-03 (probes, strip_reasoning, dry-run crash fixed, research real 208.8s, 144 tests); T4 ideas real next'
 pending_decision: 'none — Q1 resolved (Huihui loaded); Q2 (default VLM = Huihui-Ornith) stands unless vetoed'
 review_2026_12_02:
   reviewer: 'pi -p --provider flowstate --model qwen3.8-27b-mtp (T7 packet: ideas/prompts/render/research/verify + templates + tests)'
