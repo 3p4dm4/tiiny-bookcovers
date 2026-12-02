@@ -18,6 +18,9 @@ DISCOVER → PLAN → SPEC → SPRINT-BRIEF → EXECUTE → CHECK → close.
 - **EXECUTE** — one task in progress at a time. Karpathy principles for the phase, kept in context:
   `python3 _SHARED/llm_tools/karpathy_review.py --prompt-only --phase <PLAN|SPEC|EXECUTE|CHECK>`.
 - **CHECK** — the review packet (§4). **Close** — against the Definition of Done (§3).
+- **Knowledge graph** — `graphify . --update` after every commit, with a local fleet model only
+  (`pi -p --provider flowstate --model qwen3.8-27b-mtp`); the node/edge diff goes in the commit body
+  (standing convention, 2026-12-02; `graphify-out/` is gitignored).
 
 ## 2. Rules of the codebase (enforced, not hoped)
 

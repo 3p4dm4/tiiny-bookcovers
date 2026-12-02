@@ -3,13 +3,14 @@ status: active
 phase: execute
 branch: main
 last_updated: '2026-12-02'
-sprint: S001_foundation
+sprint: S002_real_run
 sprint_status: closed  # executed, deep-reviewed (1 P0, 6 P1 fixed), Karpathy gate passa, closed 2026-12-02 (report: docs/sprint_reports/S001_foundation.md)
-sprint_doc: sprints/S001_foundation.md
-sprint_toon: sprints/S001_foundation.toon
-current_focus: null
+sprint_doc: sprints/S002_real_run.md
+sprint_toon: sprints/S002_real_run.toon
+current_focus: S002_real_run
 last_sprint_closed: S001_foundation
-pending_decision: 'sprint 2 = first real run on the Tiiny Pocket (Q1: free the NPU); needs a sprint brief before any work'
+sprint_status_next: 'brief written 2026-12-02; T0 = Q1 (the owner); no code task started'
+pending_decision: 'Q1 (T0 of S002): free the NPU >=33% (unload MiniMax-H3-Turbo 49%) so Huihui-Ornith 48% fits, or load it yourself, or defer — the owner decides'
 review_2026_12_02:
   reviewer: 'pi -p --provider flowstate --model qwen3.8-27b-mtp (T7 packet: ideas/prompts/render/research/verify + templates + tests)'
   fixed_in_session:

@@ -1,0 +1,87 @@
+# Sprint S002 — First real run: Tiiny in the loop
+
+## Objective
+
+Prove the S001 pipeline end to end on the real device for one book (`data/cenere_e_sole`): research → ideas →
+prompts → render → verify, with every model call on the Tiiny, every output checkpointed and audited, and no
+manual step except the device decision that belongs to the owner (Q1).
+
+## Scope
+
+**In:** the CLI surface probes left in `to_verify` (T1); readiness and the "NPU full → stops with the fix
+command" path on the real device (T2); one real run of each phase on bounded subsets (T3–T6); one full `run`,
+`audit` and one `redo` (T7); docs with the observed numbers (T8); report, graph, status (Tdoc, Tstatus).
+**Out (sprint 3+):** GUI/web gallery, multi-book batches, host OCR (tesseract), model downloads, any automatic
+unload (never), other languages, full-size runs (all 23 ISBNs, all proposals).
+
+## Assumptions (declared before coding)
+
+- **A1** Q1 is the owner's decision and a human action on the device: the app never unloads (test-guarded). T3
+  cannot start until the VLM (Huihui-Ornith, 48 %) is loaded — by the owner, or by the app's `load -y` once the
+  NPU has room. Observed 2026-12-02: 84 % compute, no VLM loaded; re-observed read-only at T2.
+- **A2** Q2: default VLM = Huihui-Ornith unless vetoed before T3.
+- **A3** Images come from Z-Image-Turbo, already loaded (23 %): no load. One heavy model at a time — no render
+  while a VLM call is in flight.
+- **A4** Test book = `data/cenere_e_sole` (S001 A5). It stays until S002 closes, then it is deletable.
+- **A5** Bounded subsets to limit NPU time: research 6 of 23 ISBNs (one contact sheet), 3 proposals, 3 prompts,
+  3 renders, verify all 3. Full sizes are sprint 3.
+- **A6** The 2023 PDF of the book is still not available (S001 A4): `extract` runs on the fixture PDF; the
+  printed page numbers of the real book stay unverified.
+- **A7** `main`; one commit per task with durations (wall clock, `--json` when honored) and NPU readings
+  before/after in the body; TOON `in_progress` only for the task being done.
+- **A8** Knowledge graph: `graphify . --update` after every commit, with a local fleet model only
+  (`pi -p --provider flowstate --model qwen3.8-27b-mtp`); the node/edge diff goes in the body of Tdoc.
+
+## Verified Evidence (pre-computed — do not re-explore)
+
+- Device observed 2026-12-02 (S001): service 0.1.58; `status` NPU-COMPUTE 84.0 %; `top`: MiniMax-H3-Turbo 49,
+  VoxCPM2 7, Whisper-large-v3-turbo 5, Z-Image-Turbo 23 — no VLM. Parsers tested against `tests/fixtures/tiiny/*.txt`.
+- Offline path green on the fixture: extract 94 pages, compose 12 covers, gallery v3; `run` stops at research
+  with exit 2; `audit` no drift; 138 tests; S001 closed 2026-12-02 (`docs/sprint_reports/S001_foundation.md`).
+- Research is the only HTTP in the project (`config.COVER_URL`, IBS pattern `{isbn}_0_0_536_0_75.jpg`, injectable
+  `fetch`); the VLM sees the contact sheets and the book through `-f`.
+- Verify is a citation check: the VLM reads the rendered cover; printed page numbers are mapped to PDF pages
+  through the `⟦p.N⟧` markers.
+
+## Files
+
+No new module expected. Touched: `tiiny_client.py` (parser fixes from T1), `research.py` / `ideas.py` /
+`prompts.py` / `render.py` / `verify.py` (validator fixes from real outputs), `tests/fixtures/tiiny/*` and the
+tests that read them, `docs/process.md` §5, `README.md`, `docs/concept.md`.
+
+## Tasks
+
+- **T0 (the owner, before T3)** — Q1: free the NPU or load the VLM yourself, or defer S002. No code.
+- **T1** CLI surface probes — `-f txt` / `-f pdf` attachment and `⟦p.N⟧` visibility, `--json` shape of `run` /
+  `run image`, accepted `--thinking-depth` values, tokens/s on a 36k-token prompt. Probes use ≤ 20-token prompts on
+  the already loaded model: no load, no unload. One fixture per probe.
+- **T2** Readiness on the real device — live `ls` / `top` / `status` against the fixtures; `run --dry-run` in full;
+  the "NPU full → stops with the fix command" path observed; NPU readings recorded.
+- **T3** research, real — 6 ISBNs → downloads → one contact sheet → VLM analysis → validate → checkpoint.
+- **T4** ideas + prompts, real — 3 proposals, 3 prompts; validators; checkpoints.
+- **T5** render, real — 3 covers with Z-Image-Turbo → compose → gallery; durations; `redo` of one cover.
+- **T6** verify, real — the VLM reads the 3 covers; citations checked against `pages.json`; stray page numbers and
+  English flagged.
+- **T7** end to end — one `run` with every phase real on the fixture book; `audit` no drift; NPU before/after;
+  0 gateway calls at runtime (no-bypass test extended to the real-run path).
+- **T8** docs — README real-run quickstart with the observed durations; `process.md` §5 with the observed
+  etiquette numbers; `concept.md` corrections.
+- **Tdoc** sprint report `docs/sprint_reports/S002_real_run.md` + knowledge-graph diff.
+- **Tstatus** `.project/status.yaml` + `~/.claude/plans/_index.json`.
+
+## Acceptance Criteria
+
+1. Every phase executed at least once on the device, output verified, one checkpoint per phase.
+2. `run` end to end on the fixture book: exit 0; `audit` no drift.
+3. No unload ever issued (test-guarded); 0 gateway calls at runtime (AST test).
+4. Durations and NPU readings in the commit bodies.
+5. Review packet green; ui-review of the real gallery 0 blocking / 0 should-fix.
+6. Karpathy gate `passa` on the sprint diff.
+
+## Risks
+
+- The NPU stays full → T3+ blocked: the sprint pauses at T2; nothing is forced.
+- `--json` not honored by `run` → parse the text output as for `status` (S001 A3).
+- IBS URL pattern dead → research stops with a clear error; the legacy covers are the fallback (declared, not silent).
+- VLM output drift (page numbers, English) → the validators drop the item; the fix goes in the validators, not in
+  the prompts.
