@@ -123,6 +123,20 @@ def test_dry_run_printes_every_phase_and_the_planned_commands_without_touching_s
     assert all(c[0] == "ensure" and c[2] is True for c in fake.calls) and not book.state.exists() and not book.gallery.exists()
 
 
+def test_dry_run_with_the_vlm_loaded_plans_every_phase_even_before_research_ran(tmp_path, real_font):
+    """Regression (S002 T2, real device 2026-12-03): with the VLM loaded the dry-run reached prompts.plan, which
+    read ideas/citations.json without a guard and crashed on a book whose research had not run."""
+    book, config = _prepared(tmp_path, real_font)
+    assert not book.analysis.exists() and not book.citations.exists()
+    fake = FakeClient(states={config.model("vlm"): RUNNING, config.model("image"): RUNNING})
+    lines = _lines()
+    code, outcomes = pipeline.run(book, config, RunContext(fake, 0, True, log=lambda _: None), dry_run=True, out=lines.append)
+    assert code == pipeline.EXIT_OK and [o.status for o in outcomes] == ["planned"] * 7
+    assert outcomes[3].detail.startswith("tiiny run -p") and outcomes[3].model_state == RUNNING
+    assert "planned: 1 command(s) (inputs not there yet: ideas/citations.json)" in "\n".join(lines)
+    assert "Traceback" not in "\n".join(lines) and not book.state.exists()
+
+
 def test_real_run_loads_a_stopped_model_once_and_stops_with_exit_2_when_it_cannot(tmp_path, real_font):
     book, config = _prepared(tmp_path, real_font)
     fake = FakeClient(states={config.model("vlm"): CANNOT_LOAD})

@@ -209,3 +209,15 @@ def test_run_text_returns_the_answer_only_when_the_model_reasons():
     marked = (FIXTURES / "run_attach_txt.txt").read_text(encoding="utf-8")  # -f text.txt keeps the page markers
     assert strip_reasoning(marked) == "\u27e6p.1\u27e7, \u27e6p.2\u27e7"
     assert strip_reasoning("plain answer\n") == "plain answer"
+
+
+def test_live_tables_with_the_vlm_loaded_parse_like_the_fixtures():
+    """Captured 2026-12-03 (S002 T2): Huihui-Ornith loaded, MiniMax gone, NPU 84 % = 48+7+5+1+23."""
+    loaded = tc.parse_top(_fixture("top_vlm_loaded.txt"))
+    by_name = {m.id.split("/")[1]: m.npu_usage for m in loaded}
+    assert by_name == {"VoxCPM2": 7, "Whisper-large-v3-turbo": 5, "Qwen3-Embedding-0.6B": 1, "Z-Image-Turbo": 23, HUIHUI.split("/")[1]: 48}
+    status = tc.parse_status(_fixture("status_vlm_loaded.txt"))
+    assert status.npu_compute == 84.0 and status.connected is True
+    tables = {"ls": "ls.txt", "top": "top_vlm_loaded.txt", "status": "status_vlm_loaded.txt"}
+    client = TiinyClient(lambda argv, timeout: (0, _fixture(tables[argv[1]])))
+    assert client.model_state(HUIHUI).state == RUNNING and client.model_state(MINIMAX).state == CANNOT_LOAD  # 84 % + 49 % > 100 %

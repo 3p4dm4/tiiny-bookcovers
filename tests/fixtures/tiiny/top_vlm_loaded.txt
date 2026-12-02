@@ -1,0 +1,10 @@
+NPU Used: 84.00%
++-------------------------------------------+-----------------------------------------------------+------------------+---------+
+|Model Name                                 |Model ID                                             |Model Type        |NPU Usage|
++-------------------------------------------+-----------------------------------------------------+------------------+---------+
+|VoxCPM2                                    |openbmb/VoxCPM2                                      |Text-to-Speech    |7%       |
+|Whisper-large-v3-turbo                     |openai/Whisper-large-v3-turbo                        |ASR               |5%       |
+|Qwen3-Embedding-0.6B                       |Qwen/Qwen3-Embedding-0.6B                            |Text Embedding    |1%       |
+|Z-Image-Turbo                              |Tongyi-MAI/Z-Image-Turbo                             |Text-to-Image     |23%      |
+|Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo|huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo|Image-Text-to-Text|48%      |
++-------------------------------------------+-----------------------------------------------------+------------------+---------+

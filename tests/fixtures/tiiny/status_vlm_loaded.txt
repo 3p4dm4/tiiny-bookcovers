@@ -1,0 +1,14 @@
+Device: 192.168.2.114
+Connected: True
+Activated: True
+Service version: 0.1.58
+NPU-COMPUTE  [██████████████████████████████████      ] 84.0%
+SOC          [██████████                              ] 25.3%
+RAM          [████████████████                        ] 41.1% 12.8 / 31.1 GiB 
+DISK         [█████████████████████                   ] 53.1% 461.7 / 869.8 GiB 
+NPU-RAM      [████████████████████████                ] 59.7% 28.6 / 47.9 GiB 
+  openbmb/VoxCPM2 7%
+  openai/Whisper-large-v3-turbo 5%
+  Qwen/Qwen3-Embedding-0.6B 1%
+  Tongyi-MAI/Z-Image-Turbo 23%
+  huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo 48%

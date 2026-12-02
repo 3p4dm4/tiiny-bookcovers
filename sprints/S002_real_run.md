@@ -50,6 +50,12 @@ unload (never), other languages, full-size runs (all 23 ISBNs, all proposals).
   seen exactly; `-f file.pdf`: markers become `?p.1?` (device-side extraction loses them) → the book travels
   as `text.txt`, never as PDF; `-f image.png` (832×1280): described correctly. `--thinking-depth bogus` is
   accepted silently → not validated, not used by the app.
+- **T2 readiness on the real device, 2026-12-03:** live `ls`/`top`/`status` parse like the fixtures (captured as
+  `top_vlm_loaded.txt` / `status_vlm_loaded.txt`, test); `run --dry-run` exits 0 with 7 steps planned. Found and
+  fixed: with the VLM loaded the dry-run reached `prompts.plan`, which read `ideas/citations.json` without a guard
+  and crashed on a book whose research had not run (S001's dry-run stopped earlier because the VLM could not
+  load). NPU-full path observed read-only: `Qwen/Qwen3.6-35B-A3B` → `cannot load, need 47, free 16`, suggestion
+  `tiiny unload huihui… (48 %)` never issued; unknown model → `missing`.
 
 ## Files
 

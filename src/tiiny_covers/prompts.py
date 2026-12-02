@@ -89,7 +89,8 @@ def build_prompt(config: BookConfig, verified: list[dict], analysis: str) -> str
 
 def plan(paths: BookPaths, config: BookConfig) -> list[str]:
     from tiiny_covers.ideas import load_verified
-    prompt = build_prompt(config, load_verified(paths)[0], paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else "")
+    verified = load_verified(paths)[0] if paths.citations.is_file() else []  # dry-run: ideas not run yet
+    prompt = build_prompt(config, verified, paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else "")
     return [format_cmd(build_run_cmd(f"<prompt: {len(prompt)} chars>", config.model("vlm")))]
 
 
