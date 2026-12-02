@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from types import ModuleType
 from typing import Callable
 
-from tiiny_covers import compose, extract, gallery, ideas, prompts, render, research, state
+from tiiny_covers import compose, extract, gallery, ideas, prompts, render, research, state, verify
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.state import Entry, Record
@@ -20,8 +20,8 @@ from tiiny_covers.tiiny_client import (CANNOT_LOAD, MISSING, NOT_RUNNING, RUNNIN
 EXIT_OK, EXIT_FAILED, EXIT_NOT_READY = 0, 1, 2
 UNREACHABLE = "unreachable"
 ENTRY_ERR = (TiinyError, FileNotFoundError, ValueError, OSError, state.StateError)  # what a step may raise; anything else is a bug
-VERSION = {name: 1 for name in ("extract", "research", "ideas", "prompts", "render", "compose", "gallery")}  # bump a step when its code or template changes
-VERSION["gallery"] = 3  # 2: cards reflow at 320 px; 3: long unbreakable words wrap in cards (ui-review 2026-12-02)
+VERSION = {name: 1 for name in ("extract", "research", "ideas", "prompts", "render", "compose", "verify", "gallery")}  # bump a step when its code or template changes
+VERSION["gallery"] = 4  # 2: cards reflow at 320 px; 3: long unbreakable words wrap in cards; 4: visual QC badge per card (ui-review 2026-12-02)
 
 
 @dataclass(frozen=True)
@@ -40,6 +40,7 @@ STEPS: dict[str, StepSpec] = {
     "prompts": StepSpec("prompts", prompts, "vlm", ("book.toml", "ideas/citations.json"), ("prompts.json",)),
     "render": StepSpec("render", render, "image", ("book.toml", "prompts.json"), ("renders/",)),
     "compose": StepSpec("compose", compose, None, ("book.toml", "renders/"), ("covers/", "CONFRONTO.png", "MINIATURE_160px.png")),
+    "verify": StepSpec("verify", verify, "vlm", ("book.toml", "covers/"), ("verify/",)),
     "gallery": StepSpec("gallery", gallery, None, ("book.toml", "covers/", "prompts.json"), ("gallery.html",)),
 }
 ORDER = tuple(STEPS)

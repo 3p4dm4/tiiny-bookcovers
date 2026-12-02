@@ -6,11 +6,17 @@ The model cites printed page numbers (the isolated numbers it saw); `pages` is k
 
 from __future__ import annotations
 
+import json
 import re
+import time
 import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping
+
+from tiiny_covers.config import BookConfig
+from tiiny_covers.paths import BookPaths
+from tiiny_covers.tiiny_client import RunContext, build_run_cmd, format_cmd
 
 _NON_WORD = re.compile(r"[^0-9a-z]+")
 _ISOLATED_NUMBER = re.compile(r"^\s*(\d{1,4})\s*$")
@@ -106,3 +112,108 @@ def check(pages: Mapping[int, str], citation: str, page: int, printed: Mapping[i
     index = resolve_page(page, printed or {})
     found = find_in_window(pages, citation, index) if citation.strip() else None
     return Check(citation, page, found, None if found is not None else locate(pages, citation))
+
+
+# ---------------------------------------------------------------- visual QC of a composed cover (S002 T6)
+QC_SYSTEM = "You are a precise OCR reader for book covers."
+QC_PROMPT = ("Transcribe exactly every text block visible on this book cover, one per line, in reading order. "
+             "Do not translate, correct or add anything. On the last line write `LANG: ` followed by the language of "
+             "the text (it, en, other). If the cover has no text, write only the LANG line.")
+_ENGLISH = (" the ", " and ", " of ", " with ", " by ", " a ", " an ", " novel ", " story ")
+
+
+@dataclass(frozen=True)
+class CoverQC:
+    """What the VLM read on one composed cover, checked against the book: the title is mandatory, subtitle and
+    author are reported when missing, isolated numbers and English stop the cover from being `ok`."""
+
+    name: str
+    lines: tuple[str, ...]
+    lang: str
+    title_missing: tuple[str, ...]
+    optional_missing: tuple[str, ...]
+    stray_numbers: tuple[str, ...]
+    english: tuple[str, ...]
+
+    @property
+    def problems(self) -> list[str]:
+        out: list[str] = []
+        if self.title_missing:
+            out.append(f"title missing: {', '.join(self.title_missing)}")
+        out += [f"{label} missing" for label in self.optional_missing]
+        out += [f"stray page number: {n}" for n in self.stray_numbers]
+        if self.english:
+            out.append(f"English: {', '.join(w.strip() for w in self.english)}")
+        return out
+
+    @property
+    def ok(self) -> bool:
+        return not (self.title_missing or self.stray_numbers or self.english)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {**asdict(self), "ok": self.ok, "problems": self.problems}
+
+
+def parse_transcription(text: str) -> tuple[list[str], str]:
+    """(text lines, language) from the VLM answer; the trailing `LANG:` line carries the language."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    lang = "unknown"
+    if lines and lines[-1].upper().startswith("LANG:"):
+        lang = lines.pop()[5:].strip().lower() or "unknown"
+    return lines, lang
+
+
+def assess(lines: list[str], lang: str, config: BookConfig, name: str) -> CoverQC:
+    """Pure: the lines the VLM read on a cover against the book's expected text."""
+    said = normalize(" ".join(lines))
+    expected = (("subtitle", " ".join(config.subtitle)), ("author", config.author))
+    lowered = " " + " ".join(lines).lower() + " "
+    english = tuple(word for word in _ENGLISH if word in lowered)
+    return CoverQC(name, tuple(lines), lang,
+                   tuple(part for part in config.title_parts if normalize(part) not in said),
+                   tuple(label for label, value in expected if value and normalize(value) not in said),
+                   tuple(line for line in lines if _ISOLATED_NUMBER.match(line)),
+                   english + (("lang: en",) if lang == "en" else ()))
+
+
+def load_qc(paths: BookPaths) -> dict[str, Any] | str:
+    """verify/qc.json by cover name, or a problem sentence (unreadable or malformed input is a problem, never a traceback)."""
+    if not paths.qc.is_file():
+        return {}
+    try:
+        data = json.loads(paths.qc.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) and all(isinstance(v, dict) for v in data.values()) else "qc.json is not an object of covers"
+    except (OSError, ValueError) as e:
+        return f"qc.json unreadable or malformed ({type(e).__name__})"
+
+
+def plan(paths: BookPaths, config: BookConfig) -> list[str]:
+    return [format_cmd(build_run_cmd(f"<prompt: {len(QC_PROMPT)} chars>", config.model("vlm"), QC_SYSTEM, [cover]))
+            for cover in sorted(paths.covers.glob("*.png"))]
+
+
+def run(paths: BookPaths, config: BookConfig, ctx: RunContext) -> str:
+    """The VLM reads every composed cover; verify/qc.json keeps what it read and the verdict per cover."""
+    report: dict[str, Any] = {}
+    for cover in sorted(paths.covers.glob("*.png")):
+        started = time.monotonic()
+        lines, lang = parse_transcription(ctx.client.run_text(QC_PROMPT, config.model("vlm"), config.call_timeout, system=QC_SYSTEM, files=[cover]))
+        qc = assess(lines, lang, config, cover.stem)
+        report[qc.name] = {**qc.as_dict(), "seconds": round(time.monotonic() - started, 1)}
+        ctx.log(f"[verify] {qc.name}: {'ok' if qc.ok else '; '.join(qc.problems)} ({report[qc.name]['seconds']}s)")
+    paths.qc.parent.mkdir(parents=True, exist_ok=True)
+    paths.qc.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    flagged = [n for n, r in report.items() if not r["ok"]]
+    return f"{len(report)} cover(s) read, {len(flagged)} flagged: {', '.join(flagged) or 'none'}"
+
+
+def validate(paths: BookPaths, config: BookConfig) -> list[str]:
+    """Integrity only: every cover read, qc.json well formed; a flagged cover is a verdict, not a broken step."""
+    problems = []
+    qc = load_qc(paths)
+    if isinstance(qc, str):
+        return [f"verify/{paths.qc.name}: {qc}"]
+    for cover in sorted(paths.covers.glob("*.png")):
+        if cover.stem not in qc:
+            problems.append(f"verify: {cover.stem} not read")
+    return problems

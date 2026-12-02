@@ -20,7 +20,7 @@ DEFAULT_IMAGE_SIZE = f"{CANVAS_WIDTH}:{CANVAS_HEIGHT}"  # `tiiny run image --siz
 DEFAULT_VLM = "huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo"  # concept §9 Q2
 DEFAULT_IMAGE_MODEL = "Tongyi-MAI/Z-Image-Turbo"
 
-PHASES = ("extract", "research", "ideas", "prompts", "render", "compose", "gallery")
+PHASES = ("extract", "research", "ideas", "prompts", "render", "compose", "verify", "gallery")
 NOTO = "/usr/share/fonts/truetype/noto/"
 MONTserrat = "~/.fonts/Montserrat-Regular.ttf"
 
@@ -51,7 +51,7 @@ DEFAULTS: dict[str, Any] = {
                "confronto": {"cols": 3, "width": 400}, "miniature": {"cols": 6, "width": 160}},
     # wall-clock seconds per phase, and per device call
     "budgets": {"extract": 60, "research": 600, "ideas": 1800, "prompts": 900, "render": 3600, "compose": 120,
-                "gallery": 60, "call_timeout": 900},
+                "verify": 300, "gallery": 60, "call_timeout": 900},
     "research": {"isbns": [], "cover_url": COVER_URL, "cover_min_width": 160},  # COVER_URL: legacy rif/00_RIFERIMENTI.md
     "ideas": {"personas": ["art_director", "bookseller", "illustrator"], "samples": 2, "min_proposals": 5},
     "prompts": {"max_words": 90},

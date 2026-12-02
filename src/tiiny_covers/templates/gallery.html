@@ -108,6 +108,8 @@ button:hover { border-color: var(--color-accent); }
 .card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); overflow-wrap: anywhere; }
 .card__name { margin: 0; font-size: var(--fs-lg); line-height: 1.25; }
 .card__prompt { margin: 0; font-size: var(--fs-sm); color: var(--color-muted); }
+.card__qc { margin: 0; font-size: var(--fs-xs); color: var(--color-ok); }
+.card__qc[data-ok="false"] { color: var(--color-bad); }
 .lightbox { border: 0; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-lg); max-width: calc(100% - var(--space-8)); }
 .lightbox::backdrop { background: var(--color-backdrop); }
 .lightbox img { display: block; max-width: 100%; max-height: 85svh; height: auto; border-radius: var(--radius-sm); }
@@ -159,6 +161,7 @@ footer { margin-top: var(--space-8); font-size: var(--fs-xs); color: var(--color
       <div class="card__body">
         <h2 class="card__name">{{ c.label }}</h2>
         <p class="card__prompt">{{ c.prompt or 'No prompt recorded.' }}</p>
+        {% if c.qc is not none %}<p class="card__qc" data-ok="{{ 'true' if c.qc == 'ok' else 'false' }}">QC: {{ c.qc }}</p>{% endif %}
         <label class="card__pick"><input type="checkbox" name="redo" value="{{ c.name }}"> Re-render</label>
       </div>
     </li>

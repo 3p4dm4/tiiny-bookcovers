@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+
+import pytest
 from dataclasses import replace
 
 from tiiny_covers import gallery
@@ -69,3 +71,23 @@ def test_validate_catches_a_missing_page_an_unlinked_cover_and_a_raw_color(rende
     problems = gallery.validate(render_book, real_config)
     assert any("does not link L1_bicchiere_notte.png" in p for p in problems)
     assert any(p.startswith("ui_check rule/color-raw") for p in problems), problems
+
+
+def test_cards_show_the_visual_qc_verdict_when_verify_ran(render_book: BookPaths, real_config: BookConfig):
+    _composed(render_book, real_config)
+    names = sorted(p.stem for p in render_book.covers.glob("*.png"))
+    assert len(names) == 2
+    render_book.qc.parent.mkdir(parents=True)
+    render_book.qc.write_text(json.dumps({names[0]: {"ok": True, "problems": []},
+                                           names[1]: {"ok": False, "problems": ["stray page number: 12"]}}), encoding="utf-8")
+    prompts = json.loads(render_book.prompts.read_text(encoding="utf-8"))
+    cards = {c.name: c for c in gallery.cover_cards(render_book, prompts)}
+    assert cards[names[0]].qc == "ok" and cards[names[1]].qc == "stray page number: 12"
+    html = gallery.render(gallery.build_context(render_book, real_config, []))
+    assert 'class="card__qc" data-ok="true">QC: ok<' in html and 'class="card__qc" data-ok="false">QC: stray page number: 12<' in html
+    assert html.count('class="card__qc"') == 2
+    render_book.qc.write_text(json.dumps({names[0]: {"ok": True, "problems": []}}), encoding="utf-8")
+    assert {c.name: c.qc for c in gallery.cover_cards(render_book, prompts)} == {names[0]: "ok", names[1]: None}
+    render_book.qc.write_text("{broken", encoding="utf-8")
+    with pytest.raises(ValueError, match="unreadable"):
+        gallery.cover_cards(render_book, {})

@@ -80,6 +80,10 @@ class BookPaths:
     def covers(self) -> Path:
         return self.root / "covers"
 
+    @property
+    def qc(self) -> Path:
+        return self.root / "verify" / "qc.json"
+
     def render(self, name: str) -> Path:
         return self.under_root(f"renders/{name}.png")
 

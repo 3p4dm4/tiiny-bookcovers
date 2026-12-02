@@ -17,6 +17,7 @@ from typing import Any
 
 from PIL import Image
 
+from tiiny_covers import verify
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.state import Record
@@ -38,6 +39,7 @@ class CoverCard:
     thumb: str
     thumb_size: tuple[int, int]
     enlarged: bool
+    qc: str | None  # visual QC verdict: "ok", the problems, or None when verify has not run
 
 
 def short_model(model_id: str | None) -> str:
@@ -52,13 +54,22 @@ def thumbnail_uri(cover: Path, width: int = THUMB_WIDTH) -> tuple[str, tuple[int
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode("ascii"), (width, height)
 
 
+def qc_verdicts(paths: BookPaths) -> dict[str, str | None]:
+    """Cover name -> verdict sentence ("ok" or the problems), None where the cover was not read."""
+    qc = verify.load_qc(paths)
+    if isinstance(qc, str):
+        raise ValueError(qc)
+    return {name: ("ok" if entry.get("ok") else "; ".join(entry.get("problems", [])) or "flagged") for name, entry in qc.items()}
+
+
 def cover_cards(paths: BookPaths, prompts: dict[str, Any]) -> list[CoverCard]:
     cards = []
+    verdicts = qc_verdicts(paths)
     for cover in sorted(paths.covers.glob("*.png")):
         entry = prompts.get(cover.stem, {})
         thumb, size = thumbnail_uri(cover)
         cards.append(CoverCard(cover.stem, cover.stem.replace("_", " "), entry.get("prompt", ""), paths.relative(cover), thumb, size,
-                               bool(entry.get("enlarged", False))))
+                               bool(entry.get("enlarged", False)), verdicts.get(cover.stem)))
     return cards
 
 

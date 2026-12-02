@@ -115,7 +115,7 @@ def test_dry_run_printes_every_phase_and_the_planned_commands_without_touching_s
     lines = _lines()
     code, outcomes = pipeline.run(book, config, ctx, dry_run=True, out=lines.append)
     assert code == pipeline.EXIT_OK and [o.step for o in outcomes] == list(pipeline.ORDER)
-    assert [o.status for o in outcomes] == ["planned", "stopped", "stopped", "stopped", "planned", "planned", "planned"]
+    assert [o.status for o in outcomes] == ["planned", "stopped", "stopped", "stopped", "planned", "planned", "stopped", "planned"]
     assert [(o.step, o.model_state) for o in outcomes][:4] == [("extract", "not needed"), ("research", CANNOT_LOAD), ("ideas", CANNOT_LOAD), ("prompts", CANNOT_LOAD)]
     assert outcomes[4].model_state == RUNNING and outcomes[4].detail.startswith("tiiny run image -p '<prompt")
     text = "\n".join(lines)
@@ -131,7 +131,8 @@ def test_dry_run_with_the_vlm_loaded_plans_every_phase_even_before_research_ran(
     fake = FakeClient(states={config.model("vlm"): RUNNING, config.model("image"): RUNNING})
     lines = _lines()
     code, outcomes = pipeline.run(book, config, RunContext(fake, 0, True, log=lambda _: None), dry_run=True, out=lines.append)
-    assert code == pipeline.EXIT_OK and [o.status for o in outcomes] == ["planned"] * 7
+    assert code == pipeline.EXIT_OK and [o.status for o in outcomes] == ["planned"] * 8
+    assert outcomes[6].step == "verify" and outcomes[6].detail == "would run verify (inputs not there yet: covers/)"
     assert outcomes[3].detail.startswith("tiiny run -p") and outcomes[3].model_state == RUNNING
     assert "planned: 1 command(s) (inputs not there yet: ideas/citations.json)" in "\n".join(lines)
     assert "Traceback" not in "\n".join(lines) and not book.state.exists()
