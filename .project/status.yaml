@@ -4,10 +4,20 @@ phase: execute
 branch: main
 last_updated: '2026-12-02'
 sprint: S001_foundation
-sprint_status: active
+sprint_status: reviewed  # executed + deep-reviewed (1 P0, 6 P1 fixed in session); close = /sprint-close
 sprint_doc: sprints/S001_foundation.md
 sprint_toon: sprints/S001_foundation.toon
-pending_decision: GO to execute S001 (device-free sprint; Q1 only needed for sprint 2)
+pending_decision: 'GO to /sprint-close S001; then sprint 2 = first real run on the Tiiny Pocket (Q1: free the NPU)'
+review_2026_12_02:
+  reviewer: 'pi -p --provider flowstate --model qwen3.8-27b-mtp (T7 packet: ideas/prompts/render/research/verify + templates + tests)'
+  fixed_in_session:
+    - 'P0-1 prompts: provenance resolved by initial+position, unknown blocks dropped, validate checks idea/citation/page 1:1'
+    - 'P1-1 verify: elided citations may cross a page break (fragments in order, non-decreasing pages)'
+    - 'P1-2 verify: stray page numbers dropped by constant-offset filter'
+    - 'P1-3 prompts: looks_english needs an English function word and no Italian one'
+    - 'P1-4 config: personas whitelist; P1-6 min_proposals <= 5 x samples'
+    - 'P1-5 ideas/prompts: malformed JSON is a problem, never a traceback; pipeline validate backstop'
+  mutation_check: 'each fix caught by at least one test when reverted (7 mutations run, all killed)'
 decisions:
   deliverable: 'lean CLI (Typer) + static single-file HTML gallery with ui-check/ui-review gates'
   engine: 'all model work on Tiiny (VLM text+vision, Z-Image-Turbo images); no gateway at runtime'
@@ -26,5 +36,12 @@ material:
   imported_from: /tmp/sdn_cop
   imported_on: '2026-12-02'
   location: legacy/sdn_cop
-test_count: 0
-test_status: none
+test_count: 135
+test_status: green
+acceptance_2026_12_02:
+  dry_run: 'run data/cenere_e_sole --dry-run -> exit 0; research/ideas/prompts cannot load (NPU 84% used, MiniMax-H3-Turbo 49%), render running'
+  real_run: 'run -> extract skipped, research stopped, exit 2; extract/compose/gallery checkpointed by run --offline'
+  audit: 'no drift'
+  ui_check: 'strict: 0 findings'
+  ui_review: '320/1280, axe-core 4.14.0: 0 blocking, 0 should-fix after the card reflow fix, 1 note (no skip link)'
+  model_calls: 0

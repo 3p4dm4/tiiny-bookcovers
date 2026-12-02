@@ -39,24 +39,26 @@ DISCOVER → PLAN → SPEC → SPRINT-BRIEF → EXECUTE → CHECK → close.
       before writing "fixed".
 - [ ] Docs touched → full re-read of the changed section; YAML → `yaml.safe_load`.
 - [ ] Device touched (a model was loaded) → `tiiny top` before/after in the commit body; nothing unloaded.
-- [ ] `python -m tiiny_covers run data/<book> --dry-run` prints the planned commands without errors.
+- [ ] `python -m tiiny_covers run data/cenere_e_sole --dry-run` prints the planned commands without errors.
 
 ## 4. Review packet (a reviewer runs exactly this, from the project root)
 
 ```bash
 cd ~/Progetti/02_SOFTWARE/tiiny_covers
 P=~/Progetti/_SHARED/venv/bin/python3
-$P -m pytest -q                                                   # tests + AST no-bypass
-$P -m tiiny_covers run data/<book> --dry-run                      # planned commands, no device use
-$P -m tiiny_covers audit data/<book>                              # state hash chain vs disk
-$P ../_SHARED/skills/ui-check/scripts/ui_check.py src/tiiny_covers/templates/ --strict
-$P -m http.server 8765 -d data/<book> &                           # then, afterwards: kill %1
-$P ../_SHARED/skills/ui-review/scripts/ui_review.py http://127.0.0.1:8765/gallery.html \
+$P -m pytest -q                                                          # tests + AST no-bypass
+$P scripts/make_fixture_book.py                                          # data/cenere_e_sole from legacy/ (no model call)
+$P -m tiiny_covers run data/cenere_e_sole --dry-run                      # planned commands, no device use
+$P -m tiiny_covers run data/cenere_e_sole --offline                      # extract, compose, gallery
+$P -m tiiny_covers audit data/cenere_e_sole                              # state hash chain vs disk
+$P ../../_SHARED/skills/ui-check/scripts/ui_check.py src/tiiny_covers/templates/ --strict
+$P -m http.server 8766 -d data/cenere_e_sole &                           # then, afterwards: kill %1
+$P ../../_SHARED/skills/ui-review/scripts/ui_review.py http://127.0.0.1:8766/gallery.html \
     --out /tmp/ui-review/tiiny-covers --purpose 'compare composed book covers'
 git log -1 --format=%B                                            # evidence in the body
 ```
 
-`<book>` is a folder under `data/` (the first one is created by sprint 1). Review reports and captures go
+`data/cenere_e_sole` is the acceptance fixture (regenerable; everything under `data/` is gitignored). Review reports and captures go
 to `/tmp/ui-review/` and are summarised in the commit body, not committed.
 
 ## 5. Device etiquette (Tiiny Pocket)
