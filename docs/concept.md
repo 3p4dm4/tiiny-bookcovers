@@ -33,16 +33,18 @@ orchestrates, verifies and composes.
 
 ## 3. Pipeline
 
-| # | Step | Input | Who does the work | Output | Verified by |
-|---|------|-------|-------------------|--------|-------------|
-| 1 | `extract` | `book.pdf` | PyMuPDF, page-wise (code). Scanned pages → `tiiny run ocr` (phase 2) | `text.txt` with `⟦p.N⟧` markers, `pages.json` | page count = PDF pages |
-| 2 | `research` | shelf ISBNs in config (search automation: phase 2) | code: download covers (IBS image URL), contact sheets large + 160 px → **Tiiny VLM** `run -f provino.jpg`: recurring schemes, thumbnail verdicts, clichés, free space | `research/*.jpg`, `research/analysis.md` | sheets exist, answer parses |
-| 3 | `ideas` | text + subtitle + blurb + constraints + `analysis.md` | **Tiiny VLM** (256K ctx) × personas × samples → 5 proposals each, literal citation + page | `ideas/<persona>.md`, `ideas/citations.json` | **code**: every citation found in text (normalized), page ±1; proposals with 0 verified citations dropped |
-| 4 | `prompts` | verified ideas | **Tiiny VLM** → emblem prompts: one symbol, flat ground, empty upper third, no text, drawn technique, ≤ 90 words EN | `prompts.json` | code: word count, banned patterns (full scene + title), "no text" present |
-| 5 | `render` | `prompts.json` | `tiiny run image -m Tongyi-MAI/Z-Image-Turbo --size <image.size> --steps <image.steps>`, queue, skip existing, timeout 900 s | `renders/<name>.png` | file exists + dimensions; VLM QC (phase 2) |
-| 6 | `compose` | renders + typography config | PIL: enlarge emblem, author / bicolor title / subtitle, ink chosen by luminance; sheets | `covers/*.png`, `CONFRONTO.png`, `MINIATURE_160px.png` | images open, configured size |
-| 7 | `gallery` | all of the above | Jinja2 → `gallery.html` (one file, embedded thumbnails) | `gallery.html` | `ui_check.py` clean; `ui_review.py` on the rendered page |
-| 8 | `redo` | cover names | re-render → compose → gallery for the named covers only | — | same as 5–7 |
+| # | Step | Input | Model (Tiiny) | Who does the work | Output | Verified by |
+|---|------|-------|---------------|-------------------|--------|-------------|
+| 1 | `extract` | `book.pdf` | — (OCR model, phase 2) | PyMuPDF, page-wise (code). Scanned pages → `tiiny run ocr` (phase 2) | `text.txt` with `⟦p.N⟧` markers, `pages.json` | page count = PDF pages |
+| 2 | `research` | shelf ISBNs in config (search automation: phase 2) | `vlm` | code: download covers (IBS image URL), contact sheets large + 160 px → **Tiiny VLM** `run -f provino.jpg`: recurring schemes, thumbnail verdicts, clichés, free space | `research/*.jpg`, `research/analysis.md` | sheets exist, answer parses |
+| 3 | `ideas` | text + subtitle + blurb + constraints + `analysis.md` | `vlm` | **Tiiny VLM** (256K ctx) × personas × samples → 5 proposals each, literal citation + page | `ideas/<persona>.md`, `ideas/citations.json` | **code**: every citation found in text (normalized), page ±1; proposals with 0 verified citations dropped |
+| 4 | `prompts` | verified ideas | `vlm` | **Tiiny VLM** → emblem prompts: one symbol, flat ground, empty upper third, no text, drawn technique, ≤ 90 words EN | `prompts.json` | code: word count, banned patterns (full scene + title), "no text" present |
+| 5 | `render` | `prompts.json` | `image` | `tiiny run image -m <image.model> --size <image.size> --steps <image.steps>`, queue, skip existing, timeout 900 s | `renders/<name>.png` | file exists + dimensions; VLM QC (phase 2) |
+| 6 | `compose` | renders + typography config | — | PIL: enlarge emblem, author / bicolor title / subtitle, ink chosen by luminance; sheets | `covers/*.png`, `CONFRONTO.png`, `MINIATURE_160px.png` | images open, configured size |
+| 7 | `gallery` | all of the above | — | Jinja2 → `gallery.html` (one file, embedded thumbnails) | `gallery.html` | `ui_check.py` clean; `ui_review.py` on the rendered page |
+| 8 | `redo` | cover names | `image` | re-render → compose → gallery for the named covers only | — | same as 5–7 |
+
+`vlm` and `image` are roles named in `book.toml` (`models.vlm`, `models.image`), resolved to Model IDs in one place.
 
 `run` executes 1→7 in order, skipping steps whose inputs and outputs are unchanged (hashes in `state.json`).
 
@@ -53,8 +55,19 @@ about what runs, what is skipped and what fails. Model output is *data* that a v
 the pipeline advances — a fluent answer is never a green signal.
 
 **Runner** (`pipeline.py`), per step in order:
-1. **Preflight** (once per run): config schema, input files, device (`tiiny status` parsed) → exit 2 with the
-   exact fix; never an unload.
+1. **Model readiness, per phase** (before each phase, not once): for the model the phase needs, the app resolves
+   one of four states and acts — the table `phase · model · state · action` is printed, stored in the
+   checkpoint and shown in the gallery chips:
+
+   | state | how it is read | what the app does |
+   |---|---|---|
+   | `running` | listed in `tiiny top` | proceeds |
+   | `not running` | downloaded (`tiiny ls`), absent from `tiiny top` | **loads it** (`tiiny load -y`), re-reads `tiiny top`, records before/after NPU usage |
+   | `missing` | absent from `tiiny ls` | stops that phase with the exact `tiiny download <id>`; downloads only with `--download` (opt-in: 9–17 GB, store-dependent) |
+   | `cannot load` | NPU headroom (`tiiny status`) < the model's share (`tiiny ls`) | stops with exit 2 and the exact unload(s) that would free enough; **never unloads** |
+
+   `--dry-run` prints the same table with "would load" instead of loading. Config schema and input files
+   are checked in the same preflight.
 2. **Checkpoint check:** SHA-256 of inputs (files + config + step version) equal to the last valid record and
    the validator still passes → *skip*.
 3. **Run** inside a budget: `timeout_s`, `max_retries` with backoff, `max_model_calls` per run.
@@ -93,14 +106,17 @@ tiiny-covers audit data/cenere_e_sole            # verify the state hash chain
 ```
 
 - Every step prints what it will do, what it skipped and how long it took; progress via `rich`.
+- **Model readiness is visible before every phase:** one line `phase · model · state · action`, e.g.
+  `ideas · huihui-ai/Huihui-Ornith… · not running → loaded (+48 %, 35 → 83 %)` or
+  `ideas · … · cannot load: NPU 84 % used, need 48 %, free ≥ 33 % — tiiny unload lightx2v/MiniMax-H3-Turbo (49 %)`.
 - `--dry-run` prints the exact `tiiny` commands without running them.
 - Exit codes: `0` ok · `1` a step failed · `2` device not ready (not connected / model not loaded) —
   with the exact command to fix it, never an automatic unload.
 
 ### Gallery (static, one file)
 
-- **Header:** title, author, subtitle, status chips (steps done, covers count), links to `CONFRONTO.png`
-  and `MINIATURE_160px.png`.
+- **Header:** title, author, subtitle, status chips (steps done, covers count, **model + state per phase**),
+  links to `CONFRONTO.png` and `MINIATURE_160px.png`.
 - **Grid of cover cards:** cover, name, one-line concept, source idea, citation badge (✓ verified / ✗),
   *redo* checkbox.
 - **160 px proof:** toggle that shows every cover at thumbnail size, side by side with the real size.
@@ -143,7 +159,7 @@ tiiny-covers audit data/cenere_e_sole            # verify the state hash chain
 | `paths.py` | `BookPaths`: every file name under `data/<book>/` | content logic |
 | `pipeline.py` | `StepSpec` registry and the runner (§3a) | implementing a step |
 | `state.py` | `state.json` records, hash chain, `audit()` | device, steps |
-| `tiiny_client.py` | the only `tiiny` calls; `--json` parsing; `ensure_loaded()`; retries; timeouts | books, steps, file layout |
+| `tiiny_client.py` | the only `tiiny` calls; `--json` parsing; `model_state()` (ls / top / status), `ensure_loaded()` (load, never unload), `download()` (opt-in); retries; timeouts | books, steps, file layout |
 | `extract.py` | PDF → pages → marked text (PyMuPDF) | device (OCR, phase 2, goes through `tiiny_client`) |
 | `research.py` | downloads, contact sheets, VLM shelf analysis | prompt wording (lives in `templates/`) |
 | `ideas.py` | persona requests, proposal parsing | citation matching (→ `verify.py`) |
@@ -161,7 +177,9 @@ The gallery template keeps the `.html` extension because `ui_check.py` does not 
 
 - Device `192.168.2.114`, service 0.1.58, connected. `tiiny status`: **NPU-COMPUTE 84 %**
   (MiniMax-H3-Turbo 49, VoxCPM2 7, Whisper-large-v3-turbo 5, Z-Image-Turbo 23), NPU-RAM 16.5 / 47.9 GiB.
-- VLMs cost 47–53 % compute (`tiiny ls`) → **none can load without freeing ≥ 33 points.**
+- VLMs cost 47–53 % compute (`tiiny ls`) → **none can load without freeing ≥ 33 points.** ⚠ the `%` in
+  `tiiny ls` equals `tiiny top` for loaded models (Z-Image-Turbo 23 % in both), so it is the headroom
+  predictor; confirm at the first real load.
 - `tiiny info`: `huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo` — Text+Image, reasoning always on,
   **256K context**, 16.3 GiB, 48 %. `Qwen/Qwen3.8-27B` — dense, effort low/medium/xhigh, 52 %.
   `google/gemma-4-31B-it` 53 %. `Qwen/Qwen3.6-35B-A3B-Turbo` effort low only, 49 %.
@@ -179,7 +197,7 @@ The gallery template keeps the `.html` extension because `ui_check.py` does not 
 
 | Risk | Mitigation |
 |------|------------|
-| No VLM can load (NPU full) | preflight parses `tiiny top`, prints the exact unload needed, stops with exit 2; the app never unloads |
+| No VLM can load (NPU full) | the readiness check prints the exact unload(s) needed and stops with exit 2; the app never unloads |
 | `-f` does not accept txt/pdf | ⚠ probe first; fallback: per-chapter prompts + `vault query` retrieval; citations still checked by code on the full text |
 | VLM takes minutes per call | batch by default, per-step progress and elapsed time, resumable steps, `--dry-run` |
 | Invented citations | normalized code check; proposals with zero verified citations are dropped, not shown |

@@ -8,6 +8,7 @@ sprint_status: none
 decisions:
   deliverable: 'lean CLI (Typer) + static single-file HTML gallery with ui-check/ui-review gates'
   engine: 'all model work on Tiiny (VLM text+vision, Z-Image-Turbo images); no gateway at runtime'
+  model_readiness: 'per phase: running | not running (app loads it) | missing (download opt-in) | cannot load (stops, never unloads)'
   language: 'English for code, docs, UI, commits; book content keeps its language'
   concept: docs/concept.md
 open_questions:

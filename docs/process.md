@@ -58,7 +58,8 @@ to `/tmp/ui-review/` and are summarised in the commit body, not committed.
 
 ## 5. Device etiquette (Tiiny Pocket)
 
-- Preflight reads `tiiny status` / `tiiny top`; the app stops with the fix command when the NPU is full.
+- The readiness check (concept §3a) runs before every phase: it reads `tiiny ls` / `top` / `status`, the app
+  **loads** the model a phase needs, and stops with the fix command when the NPU is full. It never unloads.
 - `load -y` only for the models listed in `book.toml`; **never `unload`** (test-guarded).
 - `--dry-run` before any real run; one heavy model at a time; durations in the commit body.
 - Observed 2026-12-02: 84 % compute used, no VLM loaded — Q1 (concept §9) blocks every text/vision step.
