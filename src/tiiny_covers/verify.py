@@ -20,6 +20,7 @@ from tiiny_covers.tiiny_client import RunContext, build_run_cmd, format_cmd
 
 _NON_WORD = re.compile(r"[^0-9a-z]+")
 _ISOLATED_NUMBER = re.compile(r"^\s*(\d{1,4})\s*$")
+_NON_LATIN = re.compile(r"[\u0400-\u04FF\u0370-\u03FF\u3040-\u30FF\u3400-\u9FFF]")  # Cyrillic, Greek, kana, CJK
 
 
 def normalize(text: str) -> str:
@@ -125,30 +126,30 @@ _ENGLISH = (" the ", " and ", " of ", " with ", " by ", " a ", " an ", " novel "
 @dataclass(frozen=True)
 class CoverQC:
     """What the VLM read on one composed cover, checked against the book: the title is mandatory, subtitle and
-    author are reported when missing, isolated numbers and English stop the cover from being `ok`."""
+    author are reported when missing; isolated numbers, English and non-Latin text stop the cover from being `ok`."""
 
     name: str
     lines: tuple[str, ...]
     lang: str
-    title_missing: tuple[str, ...]
+    title_problems: tuple[str, ...]
     optional_missing: tuple[str, ...]
     stray_numbers: tuple[str, ...]
     english: tuple[str, ...]
+    non_latin: tuple[str, ...]
 
     @property
     def problems(self) -> list[str]:
-        out: list[str] = []
-        if self.title_missing:
-            out.append(f"title missing: {', '.join(self.title_missing)}")
+        out: list[str] = list(self.title_problems)
         out += [f"{label} missing" for label in self.optional_missing]
         out += [f"stray page number: {n}" for n in self.stray_numbers]
         if self.english:
             out.append(f"English: {', '.join(w.strip() for w in self.english)}")
+        out += [f"non-Latin text read: «{line}»" for line in self.non_latin]
         return out
 
     @property
     def ok(self) -> bool:
-        return not (self.title_missing or self.stray_numbers or self.english)
+        return not (self.title_problems or self.stray_numbers or self.english or self.non_latin)
 
     def as_dict(self) -> dict[str, Any]:
         return {**asdict(self), "ok": self.ok, "problems": self.problems}
@@ -163,17 +164,32 @@ def parse_transcription(text: str) -> tuple[list[str], str]:
     return lines, lang
 
 
+def title_problems(lines: list[str], config: BookConfig) -> tuple[str, ...]:
+    """Per title part not read as printed: words run together (the letters are there once spaces are dropped) or
+    misread/missing (fixture qc_cenere_e_sole.json: «Cenereesole» on 8 of 12 covers, «CANERE e sole» on one)."""
+    parts = [part.strip() for part in config.title_parts]
+    said = normalize(" ".join(lines))
+    missing = [part for part in parts if normalize(part) not in said]
+    if not missing:
+        return ()
+    fused = normalize("".join(parts)).replace(" ", "")
+    for line in lines:
+        if fused in normalize(line).replace(" ", ""):
+            return (f"title words run together: read as «{line}»",)
+    return tuple(f"title not read as printed: «{part}»" for part in missing)
+
+
 def assess(lines: list[str], lang: str, config: BookConfig, name: str) -> CoverQC:
     """Pure: the lines the VLM read on a cover against the book's expected text."""
     said = normalize(" ".join(lines))
     expected = (("subtitle", " ".join(config.subtitle)), ("author", config.author))
     lowered = " " + " ".join(lines).lower() + " "
     english = tuple(word for word in _ENGLISH if word in lowered)
-    return CoverQC(name, tuple(lines), lang,
-                   tuple(part for part in config.title_parts if normalize(part) not in said),
+    return CoverQC(name, tuple(lines), lang, title_problems(lines, config),
                    tuple(label for label, value in expected if value and normalize(value) not in said),
                    tuple(line for line in lines if _ISOLATED_NUMBER.match(line)),
-                   english + (("lang: en",) if lang == "en" else ()))
+                   english + (("lang: en",) if lang == "en" else ()),
+                   tuple(line for line in lines if _NON_LATIN.search(line)))
 
 
 def load_qc(paths: BookPaths) -> dict[str, Any] | str:

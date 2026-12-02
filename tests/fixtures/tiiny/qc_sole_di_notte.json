@@ -1,0 +1,243 @@
+{
+ "D1_finestra_accesa": {
+  "name": "D1_finestra_accesa",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 230.6
+ },
+ "D2_bicchiere_luce": {
+  "name": "D2_bicchiere_luce",
+  "lines": [
+   "A. N. OTHER",
+   "Cenere e sole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": true,
+  "problems": [],
+  "seconds": 6.5
+ },
+ "D3_cerchio_mano": {
+  "name": "D3_cerchio_mano",
+  "lines": [
+   "A. N. OTHER",
+   "So e sole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole"
+  ],
+  "seconds": 6.1
+ },
+ "G1_bicchiere_matite_notte": {
+  "name": "G1_bicchiere_matite_notte",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 7.1
+ },
+ "G2_bicchiere_inchiostro": {
+  "name": "G2_bicchiere_inchiostro",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 6.7
+ },
+ "G3_bicchiere_sagoma_seduto": {
+  "name": "G3_bicchiere_sagoma_seduto",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 8.6
+ },
+ "L1_bicchiere_notte": {
+  "name": "L1_bicchiere_notte",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 4.9
+ },
+ "L2_lampadina_sole": {
+  "name": "L2_lampadina_sole",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 8.7
+ },
+ "L3_omino_luna": {
+  "name": "L3_omino_luna",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)",
+   "页　-　日"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 33.5
+ },
+ "R1_cenere_sole_acquerello": {
+  "name": "R1_cenere_sole_acquerello",
+  "lines": [
+   "A. N. OTHER",
+   "Cenereesole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole",
+   "di notte"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole, di notte"
+  ],
+  "seconds": 5.9
+ },
+ "R2_mezzo_sole_xilografia": {
+  "name": "R2_mezzo_sole_xilografia",
+  "lines": [
+   "A. N. OTHER",
+   "CANERE e sole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [
+   "Sole"
+  ],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": false,
+  "problems": [
+   "title missing: Sole"
+  ],
+  "seconds": 138.7
+ },
+ "R3_disco_chiaro_matite": {
+  "name": "R3_disco_chiaro_matite",
+  "lines": [
+   "A. N. OTHER",
+   "Cenere e sole",
+   "Ritratto di una rivelazione (rivoluzione)"
+  ],
+  "lang": "it",
+  "title_missing": [],
+  "optional_missing": [],
+  "stray_numbers": [],
+  "english": [],
+  "ok": true,
+  "problems": [],
+  "seconds": 6.7
+ }
+}

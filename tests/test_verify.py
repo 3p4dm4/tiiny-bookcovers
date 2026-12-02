@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from conftest import FakeClient
 from tiiny_covers import verify
 from tiiny_covers.tiiny_client import RunContext
 
 OFFLINE = RunContext(None, 0, False, log=lambda _: None)
+FIXTURES = Path(__file__).parent / "fixtures" / "tiiny"
 
 PAGES = {
     1: "Il laico Sasaki Doppo praticò Zen con Ganseki.\n«Che cos’è il Buddha?»\nquesti aveva risposto:\n«Il Buddha è il buon cuore».",
@@ -76,11 +78,25 @@ def test_assess_accepts_the_expected_text_and_flags_title_numbers_and_english(co
     clean = verify.assess(lines, lang, config, "L1_bicchiere_notte")
     assert clean.ok and clean.problems == [] and clean.as_dict()["ok"] is True
     broken = verify.assess(["Sole", "A novel", "12"], "en", config, "L2")
-    assert not broken.ok and broken.title_missing == ("di notte",) and broken.stray_numbers == ("12",)
-    assert broken.problems == ["title missing: di notte", "subtitle missing", "author missing", "stray page number: 12",
+    assert not broken.ok and broken.title_problems == ("title not read as printed: «e sole»",) and broken.stray_numbers == ("12",)
+    assert broken.problems == ["title not read as printed: «e sole»", "subtitle missing", "author missing", "stray page number: 12",
                               "English: a, novel, lang: en"]
     assert verify.assess(["Cenere e sole", "12"], "it", config, "L3").problems == ["subtitle missing", "author missing", "stray page number: 12"]
     assert verify.parse_transcription("")[1] == "unknown" and verify.parse_transcription("LANG:\n")[0] == []
+
+
+def test_real_transcriptions_of_the_fixture_book_get_precise_verdicts(config):
+    """12 covers read on the device 2026-12-03: the title is there but «Cenereesole» (words run together) on 8,
+    misread on 2, a CJK line hallucinated on L3; D2 and R3 read clean."""
+    raw = json.loads((FIXTURES / "qc_cenere_e_sole.json").read_text(encoding="utf-8"))
+    verdicts = {name: verify.assess(entry["lines"], entry["lang"], config, name) for name, entry in raw.items()}
+    assert [n for n, q in verdicts.items() if q.title_problems == () and q.non_latin == ()] == ["D2_bicchiere_luce", "R3_disco_chiaro_matite"]
+    assert verdicts["D1_finestra_accesa"].title_problems == ("title words run together: read as «Cenereesole»",)
+    assert verdicts["D3_cerchio_mano"].title_problems == ("title not read as printed: «Cenere»",)
+    assert verdicts["R2_mezzo_sole_xilografia"].title_problems == ("title not read as printed: «Cenere»",)
+    assert verdicts["L3_omino_luna"].non_latin == ("页　-　日",) and verdicts["L3_omino_luna"].title_problems == verdicts["D1_finestra_accesa"].title_problems
+    assert [n for n, q in verdicts.items() if q.ok] == ["D2_bicchiere_luce", "R3_disco_chiaro_matite"]
+    assert all(q.optional_missing == ("subtitle",) for q in verdicts.values()), "the fixture config's subtitle is not the real book's: reported, never fatal"
 
 
 def test_run_reads_every_cover_writes_qc_json_and_validate_checks_completeness(render_book, real_config):
