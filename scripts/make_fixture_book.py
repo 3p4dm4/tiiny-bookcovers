@@ -8,8 +8,8 @@ Sprint 1 assumption A5: the renders are `legacy/sdn_cop/v2/*.png` and their prom
 `legacy/sdn_cop/v2/prompts.tsv` (`name<TAB>prompt`); a render without a row keeps an empty prompt.
 
 book.pdf is paginated by size (~1600 chars per page at line boundaries; the brief has one paragraph per line): the page numbers in
-`legacy/` citations do NOT match it. The renders are the 15 legacy v2 renders, copied as they are;
-their prompts were not recorded, so `prompts.json` carries the name only.
+`legacy/` citations do NOT match it. The renders are copied as they are; `prompts.json` carries the recorded prompt
+(or an empty one) and a concept derived from the render name.
 """
 
 from __future__ import annotations

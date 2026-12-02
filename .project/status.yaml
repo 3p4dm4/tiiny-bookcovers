@@ -4,10 +4,12 @@ phase: execute
 branch: main
 last_updated: '2026-12-02'
 sprint: S001_foundation
-sprint_status: reviewed  # executed + deep-reviewed (1 P0, 6 P1 fixed in session); close = /sprint-close
+sprint_status: closed  # executed, deep-reviewed (1 P0, 6 P1 fixed), Karpathy gate passa, closed 2026-12-02 (report: docs/sprint_reports/S001_foundation.md)
 sprint_doc: sprints/S001_foundation.md
 sprint_toon: sprints/S001_foundation.toon
-pending_decision: 'GO to /sprint-close S001; then sprint 2 = first real run on the Tiiny Pocket (Q1: free the NPU)'
+current_focus: null
+last_sprint_closed: S001_foundation
+pending_decision: 'sprint 2 = first real run on the Tiiny Pocket (Q1: free the NPU); needs a sprint brief before any work'
 review_2026_12_02:
   reviewer: 'pi -p --provider flowstate --model qwen3.8-27b-mtp (T7 packet: ideas/prompts/render/research/verify + templates + tests)'
   fixed_in_session:
@@ -37,7 +39,8 @@ material:
   imported_from: /tmp/sdn_cop
   imported_on: '2026-12-02'
   location: legacy/sdn_cop
-test_count: 135
+test_count: 138
+karpathy: 'passa, 0 blocking, 1 advisory (templates.py without a test of its own; covered by the gallery tests); deterministic only, gateway 401 for fleet_loader'
 test_status: green
 acceptance_2026_12_02:
   dry_run: 'run data/cenere_e_sole --dry-run -> exit 0; research/ideas/prompts cannot load (NPU 84% used, MiniMax-H3-Turbo 49%), render running'
