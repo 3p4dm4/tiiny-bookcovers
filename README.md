@@ -7,9 +7,9 @@ the **Tiiny Pocket**; the laptop only orchestrates, verifies and composes.
 
 ## Status
 
-**PLAN.** Concept and technical decisions: [`docs/concept.md`](docs/concept.md) (single source of truth
-for *what/why*). How the work is done and proven: [`docs/process.md`](docs/process.md). Workstream state:
-`.project/status.yaml`. Blocking question Q1 (NPU headroom on the device) is there. No application code yet.
+**EXECUTE.** Concept: [`docs/concept.md`](docs/concept.md) (*what/why*). Process: [`docs/process.md`](docs/process.md).
+Sprint in progress: [`sprints/S001_foundation.md`](sprints/S001_foundation.md) — device-free foundation
+(pipeline, offline path, gallery). Workstream state: `.project/status.yaml`. No application code yet.
 
 ## Layout
 

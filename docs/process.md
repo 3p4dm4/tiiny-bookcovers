@@ -9,9 +9,12 @@ DISCOVER → PLAN → SPEC → SPRINT-BRIEF → EXECUTE → CHECK → close.
 
 - **DISCOVER** — done 2026-12-02: legacy imported (`legacy/`), Tiiny surface observed (concept §6).
 - **PLAN** — `docs/concept.md`: pipeline, enforcement, UX, decisions with alternatives (§5).
-- **SPEC** — per sprint, `docs/specs/<NNN>-<slug>.md`: scope, files, acceptance criteria (template in
-  `_SHARED/.cseflowstate`). Entry point once Q1 (concept §9) is answered.
-- **SPRINT-BRIEF** — TOON tasks in `sprints/<NNN>.toon` (`@status @effort @deps`).
+- **SPEC + SPRINT-BRIEF** — one document per sprint, `sprints/S<NNN>_<slug>.md`: objective, declared
+  assumptions, verified evidence, files, tasks with deps, acceptance criteria. The TOON
+  `sprints/S<NNN>_<slug>.toon` (`@status @effort @depends @test_plan`, fixed `Tdoc`/`Tstatus`) is derived
+  from it — by the `toon_enrichment` hook or written by hand in the same format — and registered in
+  `~/.claude/plans/_index.json`. The `workflow_enforcer` gate denies `.py` writes under `src/` without a
+  TOON and expects the task being worked on to be `in_progress`.
 - **EXECUTE** — one task in progress at a time. Karpathy principles for the phase, kept in context:
   `python3 _SHARED/llm_tools/karpathy_review.py --prompt-only --phase <PLAN|SPEC|EXECUTE|CHECK>`.
 - **CHECK** — the review packet (§4). **Close** — against the Definition of Done (§3).
@@ -71,6 +74,7 @@ to `/tmp/ui-review/` and are summarised in the commit body, not committed.
 | what/why, pipeline, enforcement, decisions | `docs/concept.md` |
 | how to run | `README.md` |
 | how we work, Definition of Done, review packet | this file |
+| what a sprint does and accepts | `sprints/S<NNN>_<slug>.md` (task state in the `.toon`) |
 | workstream state, open questions, to-verify | `.project/status.yaml` |
 | per-book parameters | `data/<book>/book.toml` |
 | file layout under `data/<book>/` | `src/tiiny_covers/paths.py` |

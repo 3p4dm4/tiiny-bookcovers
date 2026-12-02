@@ -1,0 +1,9 @@
+NPU Used: 84.00%
++----------------------+-----------------------------+--------------+---------+
+|Model Name            |Model ID                     |Model Type    |NPU Usage|
++----------------------+-----------------------------+--------------+---------+
+|MiniMax-H3-Turbo      |lightx2v/MiniMax-H3-Turbo    |Text-to-Video |49%      |
+|VoxCPM2               |openbmb/VoxCPM2              |Text-to-Speech|7%       |
+|Whisper-large-v3-turbo|openai/Whisper-large-v3-turbo|ASR           |5%       |
+|Z-Image-Turbo         |Tongyi-MAI/Z-Image-Turbo     |Text-to-Image |23%      |
++----------------------+-----------------------------+--------------+---------+

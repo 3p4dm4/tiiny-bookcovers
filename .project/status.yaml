@@ -1,22 +1,27 @@
 project: tiiny_covers
 status: active
-phase: plan
+phase: execute
 branch: main
 last_updated: '2026-12-02'
-sprint: none
-sprint_status: none
+sprint: S001_foundation
+sprint_status: active
+sprint_doc: sprints/S001_foundation.md
+sprint_toon: sprints/S001_foundation.toon
+pending_decision: GO to execute S001 (device-free sprint; Q1 only needed for sprint 2)
 decisions:
   deliverable: 'lean CLI (Typer) + static single-file HTML gallery with ui-check/ui-review gates'
   engine: 'all model work on Tiiny (VLM text+vision, Z-Image-Turbo images); no gateway at runtime'
   model_readiness: 'per phase: running | not running (app loads it) | missing (download opt-in) | cannot load (stops, never unloads)'
   language: 'English for code, docs, UI, commits; book content keeps its language'
   concept: docs/concept.md
+  sprint_doc_convention: 'one brief per sprint in sprints/ (spec + tasks + acceptance); TOON derived from it'
 open_questions:
-  - 'Q1 blocking: free NPU >=33% (unload MiniMax-H3-Turbo 49%) to load Huihui-Ornith 48% - the owner decides'
-  - 'Q2: default VLM = huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo (256K ctx)'
+  - 'Q1 (sprint 2): free NPU >=33% (unload MiniMax-H3-Turbo 49%) to load Huihui-Ornith 48% - the owner decides'
+  - 'Q2: default VLM = huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo (256K ctx) - unless vetoed'
+  - 'PDF path of Cenere e sole (2023) for extract on the real book (not blocking S001)'
 to_verify:
-  - 'tiiny run -f <txt|pdf> document attachment and --json output shape (needs a loaded VLM)'
-  - 'IBS image URL still live; fonts present on this machine'
+  - 'tiiny run -f <txt|pdf> document attachment and --json output of run/run image (needs a loaded VLM)'
+  - 'IBS image URL still live; fonts present on this machine (A6, checked at T5)'
 material:
   imported_from: /tmp/sdn_cop
   imported_on: '2026-12-02'
