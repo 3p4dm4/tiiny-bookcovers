@@ -53,6 +53,8 @@ DEFAULTS: dict[str, Any] = {
     "research": {"isbns": []},
     "ideas": {"personas": ["art_director", "bookseller", "illustrator"], "samples": 2, "min_proposals": 5},
     "prompts": {"max_words": 90},
+    # external gates (FlowState skills); override in book.toml if the monorepo lives elsewhere
+    "tools": {"ui_check": "~/Files/Data/P/Progetti/_SHARED/skills/ui-check/scripts/ui_check.py"},
 }
 
 
@@ -170,6 +172,7 @@ def validate(merged: dict[str, Any]) -> list[str]:
     v += _check(isinstance(ideas["min_proposals"], int) and ideas["min_proposals"] >= 1, "ideas.min_proposals: int >= 1")
     v += _check(isinstance(merged["prompts"]["max_words"], int) and 10 <= merged["prompts"]["max_words"] <= 300, "prompts.max_words: int 10..300")
     v += _check(isinstance(merged["research"]["isbns"], list), "research.isbns: list of ISBN strings")
+    v += _check(_font_ok(merged["tools"]["ui_check"]) or Path(os.path.expanduser(merged["tools"]["ui_check"])).is_file(), "tools.ui_check: ui_check.py not found")
     return v
 
 
@@ -269,3 +272,7 @@ class BookConfig:
     @property
     def max_words(self) -> int:
         return self.raw["prompts"]["max_words"]
+
+    @property
+    def ui_check(self) -> Path:
+        return Path(os.path.expanduser(self.raw["tools"]["ui_check"]))

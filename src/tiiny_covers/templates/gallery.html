@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Cover proposals</title>
+<style>
+:root {
+  --color-page: #f6f3ee;
+  --color-surface: #fffdf9;
+  --color-ink: #1d1b17;
+  --color-muted: #5f5a52;
+  --color-line: #d9d3c8;
+  --color-accent: #8a4b12;
+  --color-focus: #1f5fa8;
+  --color-ok: #2f6b3a;
+  --color-warn: #8a6a12;
+  --color-bad: #8c2f2f;
+  --color-pending: #5f5a52;
+  --color-chip: #efeae2;
+  --color-backdrop: rgba(29, 27, 23, 0.78);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-2xl: 40px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --border: 1px;
+  --thumb-width: 160px;
+  --measure: 68ch;
+  --columns: 300px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #15140f;
+    --color-surface: #1f1d18;
+    --color-ink: #efe9df;
+    --color-muted: #b5ad9f;
+    --color-line: #3b3830;
+    --color-accent: #e0a468;
+    --color-focus: #86b6f2;
+    --color-ok: #86c894;
+    --color-warn: #d9b45a;
+    --color-bad: #e08a8a;
+    --color-pending: #b5ad9f;
+    --color-chip: #2a2822;
+    --color-backdrop: rgba(0, 0, 0, 0.82);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font: var(--fs-md)/1.55 system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+a { color: var(--color-accent); }
+a:hover { text-decoration-thickness: var(--border); }
+:focus-visible { outline: calc(var(--border) * 2) solid var(--color-focus); outline-offset: var(--space-1); }
+.wrap { max-width: 72rem; margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-8); }
+.eyebrow { margin: 0 0 var(--space-2); font-size: var(--fs-sm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+h1 { margin: 0; font: 600 var(--fs-2xl)/1.1 Georgia, "Noto Serif Display", "Times New Roman", serif; }
+.byline { margin: var(--space-2) 0 0; font-size: var(--fs-lg); }
+.subtitle { margin: var(--space-1) 0 0; color: var(--color-muted); font-style: italic; max-width: var(--measure); }
+.chips { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-3); border: var(--border) solid var(--color-line); border-radius: var(--radius-lg);
+  background: var(--color-chip); font-size: var(--fs-sm);
+}
+.chip__step { font-weight: 600; }
+.chip__model { color: var(--color-muted); }
+.chip__state { padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--color-line); }
+.chip[data-status="ok"] .chip__state, .chip[data-state="running"] .chip__state { background: var(--color-ok); color: var(--color-surface); }
+.chip[data-status="violation"] .chip__state, .chip[data-status="error"] .chip__state, .chip[data-state="cannot load"] .chip__state, .chip[data-state="missing"] .chip__state { background: var(--color-bad); color: var(--color-surface); }
+.chip[data-status="stopped"] .chip__state, .chip[data-state="not running"] .chip__state { background: var(--color-warn); color: var(--color-surface); }
+.chip[data-status="pending"] .chip__state { background: var(--color-pending); color: var(--color-surface); }
+.summary { margin: var(--space-4) 0 0; }
+.sheets { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); font-size: var(--fs-sm); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); padding: var(--space-4); border: var(--border) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); }
+.toggle, .card__pick { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); }
+button {
+  font: inherit; font-size: var(--fs-sm); color: var(--color-ink);
+  padding: var(--space-2) var(--space-4); border: var(--border) solid var(--color-line); border-radius: var(--radius-md);
+  background: var(--color-surface); cursor: pointer;
+}
+button:hover { border-color: var(--color-accent); }
+.hint { font-size: var(--fs-sm); color: var(--color-muted); }
+.empty { margin: var(--space-6) 0; padding: var(--space-5); border: var(--border) dashed var(--color-line); border-radius: var(--radius-md); color: var(--color-muted); }
+.cards { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--columns), 1fr)); gap: var(--space-5); }
+.card { display: flex; flex-direction: column; border: var(--border) solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); overflow: hidden; }
+.card--enlarged .card__name::after { content: " · emblem enlarged"; font-weight: 400; color: var(--color-muted); font-size: var(--fs-xs); }
+.card__open { display: block; line-height: 0; border-bottom: var(--border) solid var(--color-line); }
+.card__open img { width: 100%; height: auto; display: block; transition: transform var(--space-4) ease-out; }
+.card__open:hover img { transform: scale(1.02); }
+.card__open img[data-size="thumb"] { width: var(--thumb-width); margin: var(--space-4) auto; }
+.card__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+.card__name { margin: 0; font-size: var(--fs-lg); line-height: 1.25; }
+.card__prompt { margin: 0; font-size: var(--fs-sm); color: var(--color-muted); }
+.lightbox { border: 0; padding: var(--space-3); background: var(--color-surface); border-radius: var(--radius-lg); max-width: calc(100% - var(--space-8)); }
+.lightbox::backdrop { background: var(--color-backdrop); }
+.lightbox img { display: block; max-width: 100%; max-height: 85svh; height: auto; border-radius: var(--radius-sm); }
+.lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-3); }
+.lightbox__caption { margin: 0; font-size: var(--fs-sm); color: var(--color-muted); }
+footer { margin-top: var(--space-8); font-size: var(--fs-xs); color: var(--color-muted); }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Cover proposals</p>
+  <h1>{{ title }}</h1>
+  <p class="byline">by {{ author }}</p>
+  {% if subtitle %}<p class="subtitle">{{ subtitle | join(' ') }}</p>{% endif %}
+  <ul class="chips" aria-label="Pipeline status by phase">
+    {% for c in chips %}
+    <li class="chip" data-status="{{ c.status }}" data-state="{{ c.state }}"{% if c.detail %} title="{{ c.detail }}"{% endif %}>
+      <span class="chip__step">{{ c.label }}</span>
+      <span class="chip__model">{{ c.model }}</span>
+      <span class="chip__state">{{ c.state }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="summary">{{ cards | length }} cover{{ 's' if cards | length != 1 }}{% if enlarged %} · {{ enlarged }} emblem{{ 's' if enlarged != 1 }} enlarged{% endif %}</p>
+  <nav class="sheets" aria-label="Contact sheets">
+    {% for file, label in sheets %}<a href="{{ file }}">{{ label }}</a>{% endfor %}
+  </nav>
+  {% if has_covers %}
+  <div class="toolbar">
+    <label class="toggle"><input type="checkbox" id="toggle-size"> Thumbnail size (160 px)</label>
+    <button type="button" id="export-redo">Copy redo command</button>
+    <span class="hint" id="redo-hint">Tick “Re-render” under the covers to repeat, then copy the command.</span>
+  </div>
+  {% else %}
+  <p class="empty">No covers yet. Run the render and compose phases to see the proposals here.</p>
+  {% endif %}
+</header>
+<main>
+  <ul class="cards" id="cards">
+    {% for c in cards %}
+    <li class="card{% if c.enlarged %} card--enlarged{% endif %}">
+      <a class="card__open" href="{{ c.file }}" data-name="{{ c.name }}">
+        <img src="{{ c.thumb }}" data-thumb="{{ c.thumb }}" data-full="{{ c.file }}" data-size="full" width="{{ c.thumb_size[0] }}" height="{{ c.thumb_size[1] }}" alt="Cover proposal {{ c.label }}">
+      </a>
+      <div class="card__body">
+        <h2 class="card__name">{{ c.label }}</h2>
+        <p class="card__prompt">{{ c.prompt or 'No prompt recorded.' }}</p>
+        <label class="card__pick"><input type="checkbox" name="redo" value="{{ c.name }}"> Re-render</label>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</main>
+<footer>
+  <p>Generated by tiiny-covers for <code>{{ book_dir }}</code>. Phases run on the Tiiny device; the flow is decided by the pipeline, never by a model.</p>
+</footer>
+</div>
+<dialog id="lightbox" class="lightbox" aria-label="Cover at full size">
+  <img id="lightbox-img" alt="">
+  <div class="lightbox__bar">
+    <p class="lightbox__caption" id="lightbox-caption"></p>
+    <button type="button" class="lightbox__close" id="lightbox-close">Close</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById('lightbox');
+  var image = document.getElementById('lightbox-img');
+  var caption = document.getElementById('lightbox-caption');
+  document.querySelectorAll('.card__open').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var card = link.closest('.card');
+      image.src = link.getAttribute('href');
+      image.alt = 'Cover proposal ' + card.querySelector('.card__name').textContent + ' at full size';
+      caption.textContent = card.querySelector('.card__prompt').textContent;
+      dialog.showModal();
+    });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) { if (event.target === dialog) { dialog.close(); } });
+  var toggle = document.getElementById('toggle-size');
+  if (toggle) {
+    toggle.addEventListener('change', function () {
+      document.querySelectorAll('.card__open img').forEach(function (img) {
+        var thumb = toggle.checked;
+        img.src = thumb ? img.getAttribute('data-thumb') : img.getAttribute('data-full');
+        img.setAttribute('data-size', thumb ? 'thumb' : 'full');
+      });
+    });
+  }
+  var exportButton = document.getElementById('export-redo');
+  if (exportButton) {
+    exportButton.addEventListener('click', function () {
+      var names = Array.from(document.querySelectorAll('input[name="redo"]:checked')).map(function (box) { return box.value; });
+      var hint = document.getElementById('redo-hint');
+      if (!names.length) { hint.textContent = 'Tick at least one cover first.'; return; }
+      var command = 'tiiny-covers redo ' + names.join(' ');
+      navigator.clipboard.writeText(command).then(function () {
+        hint.textContent = 'Copied: ' + command;
+      }, function () {
+        hint.textContent = 'Copy failed. Command: ' + command;
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
