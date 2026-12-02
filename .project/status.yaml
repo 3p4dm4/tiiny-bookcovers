@@ -42,7 +42,7 @@ material:
   location: legacy/sdn_cop
 test_count: 138
 karpathy: 'passa, 0 blocking, 1 advisory (templates.py without a test of its own; covered by the gallery tests); deterministic only, gateway 401 for fleet_loader'
-knowledge_graph: 'graphify-out/ baseline built 2026-12-02 (qwen3.8-27b-mtp local, 73.6k in / 18.9k out): 691 nodes, 1556 edges, 39 communities; corpus = 67 files incl. the sprint report; refresh with /graphify . --update (LLM pass: local fleet model only)'
+knowledge_graph: 'graphify-out/ baseline 2026-12-02 (691/1556/39); last --update at fe1686f (skill 0.9.58, qwen local, 4.5k in / 3.3k out): 711 nodes, 1589 links, 32 communities (+20/+33); refresh after every commit with a local fleet model only'
 test_status: green
 acceptance_2026_12_02:
   dry_run: 'run data/cenere_e_sole --dry-run -> exit 0; research/ideas/prompts cannot load (NPU 84% used, MiniMax-H3-Turbo 49%), render running'
