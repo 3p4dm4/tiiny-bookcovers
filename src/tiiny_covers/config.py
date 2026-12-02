@@ -83,6 +83,40 @@ def _walk_unknown(schema: dict[str, Any], data: dict[str, Any], prefix: str = ""
     return out
 
 
+def _same_type(value: Any, default: Any) -> bool:
+    if isinstance(default, bool):
+        return isinstance(value, bool)
+    if isinstance(default, int):
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, type(default))
+
+
+def _type_problems(schema: dict[str, Any], data: dict[str, Any], prefix: str = "") -> list[str]:
+    """Every value must have the type of its default: malformed input becomes problems, never tracebacks."""
+    out: list[str] = []
+    for key, default in schema.items():
+        value = data.get(key)
+        path = f"{prefix}{key}"
+        if isinstance(default, dict):
+            if not isinstance(value, dict):
+                out.append(f"{path}: expected a [table], got {type(value).__name__}")
+            else:
+                out.extend(_type_problems(default, value, path + "."))
+        elif not _same_type(value, default):
+            out.append(f"{path}: expected {type(default).__name__}, got {type(value).__name__}")
+        elif isinstance(default, list) and default:
+            bad = [i for i, item in enumerate(value) if not _same_type(item, default[0])]
+            if bad:
+                out.append(f"{path}: items {bad[:3]} are not {type(default[0]).__name__}")
+    for key, kind in (("title_parts", str), ("subtitle", str)):
+        value = data.get("book", {}).get(key) if isinstance(data.get("book"), dict) else None
+        if isinstance(value, list):
+            bad = [i for i, item in enumerate(value) if not isinstance(item, kind)]
+            if bad:
+                out.append(f"book.{key}: items {bad[:3]} are not {kind.__name__}")
+    return out
+
+
 def _check(cond: bool, msg: str) -> list[str]:
     return [] if cond else [msg]
 
@@ -92,8 +126,11 @@ def _font_ok(path: str) -> bool:
 
 
 def validate(merged: dict[str, Any]) -> list[str]:
-    """Every rule that a book file must satisfy; empty list = valid (pure)."""
+    """Every rule that a book file must satisfy; empty list = valid (pure, never raises on malformed input)."""
     v: list[str] = _walk_unknown(DEFAULTS, merged)
+    v += _type_problems(DEFAULTS, merged)
+    if v:
+        return v  # semantic rules below assume well-typed values
     book, models, image = merged["book"], merged["models"], merged["image"]
     v += _check(bool(book["title"]) and isinstance(book["title"], str), "book.title: required, non-empty")
     v += _check(bool(book["author"]) and isinstance(book["author"], str), "book.author: required, non-empty")

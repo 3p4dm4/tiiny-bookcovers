@@ -64,6 +64,19 @@ class EnsureResult:
     after: ModelState | None = None
 
 
+@dataclass(frozen=True)
+class RunContext:
+    """What a step gets: the device client (None for offline steps), per-call timeout, dry-run flag, a logger."""
+
+    client: TiinyClient | None
+    timeout: int
+    dry_run: bool
+    log: Callable[[str], None] = print
+
+    def offline(cls=None) -> "RunContext":  # pragma: no cover - convenience
+        return RunContext(client=None, timeout=0, dry_run=False)
+
+
 # ---------------------------------------------------------------- parsing (pure)
 def parse_table(text: str) -> list[list[str]]:
     """Rows of a `+---+` bordered table as lists of stripped cells; header included once."""

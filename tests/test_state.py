@@ -92,6 +92,14 @@ def test_audit_reports_drift_and_chain_breaks(book: BookPaths):
     assert any("hash mismatch" in p for p in audit(book, [replace(records[0], detail="x")]))
 
 
+def test_audit_reports_an_escaping_output_in_an_edited_record(book: BookPaths):
+    outputs = _outputs(book, names=())
+    outputs["../outside.png"] = "0" * 64
+    records = [append([], _entry("compose", {}, outputs))]
+    problems = audit(book, records)
+    assert any("escapes the book directory" in p for p in problems)
+
+
 def test_write_audit_appends_stamped_lines(book: BookPaths):
     state.write_audit(book, [])
     state.write_audit(book, ["covers/a.png changed"])

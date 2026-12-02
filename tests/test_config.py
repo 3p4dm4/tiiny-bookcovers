@@ -82,3 +82,21 @@ def test_load_reports_toml_syntax_errors(make_book):
     paths = make_book("[book\ntitle = ")
     with pytest.raises(tomllib.TOMLDecodeError):
         BookConfig.load(paths.config)
+
+
+@pytest.mark.parametrize(
+    "broken, needle",
+    [
+        ('image = "big"\n[book]\ntitle = "T"\nauthor = "A"', "image: expected a [table]"),
+        ('[book]\ntitle = 5\nauthor = "A"', "book.title: expected str"),
+        ('[book]\ntitle = "T"\nauthor = "A"\ntitle_parts = ["x", 5]', "book.title_parts: items [1] are not str"),
+        ('[book]\ntitle = "T"\nauthor = "A"\n[typography]\ntitle_size = "big"', "typography.title_size: expected int"),
+        ('[book]\ntitle = "T"\nauthor = "A"\n[typography]\npalette_dark = 3', "typography.palette_dark: expected a [table]"),
+        ('[book]\ntitle = "T"\nauthor = "A"\n[image]\nsteps = true', "image.steps: expected int"),
+    ],
+)
+def test_malformed_toml_becomes_problems_not_tracebacks(make_book, broken, needle):
+    paths = make_book(broken)
+    with pytest.raises(ValueError) as exc:
+        BookConfig.load(paths.config)
+    assert needle in str(exc.value)

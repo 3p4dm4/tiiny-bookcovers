@@ -157,7 +157,11 @@ def audit(paths: BookPaths, records: list[Record]) -> list[str]:
         if rec.status not in (STATUS_OK, STATUS_SKIPPED):
             continue
         for rel, digest in rec.outputs.items():
-            current = file_digest(paths.under_root(rel))
+            try:
+                current = file_digest(paths.under_root(rel))
+            except ValueError:
+                problems.append(f"record {rec.seq} ({rec.step}): output {rel} escapes the book directory")
+                continue
             if current != digest:
                 problems.append(f"record {rec.seq} ({rec.step}): output {rel} is {current}, recorded {digest[:12]}")
     return problems

@@ -175,9 +175,11 @@ def test_ensure_loaded_dry_run_and_missing_never_touch_the_device():
 def test_ensure_loaded_never_unloads_in_any_scenario():
     fake = FakeTiiny()
     client = TiinyClient(fake)
-    for model in (ZIMAGE, HUIHUI, "acme/none"):
-        client.ensure_loaded(model)
-    assert not any("unload" in c for c in fake.calls)
+    results = {model: client.ensure_loaded(model) for model in (ZIMAGE, HUIHUI, "acme/none")}
+    assert results[ZIMAGE].state.state == RUNNING and results[ZIMAGE].action == "already running"
+    assert results[HUIHUI].state.state == CANNOT_LOAD and results[HUIHUI].action.startswith("cannot load: NPU 84% used, need 48%")
+    assert results["acme/none"].state.state == MISSING and results["acme/none"].action == "missing: tiiny download acme/none"
+    assert not any("unload" in " ".join(c) for c in fake.calls)
 
 
 def test_run_image_writes_the_file_and_run_text_returns_the_answer(tmp_path: Path):
