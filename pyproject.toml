@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiiny-covers"
+version = "0.1.0"
+description = "Deterministic book-cover pipeline: book text, emblem prompts, Tiiny images, composed covers, one-file gallery"
+readme = "README.md"
+requires-python = ">=3.12"
+# Lower bounds = versions tested in _SHARED/venv (2026-12-02). Dependencies are never pip-installed
+# by this project: they come from the shared venv (python rule).
+dependencies = [
+    "typer>=0.27.2",
+    "rich>=15.0.0",
+    "Jinja2>=3.1.6",
+    "PyMuPDF>=1.26.7",
+    "Pillow>=12.3.0",
+    "httpx>=0.28.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.4.3"]
+
+[project.scripts]
+tiiny-covers = "tiiny_covers.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tiiny_covers = ["templates/*.html", "templates/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

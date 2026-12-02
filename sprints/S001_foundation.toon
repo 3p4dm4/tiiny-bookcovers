@@ -1,7 +1,7 @@
 # Sprint: Sprint S001 — Foundation: deterministic pipeline, offline path, gallery
 # Plan: S001_foundation.md
 # Generated: 2026-12-02 00:50 (manual, same format as toon_enrichment)
-T1: Scaffold — pyproject.toml (pinned deps, console script, pytest pythonpath/testpaths), package __init__/__main__, editable install @status:pending @effort:0.5h @test_plan:python -c "import tiiny_covers; print(__version__)" works from the venv; pytest collects without error; A2 decision in the commit body @depends:none
+T1: Scaffold — pyproject.toml (pinned deps, console script, pytest pythonpath/testpaths), package __init__/__main__, editable install @status:done @effort:0.5h @test_plan:python -c "import tiiny_covers; print(__version__)" works from the venv; pytest collects without error; A2 decision in the commit body @depends:none
 T2: config.py + paths.py — BookConfig schema/load/validate, defaults in one place, BookPaths with every file name @status:pending @effort:1.5h @test_plan:test_config loads data/cenere_e_sole/book.toml and reports violations for a broken toml; test_paths checks every path is under the book dir @depends:T1
 T3: state.py — records, SHA-256 chain with prev, load, audit @status:pending @effort:1h @test_plan:test_state: chain verifies, tampering detected, audit reports drift @depends:T1
 T4: tiiny_client.py — parse_top/ls/status, model_state (4 states), build_* commands, ensure_loaded (never unload), injectable runner @status:pending @effort:1.5h @test_plan:test_tiiny_client on tests/fixtures/tiiny: 4 states resolved, CannotLoad suggestions, no 'unload' in any build_* source @depends:T1
