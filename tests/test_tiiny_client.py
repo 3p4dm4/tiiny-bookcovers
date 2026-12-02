@@ -9,6 +9,8 @@ import pytest
 from tiiny_covers import tiiny_client as tc
 from tiiny_covers.tiiny_client import CANNOT_LOAD, MISSING, NOT_RUNNING, RUNNING, DeviceStatus, ModelInfo, TiinyClient, TiinyError
 
+from tiiny_covers.tiiny_client import strip_reasoning
+
 FIXTURES = Path(__file__).parent / "fixtures" / "tiiny"
 HUIHUI = "huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo"
 MINIMAX = "lightx2v/MiniMax-H3-Turbo"
@@ -197,3 +199,13 @@ def test_failed_command_raises_with_the_output_tail():
         return 3, "x" * 500 + " ERROR: device busy"
     with pytest.raises(TiinyError, match="device busy"):
         TiinyClient(failing).loaded()
+
+
+def test_run_text_returns_the_answer_only_when_the_model_reasons():
+    """Real `tiiny run` outputs (2026-12-02, Huihui-Ornith): reasoning between banners, then the answer."""
+    raw = (FIXTURES / "run_text.txt").read_text(encoding="utf-8")
+    client = TiinyClient(lambda argv, timeout: (0, raw))
+    assert client.run_text("Reply with the single word OK.", HUIHUI, timeout=5) == "OK"
+    marked = (FIXTURES / "run_attach_txt.txt").read_text(encoding="utf-8")  # -f text.txt keeps the page markers
+    assert strip_reasoning(marked) == "\u27e6p.1\u27e7, \u27e6p.2\u27e7"
+    assert strip_reasoning("plain answer\n") == "plain answer"

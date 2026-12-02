@@ -40,13 +40,21 @@ unload (never), other languages, full-size runs (all 23 ISBNs, all proposals).
   with exit 2; `audit` no drift; 138 tests; S001 closed 2026-12-02 (`docs/sprint_reports/S001_foundation.md`).
 - Research is the only HTTP in the project (`config.COVER_URL`, IBS pattern `{isbn}_0_0_536_0_75.jpg`, injectable
   `fetch`); the VLM sees the contact sheets and the book through `-f`.
-- Verify is a citation check: the VLM reads the rendered cover; printed page numbers are mapped to PDF pages
-  through the `⟦p.N⟧` markers.
+- `verify.py` is a pure citation check (no model call): printed page numbers are mapped to PDF pages through the
+  `⟦p.N⟧` markers. The visual QC (VLM reads the composed cover) does not exist yet — T6 implements it.
+- **T1 probes, 2026-12-02/03, Huihui-Ornith loaded at 48 % (NPU 84 % = 48+7+5+1+23):** `tiiny run` reasons
+  always (no `-t`), prints the reasoning between `=== Start Reasoning ===` / `=== End Reasoning ===`, then the
+  answer; `--json` is not honoured (same text) → `run_text` strips the reasoning (fixtures `run_*.txt`, test).
+  Latency: first call after the load ~1.5–2 min for a 6-word prompt, then ~40 s, then 1–9 s (txt, pdf, image
+  attachments) — warm-up after load is real, budgets assume a cold first call. `-f text.txt`: markers `⟦p.1⟧`
+  seen exactly; `-f file.pdf`: markers become `?p.1?` (device-side extraction loses them) → the book travels
+  as `text.txt`, never as PDF; `-f image.png` (832×1280): described correctly. `--thinking-depth bogus` is
+  accepted silently → not validated, not used by the app.
 
 ## Files
 
-No new module expected. Touched: `tiiny_client.py` (parser fixes from T1), `research.py` / `ideas.py` /
-`prompts.py` / `render.py` / `verify.py` (validator fixes from real outputs), `tests/fixtures/tiiny/*` and the
+No new module expected. Touched: `tiiny_client.py` (`strip_reasoning`, T1), `research.py` / `ideas.py` /
+`prompts.py` / `render.py` (validator fixes from real outputs), `verify.py` (new vision call, T6), `tests/fixtures/tiiny/*` and the
 tests that read them, `docs/process.md` §5, `README.md`, `docs/concept.md`.
 
 ## Tasks
@@ -60,8 +68,9 @@ tests that read them, `docs/process.md` §5, `README.md`, `docs/concept.md`.
 - **T3** research, real — 6 ISBNs → downloads → one contact sheet → VLM analysis → validate → checkpoint.
 - **T4** ideas + prompts, real — 3 proposals, 3 prompts; validators; checkpoints.
 - **T5** render, real — 3 covers with Z-Image-Turbo → compose → gallery; durations; `redo` of one cover.
-- **T6** verify, real — the VLM reads the 3 covers; citations checked against `pages.json`; stray page numbers and
-  English flagged.
+- **T6** visual QC, real — new `verify.run`: the VLM reads the 3 composed covers (`-f cover.png`) and reports the
+  printed text; validators compare it with the expected title/subtitle/author, flag stray page numbers and
+  English; citations stay checked against `pages.json`.
 - **T7** end to end — one `run` with every phase real on the fixture book; `audit` no drift; NPU before/after;
   0 gateway calls at runtime (no-bypass test extended to the real-run path).
 - **T8** docs — README real-run quickstart with the observed durations; `process.md` §5 with the observed

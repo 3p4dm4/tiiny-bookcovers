@@ -1,0 +1,10 @@
+=== Start Reasoning ===
+The user wants a one-sentence description of the image mentioning main colors.
+
+The image shows a large translucent ghostly figure of a girl superimposed over a dark blue building with lit windows.
+
+Main colors: dark blue/navy, with warm yellow/orange light from windows.
+
+Let me write a concise sentence.
+=== End Reasoning ===
+This moody digital illustration features a translucent, melancholic figure of a young woman in deep navy blue tones, overlaid atop a dark building with glowing warm-yellow windows.

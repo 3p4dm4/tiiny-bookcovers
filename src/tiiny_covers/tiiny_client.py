@@ -1,8 +1,9 @@
 """The only module that talks to the Tiiny device through its CLI: parsing, readiness, command builders.
 
-`tiiny` prints text tables (`--json` is not honoured by `top`/`status`, observed 2026-12-02), so every
-parser works on captured output. Command builders are pure and never emit `unload`: the app loads what a
-phase needs and stops with a suggestion when the NPU is full (concept §3a).
+`tiiny` prints text tables (`--json` is not honoured by `top`/`status`/`run`, observed 2026-12-02), so every
+parser works on captured output. `tiiny run` reasons always (no `-t` needed) and prints the reasoning between
+two banners before the answer; `run_text` returns the answer only. Command builders are pure and never emit
+`unload`: the app loads what a phase needs and stops with a suggestion when the NPU is full (concept §3a).
 """
 
 from __future__ import annotations
@@ -197,6 +198,12 @@ def build_run_cmd(prompt: str, model: str, system: str | None = None, files: lis
 # ---------------------------------------------------------------- execution boundary
 Runner = Callable[[list[str], int], tuple[int, str]]
 ARG_SAFE = 100_000  # Linux caps one argv string at 128 KiB; longer prompts travel as `-f` attachments
+REASONING = re.compile(r"^=== Start Reasoning ===\n.*?\n=== End Reasoning ===\n", re.S | re.M)
+
+
+def strip_reasoning(output: str) -> str:
+    """`tiiny run` prints the reasoning between two banners, then the answer (fixtures/tiiny/run_text.txt)."""
+    return REASONING.sub("", output.strip(), count=1).strip()
 
 
 def default_runner(argv: list[str], timeout: int) -> tuple[int, str]:
@@ -261,7 +268,7 @@ class TiinyClient:
 
     # --- inference
     def run_text(self, prompt: str, model: str, timeout: int, **flags) -> str:
-        return self._run(build_run_cmd(prompt, model, **flags)[1:], timeout=timeout).strip()
+        return strip_reasoning(self._run(build_run_cmd(prompt, model, **flags)[1:], timeout=timeout))
 
     def run_image(self, prompt: str, output: Path, model: str, size: str, steps: int, timeout: int) -> Path:
         self._run(build_image_cmd(prompt, output, model, size, steps)[1:], timeout=timeout)

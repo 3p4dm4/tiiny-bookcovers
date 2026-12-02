@@ -1,0 +1,10 @@
+=== Start Reasoning ===
+The user wants me to list the page markers in the document, exactly as written, comma-separated.
+
+Looking at the file:
+- ⟦p.1⟧
+- ⟦p.2⟧
+
+So the answer is: ⟦p.1⟧, ⟦p.2⟧
+=== End Reasoning ===
+⟦p.1⟧, ⟦p.2⟧
