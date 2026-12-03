@@ -69,6 +69,17 @@ unload (never), other languages, full-size runs (all 23 ISBNs, all proposals).
   line «页 - 日». `assess` now distinguishes «title words run together» from «title not read as printed» and flags
   non-Latin text; fixture `qc_cenere_e_sole.json` is the real `verify/qc.json`, re-assessed in a test. Gallery shows
   a `QC:` badge per card.
+- **T4 ideas, real — blocked, 2026-12-03 00:34–02:18:** the single-call run (fixture bounded to `personas =
+  ["art_director"], `samples = 1`; the prompt asks FIVE proposals with verbatim citations) hit `call_timeout` three
+  times: 900 s, 1750 s, 1800 s. Discriminating probes on a free device: prefill of the whole `text.txt` (37k tokens)
+  costs **62 s** (trivial prompt); a one-citation task costs **123 s** (4.6k chars of reasoning, verbatim quote with
+  the right marker) → ~20 tok/s generation; `--thinking-depth low` is harmful (same task 1310 s, 119k chars of
+  reasoning, hallucinated English proverb) and stays unused. The device was also shared with another session's
+  `review_fleet.py` loop (24k-token calls) during the timeouts. Defaults raised (`call_timeout` 1800, ideas 3600,
+  prompts 1800 — `013ad12`), not enough: the five-proposal task is generation-bound at >30 min per call.
+  **Open Q3 (the owner):** (a) one proposal per call (5 short calls, template change, method intact — recommended,
+  hypothesis from the 123 s probe), (b) keep five per call with a detached, untimed run (≥30 min per call, fragile
+  on a shared device), (c) another VLM for ideas (needs unloading Huihui — against T0).
 
 ## Files
 

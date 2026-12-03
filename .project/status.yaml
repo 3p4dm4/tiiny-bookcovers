@@ -9,8 +9,8 @@ sprint_doc: sprints/S002_real_run.md
 sprint_toon: sprints/S002_real_run.toon
 current_focus: S002_real_run
 last_sprint_closed: S001_foundation
-sprint_status_next: 'T0 resolved by the owner 2026-12-02 (Huihui loaded, 48%); T1-T3+T6 done 2026-12-03 (research real 208.8s, verify step real 464s 10/12 flagged, 145 tests); T4 ideas+prompts real next'
-pending_decision: 'none — Q1 resolved (Huihui loaded); Q2 (default VLM = Huihui-Ornith) stands unless vetoed'
+sprint_status_next: 'T0 resolved by the owner 2026-12-02 (Huihui loaded, 48%); T1-T3+T6 done 2026-12-03 (research real 208.8s, verify real 464s 10/12 flagged, 145 tests); T4 BLOCKED on Q3 (ideas call >30 min)'
+pending_decision: 'Q3: how ideas runs on Huihui-Ornith — (a) one proposal per call [recommended], (b) five per call with an untimed detached run, (c) another VLM (needs unload). Q2 (default VLM = Huihui) stands'
 review_2026_12_02:
   reviewer: 'pi -p --provider flowstate --model qwen3.8-27b-mtp (T7 packet: ideas/prompts/render/research/verify + templates + tests)'
   fixed_in_session:
