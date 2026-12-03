@@ -50,8 +50,9 @@ DEFAULTS: dict[str, Any] = {
     "sheets": {"label_font": MONTserrat, "label_size": 20,
                "confronto": {"cols": 3, "width": 400}, "miniature": {"cols": 6, "width": 160}},
     # wall-clock seconds per phase, and per device call
-    "budgets": {"extract": 60, "research": 600, "ideas": 1800, "prompts": 900, "render": 3600, "compose": 120,
-                "verify": 300, "gallery": 60, "call_timeout": 900},
+    # ideas: one call ≈ 37k-token prefill (62 s) + reasoning/output at ~20 tok/s; 15-30 min per call observed (S002 T4)
+    "budgets": {"extract": 60, "research": 600, "ideas": 3600, "prompts": 1800, "render": 3600, "compose": 120,
+                "verify": 300, "gallery": 60, "call_timeout": 1800},
     "research": {"isbns": [], "cover_url": COVER_URL, "cover_min_width": 160},  # COVER_URL: legacy rif/00_RIFERIMENTI.md
     "ideas": {"personas": ["art_director", "bookseller", "illustrator"], "samples": 2, "min_proposals": 5},
     "prompts": {"max_words": 90},
