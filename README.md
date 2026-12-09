@@ -1,102 +1,135 @@
-# tiiny_covers — book covers from a book, all on Tiiny
+# tiiny-covers
 
-Given a book (PDF, subtitle, blurb, constraints), produce **composed book covers to compare**: contact
-sheet, 160-px thumbnail proof, static gallery. It is the workflow that worked for *Cenere e sole*
-(1–2 Dec 2026, kept in `legacy/`) turned into software. Every model call — text, vision, image — runs on
-the **Tiiny Pocket**; the laptop only orchestrates, verifies and composes.
+**Deterministic book-cover pipeline: from a book to composed covers to compare — every model call on a Tiiny Pocket.**
 
-## Status
+Give it a book (PDF, blurb, shelf ISBNs). It researches the shelf, brainstorms cover proposals with
+verbatim citations from the book, writes image prompts, renders them, typesets the covers, runs a visual
+QC pass, and outputs a static gallery to compare and pick. The laptop only orchestrates, verifies and
+composes — all text, vision and image generation runs on the Tiiny device.
 
-**EXECUTE, sprint 1 (device-free foundation) implemented and reviewed.** Concept: [`docs/concept.md`](docs/concept.md)
-(*what/why*). Process and review packet: [`docs/process.md`](docs/process.md). Sprint:
-[`sprints/S001_foundation.md`](sprints/S001_foundation.md). Workstream state: `.project/status.yaml`.
+![Cover proposals gallery](assets/gallery_screenshot.png)
 
-What runs today, verified without a model call: `extract` (PDF → text + pages), `compose` (render +
-title → cover, emblem enlargement, 160-px thumbnail proof), `gallery` (static page, `ui_check --strict`
-gate), the checkpoint chain, `audit`, `--dry-run` readiness. The device phases (`research`, `ideas`,
-`prompts`, `render`) are wired with injectable I/O and tested against a fake client; their first real run
-on the Tiiny Pocket is the next sprint.
+**[Live demo →](https://3p4dm4.github.io/tiiny-covers/)** — a real 12-cover gallery for *Cenere e sole*
+(single self-contained HTML file, no server).
 
-## Layout
+| | |
+|---|---|
+| CI | [![tests](https://github.com/3p4dm4/tiiny-covers/actions/workflows/ci.yml/badge.svg)](https://github.com/3p4dm4/tiiny-covers/actions/workflows/ci.yml) |
+| Python | 3.12+ |
+| Device | Tiiny Pocket (any local model set) |
+| License | MIT |
+| Tests | 145 passing, device fully mocked |
 
+## Sample covers
+
+All rendered on-device with Z-Image-Turbo, then typeset deterministically (title, subtitle, author):
+
+| | |
+|---|---|
+| ![D1](assets/D1_finestra_accesa.jpg) | ![D2](assets/D2_bicchiere_luce.jpg) |
+| ![R1](assets/R1_cenere_sole_acquerello.jpg) | ![R3](assets/R3_disco_chiaro_matite.jpg) |
+
+The full comparison sheet (12 covers, one image):
+
+![Contact sheet](assets/contact_sheet_1800.jpg)
+
+## Why
+
+Cover generators give you one pretty image and no idea why. tiiny-covers treats cover design as an
+auditable pipeline: every proposal cites the book verbatim (page markers make citations checkable), every
+phase has a validator, every output is checkpointed and hash-chained in an audit log. You get N covers to
+**compare**, a QC report that actually reads them, and a reproducible trail from book text to final pixel.
+
+The invariant: **the model generates content, the code decides flow** — readiness gates, budgets,
+checkpoints, rollback. No "looks done, ship it".
+
+## How it works
+
+```mermaid
+graph LR
+    B[book.pdf + book.toml] --> E[extract]
+    E --> R[research<br/>shelf ISBNs → contact sheets → VLM analysis]
+    R --> I[ideas<br/>proposals with verbatim citations]
+    I --> P[prompts<br/>image-model prompts]
+    P --> D[render<br/>Z-Image-Turbo on device]
+    D --> C[compose<br/>typeset + emblem enlargement]
+    C --> V[verify<br/>citations vs pages + VLM reads every cover]
+    V --> G[gallery<br/>single-file HTML, ui-checked]
 ```
-tiiny_covers/
-├── README.md, docs/, .project/status.yaml, sprints/
-├── legacy/                starting material, unmodified (see legacy/README.md)
-├── src/tiiny_covers/      cli, pipeline (readiness, checkpoints, budgets), config, paths, state (hash chain),
-│                          tiiny_client (the only module that talks to the device), extract, research, ideas,
-│                          prompts, render, compose, gallery, templates/ (prompts, gallery page)
-├── scripts/make_fixture_book.py   builds data/cenere_e_sole from legacy/ (no model call)
-├── tests/                 pytest; only tiiny_client and HTTP are mocked
-└── data/                  (gitignored) one folder per book: book.toml, book.pdf, text.txt, pages.json,
-                           research/, ideas/, prompts.json, renders/, covers/, gallery.html, state.json, audit.log
-```
 
-## Quickstart (executed 2026-12-02, output in the commit body)
+Every phase is gated: unchanged inputs + valid outputs → `skipped` (checkpoint); a validator violation
+stops the run (exit 1); a device that cannot host the model stops with the exact fix command (exit 2).
+
+**Device etiquette, enforced by tests:** the app loads models when the NPU has room and **never** unloads
+anything — it prints the unload command as a suggestion and stops. Your device, your decisions.
+
+## Quickstart
 
 ```bash
-cd ~/Progetti/02_SOFTWARE/tiiny_covers
-P=~/Progetti/_SHARED/venv/bin/python3   # shared venv; the package is installed editable
-$P scripts/make_fixture_book.py            # data/cenere_e_sole: 94 pages, 12 legacy renders + prompts, 23 shelf ISBNs
-$P -m tiiny_covers run data/cenere_e_sole --dry-run     # exit 0, no device use: readiness + planned commands
-$P -m tiiny_covers run data/cenere_e_sole --offline     # exit 0: extract, compose, gallery (checkpointed)
-$P -m tiiny_covers run data/cenere_e_sole               # today: extract skipped, research stopped → exit 2
-$P -m tiiny_covers audit data/cenere_e_sole             # exit 0: no drift
-```
+python3 -m venv .venv && source .venv/bin/activate   # or any Python ≥ 3.12
+pip install -e ".[test]"
 
-`tiiny-covers` is the same entry point. A new book starts with `tiiny-covers init data/<slug> --title "…" --author "…"`,
-then edit `data/<slug>/book.toml` (fonts must exist on disk; `book.pdf` goes next to it).
+tiiny-covers init data/mybook --title "Title" --author "Author"
+# drop book.pdf next to data/mybook/book.toml, edit the toml
+
+tiiny-covers run data/mybook --dry-run     # readiness plan, nothing written, no device use
+tiiny-covers run data/mybook --offline     # device-free phases: extract, compose, gallery
+tiiny-covers run data/mybook               # full pipeline (Tiiny Pocket required)
+tiiny-covers audit data/mybook             # hash-chain + every recorded output vs disk
+```
 
 ### Commands
 
 | command | what | exit |
 |---|---|---|
 | `init DIR --title --author` | starter `book.toml` + folders; refuses to overwrite | 0 / 2 |
-| `run DIR [--dry-run] [--offline] [--step S…] [--report]` | all phases in order, each gated by its validator; `--offline` = device-free phases only; `--dry-run` = readiness + planned commands, nothing written | 0 ok · 1 violation/error · 2 not ready / usage |
+| `run DIR [--dry-run] [--offline] [--step S…] [--report]` | all phases in order, each gated by its validator | 0 ok · 1 violation · 2 not ready |
 | `step DIR STEP…` | named phases only | as `run` |
-| `redo DIR NAME…` | re-render these covers (`NAME` = render/prompt name), then compose + gallery | as `run` |
-| `audit DIR` | hash chain of `state.json` + every recorded output vs disk → `audit.log` | 0 no drift · 1 drift |
+| `redo DIR NAME…` | re-render chosen covers, then compose + gallery | as `run` |
+| `audit DIR` | hash chain of `state.json` + outputs vs disk → `audit.log` | 0 no drift · 1 drift |
 
-### Readiness before every device phase
+### Model readiness, per phase
 
-`step · model · state · what happens` — `not needed` (offline phase), `already running`, `would load:
-tiiny load <id>` (`--dry-run`) or it loads it, `cannot load: NPU 84% used, need 48%, free >= 32%: tiiny unload
-lightx2v/MiniMax-H3-Turbo (49%)` → the run **stops with exit 2** and prints the fix; the app never unloads
-anything. Unchanged inputs + valid outputs → `skipped` (checkpoint). A violation stops the run (exit 1):
-no later phase sees unvalidated output. The command line is not rewrapped when piped.
+Before each device phase the app checks the live device (`status`, `top`): `not needed` · `already
+running` · `would load: tiiny load <id>` (or loads it) · `cannot load: NPU 84% used, need 48%, free ≥ 32%:
+tiiny unload …` → the run **stops with exit 2** and prints the fix; the app never unloads.
 
-### Today, with the NPU full (MiniMax loaded)
+## Visual QC that reads the covers
 
-`run --offline` produces covers and the gallery from existing renders; `run` stops at `research` with
-exit 2 and the unload command above. Free the NPU (your call), then `run` again: the checkpoint skips
-what is done.
+The `verify` step sends every composed cover back to the VLM, which reads the printed text and reports
+what it sees. The verdict distinguishes real defects — title words run together, title not read as
+printed, stray non-Latin text — and flags them as `QC:` badges in the gallery. On the sample book it
+caught a legibility defect in the title spacing on 10 of 12 covers.
 
-## Known notes (ui-review 2026-12-02, 320/1280 px, axe-core 4.14.0)
+## Status
 
-0 blocking, 0 should-fix after two fixes — cards reflow at 320 px, long words wrap inside a card (gallery
-`#version` 3; with the real prompts the +30 % expansion made 24 cards overflow) — re-captured; 1 note: no skip
-link, the page has one `<main>` and no navigation.
-
-## Running the legacy scripts (as they are)
-
-Hard-wired to *Cenere e sole* (title, subtitle, author, 832×1280, fonts). Need PIL in the shared venv.
-
-```bash
-P=~/Progetti/_SHARED/venv/bin/python3   # shared venv (never system pip)
-$P legacy/sdn_cop/tools/compose2.py legacy/sdn_cop/v2 legacy/sdn_cop/v2/cop   # compose + CONFRONTO.png + MINIATURE_160px.png
-$P legacy/sdn_cop/tools/enlarge.py in.png out.png                               # emblem enlargement only
-bash legacy/sdn_cop/v2/gen.sh                                                   # Tiiny queue (reads prompts.tsv, skips existing)
-```
-
-`gen.sh` writes in its own folder and **never unloads** other models: it must stay that way.
+Working today, on real hardware: `extract`, `compose`, `gallery`, `audit`, checkpoints, readiness gates,
+`research` (23/23 shelf ISBNs, 209 s), visual `verify` (464 s, 12 covers). The `ideas`/`prompts`/`render`
+phases are implemented and tested against a mocked client; their first full real run is in progress
+(S002). See [`docs/concept.md`](docs/concept.md) for what/why and [`docs/process.md`](docs/process.md)
+for the process and review packet.
 
 ## Project rules
 
-- All model calls go through the Tiiny CLI, wrapped in one module; never fleet/gateway at runtime.
-- Tiiny: `script -qec "tiiny load -y <Model ID>" /dev/null` to load; the app **never** runs `tiiny unload`
-  (it prints the command as a fix, test-guarded).
-- Cloud or paid models only with the owner's explicit authorization for the task.
-- Sources: only the ones the owner indicates; ask before using another session's work.
-- UI: gallery built to the `ui-check` rules (tokens, focus, reduced motion; the gate runs inside the
-  `gallery` step), audited rendered with `ui-review`.
-- Language: English for code, docs, UI and commits; book content keeps its own language.
+- All model calls go through the Tiiny CLI, wrapped in one module (`tiiny_client.py`); no cloud or gateway
+  at runtime.
+- The app **never** runs `tiiny unload` (test-guarded).
+- UI: the gallery is built to strict design-system rules; the `ui-check` gate runs inside the `gallery`
+  step, and the rendered page is audited at 320/1280 px with axe-core (0 blocking, 0 should-fix).
+- English for code, docs, UI and commits; book content keeps its own language.
+
+## Development
+
+```bash
+pip install -e ".[test]"
+pytest -q        # 145 tests; only tiiny_client and HTTP are mocked
+```
+
+Layout: `src/tiiny_covers/` (cli, pipeline, tiiny_client, one module per phase), `tests/`,
+`docs/` (concept, process, sprint reports), `sprints/` (briefs), `legacy/` (the origin workflow, unmodified).
+Work data lives in `data/<slug>/` (gitignored): `book.toml`, extraction, research/, ideas/, prompts.json,
+renders/, covers/, gallery.html, state.json, audit.log.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
