@@ -56,6 +56,7 @@ def test_looks_english_needs_an_english_word_and_no_italian_one():
     assert prompts.looks_english(GOOD) and prompts.looks_english("A glass on a table. no text")
     assert not prompts.looks_english("Luna e ombre") and not prompts.looks_english("Sole d'argento") and not prompts.looks_english("Bicchiere e luna")
     assert not prompts.looks_english("Moonlight")  # no function word in either language: not certified English
+    assert prompts.looks_english("One opaque ink per closed shape, e.g. amber, on a ground. no text")  # English `per`/`e.g.` are not Italian evidence (style-brief run 2026-12-09)
 
 
 def test_unique_name_appends_a_counter():
@@ -70,7 +71,8 @@ def test_validate_demands_one_prompt_per_verified_proposal(make_book, font_file)
 
 
 def test_build_prompt_lists_the_proposals_and_the_rules(config: BookConfig):
-    prompt = prompts.build_prompt(config, VERIFIED, "## analysis")
+    prompt = prompts.build_prompt(config, VERIFIED, "## analysis", "Midnight blue #1b2a4a ground, linoleum grain")
+    assert "Midnight blue #1b2a4a ground, linoleum grain" in prompt and "binding" in prompt  # the brief reaches the model as binding
     assert "### Gocce sul tavolo\nConcept: c1\nStyle: s1\nCitation: «q1» — p. 1" in prompt
     assert "at most 90 words" in prompt and "## analysis" in prompt and config.title in prompt
 

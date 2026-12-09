@@ -11,6 +11,7 @@ import re
 from typing import Any
 
 from tiiny_covers.config import BookConfig
+from tiiny_covers import style
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.templates import render_template
 from tiiny_covers.gateway_client import describe_call
@@ -24,8 +25,9 @@ PROMPT_LINE = re.compile(r"^Prompt\s*[:：]\s*(.+)$", re.M)
 NO_TEXT = "no text"
 TEXT_WORDS = re.compile(r"\b(texts?|lettering|typography|typographic|letters?|words?|captions?|titles?|logo|writing|written)\b", re.I)
 SCENE_WORDS = re.compile(r"\b(scenes?|people|persons?|men|women|man|woman|children|child|boys?|girls?|figures?|crowd|rooms?|landscapes?|city|street|horizon)\b", re.I)
-ITALIAN_STOPWORDS = frozenset("il lo la i gli le del della dei delle dell che con per una uno su nel nella nei nelle sul sulla dal dalla "
-                              "di da e è un senza tra fra anche questo questa quello quella".split())
+# `e` and `per` stay out: single-letter `e` and English-legal `per` ("one per shape", "e.g.") produced false negatives on real English prompts (style-brief run 2026-12-09); Italian prompts still fall on the other stopwords or on the missing-English-function-word rule.
+ITALIAN_STOPWORDS = frozenset("il lo la i gli le del della dei delle dell che con una uno su nel nella nei nelle sul sulla dal dalla "
+                              "di da è un senza tra fra anche questo questa quello quella".split())
 
 
 def word_count(prompt: str) -> int:
@@ -82,16 +84,16 @@ def parse_blocks(markdown: str) -> list[tuple[str, str]]:
     return blocks
 
 
-def build_prompt(config: BookConfig, verified: list[dict], analysis: str) -> str:
+def build_prompt(config: BookConfig, verified: list[dict], analysis: str, style: str) -> str:
     proposals = "\n\n".join(f"### {v['name']}\nConcept: {v['concept']}\nStyle: {v['style']}\nCitation: «{v['citation']}» — p. {v['page']}" for v in verified)
     return render_template("prompts.md", title=config.title, author=config.author, language=config.language, proposals=proposals,
-                           analysis=analysis.strip(), max_words=config.max_words)
+                           analysis=analysis.strip(), style=style.strip(), max_words=config.max_words)
 
 
 def plan(paths: BookPaths, config: BookConfig) -> list[str]:
     from tiiny_covers.ideas import load_verified
     verified = load_verified(paths)[0] if paths.citations.is_file() else []  # dry-run: ideas not run yet
-    prompt = build_prompt(config, verified, paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else "")
+    prompt = build_prompt(config, verified, paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else "", style.load(paths))
     return [describe_call(config.model("vlm"), f"prompt: {len(prompt)} chars")]
 
 
@@ -124,7 +126,7 @@ def run(paths: BookPaths, config: BookConfig, ctx: RunContext) -> str:
     from tiiny_covers.ideas import load_verified
     verified, _ = load_verified(paths)
     analysis = paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else ""
-    answer = ctx.client.run_text(build_prompt(config, verified, analysis), config.model("vlm"), config.call_timeout)
+    answer = ctx.client.run_text(build_prompt(config, verified, analysis, style.load(paths)), config.model("vlm"), config.call_timeout)
     entries, taken, rejected = {}, set(), 0
     for raw_name, prompt in parse_blocks(answer):
         name = unique_name(raw_name, taken)

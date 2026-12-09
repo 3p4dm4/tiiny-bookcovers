@@ -10,6 +10,10 @@ Input: the verified cover proposals for «{{ title }}» by {{ author }} (a {{ la
 
 {{ analysis }}
 
+## Style brief (binding)
+
+{{ style }}
+
 ## What you give me
 
 One block per proposal, exactly this format:
@@ -19,7 +23,7 @@ Prompt: one English paragraph, at most {{ max_words }} words.
 
 Rules for every prompt:
 - One single symbol or object on a flat, plain ground; the upper third of the image stays empty for the title.
-- The drawing technique and the palette are the proposal's style line.
+- The style brief above is binding: every prompt carries its palette, technique and rendering rules verbatim in spirit; a proposal's own style line is subordinate to it.
 - Describe the picture only: no scene, no people, no landscape, no room, no lettering, no title.
 - Never use the words text, letter, word, title, logo, writing or written inside a prompt: for paper or pages bearing handwriting, describe the ink strokes and the surface, not what they spell.
 - End with the exact words: no text.

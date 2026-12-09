@@ -44,6 +44,10 @@ class BookPaths:
     def analysis(self) -> Path:
         return self.research / "analysis.md"
 
+    @property
+    def style(self) -> Path:
+        return self.root / "style.md"
+
     def research_cover(self, isbn: str) -> Path:
         return self.under_root(f"research/{isbn}.jpg")
 

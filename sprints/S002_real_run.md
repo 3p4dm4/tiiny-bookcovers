@@ -63,7 +63,7 @@ unload (never), other languages, full-size runs (all 23 ISBNs, all proposals).
   are English by design); the language that matters is the one printed on the covers, checked by T6.
 - **T6 visual QC, real, 2026-12-03:** new `verify` step; `run --step verify` on the 12 legacy covers → ok, **464 s**
   (budget 300 s exceeded: the device was shared with a `review_fleet.py` job — calls queued; intrinsic call time
-  5–9 s, one 138.7 s, the first 230.6 s waiting). **10 of 12 flagged**: the VLM reads the title as «Cenereesole» on 8
+  5–9 s, one 138.7 s, the first 230.6 s waiting). **10 of 12 flagged**: the VLM reads the title as «Ceneresole» on 8
   covers (the word gap does not read as a gap at cover scale → legibility defect of the title layout, not of the
   QC), misread on D3 («So e sole») and R2 («CANERE e sole»); D2 and R3 clean; L3 carries a hallucinated CJK
   line «页 - 日». `assess` now distinguishes «title words run together» from «title not read as printed» and flags

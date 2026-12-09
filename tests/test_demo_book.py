@@ -38,7 +38,7 @@ def test_book_toml_is_fictional_and_valid(demo_script: ModuleType):
     book = tomllib.loads(demo_script.BOOK_TOML)["book"]
     assert book["title"] == "Tiiny Pocket" and book["author"] == "A. N. Other" and book["language"] == "en"
     assert len(book["title_parts"]) <= 3  # the config caps title parts; typeset draws one line
-    for secret in ("the owner", "Other", "Cenere e sole"):
+    for secret in ("Cenere", "the owner"):
         assert secret not in demo_script.BOOK_TOML
 
 

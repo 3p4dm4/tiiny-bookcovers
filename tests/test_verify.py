@@ -74,10 +74,10 @@ CLEAN = f"CENERE\ne sole\n{SUBTITLE}\nA. N. Other\nLANG: it"
 
 def test_assess_accepts_the_expected_text_and_flags_title_numbers_and_english(config):
     lines, lang = verify.parse_transcription(CLEAN)
-    assert lang == "it" and lines == ["CENERE", "di notte", SUBTITLE, "A. N. Other"]
+    assert lang == "it" and lines == ["CENERE", "e sole", SUBTITLE, "A. N. Other"]
     clean = verify.assess(lines, lang, config, "L1_bicchiere_notte")
     assert clean.ok and clean.problems == [] and clean.as_dict()["ok"] is True
-    broken = verify.assess(["Sole", "A novel", "12"], "en", config, "L2")
+    broken = verify.assess(["Cenere", "A novel", "12"], "en", config, "L2")
     assert not broken.ok and broken.title_problems == ("title not read as printed: «e sole»",) and broken.stray_numbers == ("12",)
     assert broken.problems == ["title not read as printed: «e sole»", "subtitle missing", "author missing", "stray page number: 12",
                               "English: a, novel, lang: en"]

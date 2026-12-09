@@ -166,7 +166,7 @@ def parse_transcription(text: str) -> tuple[list[str], str]:
 
 def title_problems(lines: list[str], config: BookConfig) -> tuple[str, ...]:
     """Per title part not read as printed: words run together (the letters are there once spaces are dropped) or
-    misread/missing (fixture qc_cenere_e_sole.json: «Cenereesole» on 8 of 12 covers, «CANERE e sole» on one)."""
+    misread/missing (fixture qc_cenere_e_sole.json: «Ceneresole» on 8 of 12 covers, «CANERE e sole» on one)."""
     parts = [part.strip() for part in config.title_parts]
     said = normalize(" ".join(lines))
     missing = [part for part in parts if normalize(part) not in said]

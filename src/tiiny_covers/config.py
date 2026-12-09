@@ -20,7 +20,7 @@ DEFAULT_IMAGE_SIZE = f"{CANVAS_WIDTH}:{CANVAS_HEIGHT}"  # `tiiny run image --siz
 DEFAULT_VLM = "huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated-Turbo"  # concept §9 Q2
 DEFAULT_IMAGE_MODEL = "Tongyi-MAI/Z-Image-Turbo"
 
-PHASES = ("extract", "research", "ideas", "prompts", "render", "compose", "verify", "gallery")
+PHASES = ("extract", "research", "style", "ideas", "prompts", "render", "compose", "verify", "gallery")
 NOTO = "/usr/share/fonts/truetype/noto/"
 MONTserrat = "~/.fonts/Montserrat-Regular.ttf"
 
@@ -52,7 +52,7 @@ DEFAULTS: dict[str, Any] = {
                "confronto": {"cols": 3, "width": 400}, "miniature": {"cols": 6, "width": 160}},
     # wall-clock seconds per phase, and per device call
     # ideas: one call ≈ 37k-token prefill (62 s) + reasoning/output at ~20 tok/s; 15-30 min per call observed (S002 T4)
-    "budgets": {"extract": 60, "research": 600, "ideas": 3600, "prompts": 1800, "render": 3600, "compose": 120,
+    "budgets": {"extract": 60, "research": 600, "style": 600, "ideas": 3600, "prompts": 1800, "render": 3600, "compose": 120,
                 "verify": 300, "gallery": 60, "call_timeout": 1800},
     "research": {"isbns": [], "cover_url": COVER_URL, "cover_min_width": 160},  # COVER_URL: legacy rif/00_RIFERIMENTI.md
     "ideas": {"personas": ["art_director", "bookseller", "illustrator"], "samples": 2, "min_proposals": 5},

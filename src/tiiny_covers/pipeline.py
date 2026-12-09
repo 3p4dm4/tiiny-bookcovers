@@ -11,7 +11,7 @@ from dataclasses import dataclass, replace
 from types import ModuleType
 from typing import Callable
 
-from tiiny_covers import compose, extract, gallery, ideas, prompts, render, research, state, verify
+from tiiny_covers import compose, extract, gallery, ideas, prompts, render, research, state, style, verify
 from tiiny_covers.config import BookConfig
 from tiiny_covers.gateway_client import gateway_health, gateway_url, is_gateway
 from tiiny_covers.paths import BookPaths
@@ -21,8 +21,9 @@ from tiiny_covers.tiiny_client import (CANNOT_LOAD, MISSING, NOT_RUNNING, RUNNIN
 EXIT_OK, EXIT_FAILED, EXIT_NOT_READY = 0, 1, 2
 UNREACHABLE = "unreachable"
 ENTRY_ERR = (TiinyError, FileNotFoundError, ValueError, OSError, state.StateError)  # what a step may raise; anything else is a bug
-VERSION = {name: 1 for name in ("extract", "research", "ideas", "prompts", "render", "compose", "verify", "gallery")}  # bump a step when its code or template changes
-VERSION["prompts"] = 2  # 2: the model must not use lettering vocabulary inside a prompt (gateway run 2026-12-09: «La parola scritta» kept producing banned words)
+VERSION = {name: 1 for name in ("extract", "research", "style", "ideas", "prompts", "render", "compose", "verify", "gallery")}  # bump a step when its code or template changes
+VERSION["prompts"] = 3  # 2: the model must not use lettering vocabulary inside a prompt (gateway run 2026-12-09: «La parola scritta» kept producing banned words); 3: the style brief from `style` replaces the ideas model's generic style line
+VERSION["style"] = 3  # 2: the brief must stay emblem-agnostic (real run 2026-12-09: the model wrote «the emblem is exactly one circle», banning the book's other emblems); 3: the `## ` headings the validator reads must be requested explicitly (the model emitted bare CAPS)
 VERSION["gallery"] = 4  # 2: cards reflow at 320 px; 3: long unbreakable words wrap in cards; 4: visual QC badge per card (ui-review 2026-12-02)
 
 
@@ -38,8 +39,9 @@ class StepSpec:
 STEPS: dict[str, StepSpec] = {
     "extract": StepSpec("extract", extract, None, ("book.pdf",), ("text.txt", "pages.json")),
     "research": StepSpec("research", research, "vlm", ("book.toml",), ("research/",)),
+    "style": StepSpec("style", style, "vlm", ("book.toml", "research/analysis.md"), ("style.md",)),
     "ideas": StepSpec("ideas", ideas, "vlm", ("book.toml", "text.txt", "research/analysis.md"), ("ideas/",)),
-    "prompts": StepSpec("prompts", prompts, "vlm", ("book.toml", "ideas/citations.json"), ("prompts.json",)),
+    "prompts": StepSpec("prompts", prompts, "vlm", ("book.toml", "ideas/citations.json", "style.md"), ("prompts.json",)),
     "render": StepSpec("render", render, "image", ("book.toml", "prompts.json"), ("renders/",)),
     "compose": StepSpec("compose", compose, None, ("book.toml", "renders/"), ("covers/", "CONFRONTO.png", "MINIATURE_160px.png")),
     "verify": StepSpec("verify", verify, "vlm", ("book.toml", "covers/"), ("verify/",)),
