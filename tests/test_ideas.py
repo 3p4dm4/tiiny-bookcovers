@@ -10,7 +10,7 @@ from tiiny_covers import ideas
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.tiiny_client import ARG_SAFE
-from conftest import FakeClient, MINIMAL_TOML
+from conftest import FakeClient, MINIMAL_TOML, UI_CHECK_STUB
 
 TEXT = ("⟦p.1⟧\nIl laico Sasaki Doppo praticò Zen con Ganseki.\n«Che cos’è il Buddha?»\nquesti aveva risposto:\n«Il Buddha è il buon cuore».\n\n"
         "⟦p.2⟧\nVedo andare in fumo tutto quello che è stato.\n")
@@ -43,7 +43,7 @@ ANSWERS = {"art director": ANSWER_AD, "bookseller": ANSWER_OTHER, "illustrator":
 
 
 def _book(make_book, font_file, extra: str = "\n[ideas]\nsamples = 1\nmin_proposals = 3\n") -> tuple[BookPaths, BookConfig]:
-    book = make_book(MINIMAL_TOML.format(font=font_file) + extra)
+    book = make_book(MINIMAL_TOML.format(font=font_file, ui_check=UI_CHECK_STUB) + extra)
     book.text.write_text(TEXT, encoding="utf-8")
     return book, BookConfig.load(book.config)
 

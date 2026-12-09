@@ -9,14 +9,14 @@ from PIL import Image
 
 from tiiny_covers import research
 from tiiny_covers.config import BookConfig
-from conftest import FakeClient, MINIMAL_TOML
+from conftest import FakeClient, MINIMAL_TOML, UI_CHECK_STUB
 
 ISBN = "9788804712345"
 ANALYSIS = "## Recurring schemes\nEmblem on a flat ground.\n## Thumbnail verdicts\nOnly the emblem survives.\n## Clichés to avoid\nSilhouette on a cliff.\n## Free space\nUpper third.\n"
 
 
 def _book(make_book, font_file, isbns: str = f'["{ISBN}"]') -> tuple[Path, BookConfig]:
-    root = make_book(MINIMAL_TOML.format(font=font_file) + f"\n[research]\nisbns = {isbns}\n")
+    root = make_book(MINIMAL_TOML.format(font=font_file, ui_check=UI_CHECK_STUB) + f"\n[research]\nisbns = {isbns}\n")
     return root, BookConfig.load(root.config)
 
 
@@ -36,8 +36,8 @@ def test_cover_url_and_default_fetch_accept_only_jpegs(tmp_path: Path):
         research.default_fetch(png.as_uri(), tmp_path / "copy.png")
 
 
-def test_run_downloads_builds_sheets_and_asks_the_vlm(make_book, make_ctx, font_file):
-    book, config = _book(make_book, font_file)
+def test_run_downloads_builds_sheets_and_asks_the_vlm(make_book, make_ctx, real_font):
+    book, config = _book(make_book, real_font)
     urls: list[str] = []
 
     def fetch(url: str, dst: Path) -> Path:
@@ -56,8 +56,8 @@ def test_run_downloads_builds_sheets_and_asks_the_vlm(make_book, make_ctx, font_
     assert research.validate(book, config) == []
 
 
-def test_validate_reports_every_gap(make_book, make_ctx, font_file):
-    book, config = _book(make_book, font_file)
+def test_validate_reports_every_gap(make_book, make_ctx, real_font):
+    book, config = _book(make_book, real_font)
     problems = research.validate(book, config)
     assert f"research/{ISBN}.jpg missing" in problems and "research/provino_grande.jpg missing" in problems and "research/analysis.md missing" in problems
     research.run(book, config, make_ctx(FakeClient({"cover art researcher": ANALYSIS}))[0], lambda url, dst: _fake_fetch(url, dst, (800, 536)))

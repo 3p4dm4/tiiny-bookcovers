@@ -7,7 +7,7 @@ import json
 from tiiny_covers import prompts
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
-from conftest import FakeClient, MINIMAL_TOML
+from conftest import FakeClient, MINIMAL_TOML, UI_CHECK_STUB
 
 ANSWER = """### G1_glass_of_water_at_night
 Prompt: A single glass of water on a plain ivory ground, seen from the side, soft blue shadow, flat digital illustration, upper third empty. no text
@@ -27,7 +27,7 @@ VERIFIED = [
 
 
 def _prepared(make_book, font_file) -> tuple[BookPaths, BookConfig]:
-    book = make_book(MINIMAL_TOML.format(font=font_file))
+    book = make_book(MINIMAL_TOML.format(font=font_file, ui_check=UI_CHECK_STUB))
     book.ensure_dirs()
     book.citations.write_text(json.dumps({"verified": VERIFIED, "dropped": [], "checks": []}), encoding="utf-8")
     return book, BookConfig.load(book.config)
@@ -90,7 +90,7 @@ TWO_G = [
 
 
 def test_blocks_resolve_to_proposals_by_initial_and_position_and_unknown_ones_are_dropped(make_book, make_ctx, font_file):
-    book = make_book(MINIMAL_TOML.format(font=font_file) + "\n[ideas]\nmin_proposals = 2\n")
+    book = make_book(MINIMAL_TOML.format(font=font_file, ui_check=UI_CHECK_STUB) + "\n[ideas]\nmin_proposals = 2\n")
     book.ensure_dirs()
     book.citations.write_text(json.dumps({"verified": TWO_G, "dropped": [], "checks": []}), encoding="utf-8")
     config = BookConfig.load(book.config)

@@ -21,7 +21,17 @@ author = "A. N. Other"
 title_font = "{font}"
 subtitle_font = "{font}"
 author_font = "{font}"
+
+[sheets]
+label_font = "{font}"
+
+[tools]
+ui_check = "{ui_check}"
 """
+
+# The default config points at host fonts and the external _SHARED ui-check gate,
+# which do not exist on a CI runner: fixtures must override both (hermetic tests).
+UI_CHECK_STUB = str(Path(__file__).parent / "tools" / "ui_check_stub.py")
 FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/noto/NotoSerifDisplay-Regular.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -59,7 +69,7 @@ def font_file(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def minimal_toml(font_file: Path) -> str:
-    return MINIMAL_TOML.format(font=font_file)
+    return MINIMAL_TOML.format(font=font_file, ui_check=UI_CHECK_STUB)
 
 
 def _write_book(tmp_path: Path, toml_text: str, slug: str = "test_book") -> BookPaths:
@@ -100,7 +110,7 @@ def real_font() -> Path:
 @pytest.fixture
 def render_book(tmp_path: Path, real_font: Path) -> BookPaths:
     """A book with real fonts and two synthetic renders (legacy names)."""
-    book = _write_book(tmp_path, MINIMAL_TOML.format(font=real_font), slug="render_book")
+    book = _write_book(tmp_path, MINIMAL_TOML.format(font=real_font, ui_check=UI_CHECK_STUB), slug="render_book")
     book.ensure_dirs()
     write_render(book.render("L1_bicchiere_notte"))
     write_render(book.render("D1_finestra_accesa"), ground=NAVY, motif=(244, 190, 92))

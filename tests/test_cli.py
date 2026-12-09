@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from conftest import MINIMAL_TOML, write_pdf, write_render
+from conftest import MINIMAL_TOML, UI_CHECK_STUB, write_pdf, write_render
 from typer.testing import CliRunner
 
 from tiiny_covers import __version__, cli, state
@@ -16,7 +16,7 @@ PROMPTS = {"D1_finestra_accesa": {"prompt": "a window"}}
 
 def _book(tmp_path, real_font, slug="cli_book") -> BookPaths:
     from conftest import _write_book
-    book = _write_book(tmp_path, MINIMAL_TOML.format(font=real_font), slug=slug)
+    book = _write_book(tmp_path, MINIMAL_TOML.format(font=real_font, ui_check=UI_CHECK_STUB), slug=slug)
     write_pdf(book.source_pdf, ["Una città di notte"])
     book.ensure_dirs()
     write_render(book.render("D1_finestra_accesa"))

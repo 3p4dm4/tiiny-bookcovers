@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import replace
 
-from conftest import FakeClient, MINIMAL_TOML, write_pdf, write_render
+from conftest import FakeClient, MINIMAL_TOML, UI_CHECK_STUB, write_pdf, write_render
 from tiiny_covers import compose, pipeline, state
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
@@ -17,7 +17,7 @@ PROMPTS = {"D1_finestra_accesa": {"prompt": "a window"}, "L1_bicchiere_notte": {
 
 def _prepared(tmp_path, real_font, budgets: str = "") -> tuple[BookPaths, BookConfig]:
     from conftest import _write_book
-    book = _write_book(tmp_path, MINIMAL_TOML.format(font=real_font) + budgets, slug="pipe_book")
+    book = _write_book(tmp_path, MINIMAL_TOML.format(font=real_font, ui_check=UI_CHECK_STUB) + budgets, slug="pipe_book")
     write_pdf(book.source_pdf, ["Una città di notte", "Il sole sorge"])
     book.ensure_dirs()
     for name in PROMPTS:
