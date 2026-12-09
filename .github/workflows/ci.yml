@@ -8,6 +8,8 @@ on:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,12 +35,13 @@ jobs:
           cat pytest.log env.log > ci_diag.log
           echo "diag bytes: $(wc -c < ci_diag.log)" >> "$GITHUB_STEP_SUMMARY"
           exit "$ec"
-      - name: Upload diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-diag
-          path: |
-            pytest.log
-            env.log
-            ci_diag.log
+      - name: Publish diagnostics
+        if: failure()
+        run: |
+          git config user.email "ci@tiiny-bookcovers.local" && git config user.name "ci-diag"
+          mkdir -p ci-logs && cp pytest.log env.log ci-logs/ 2>/dev/null
+          git add -f ci-logs
+          git commit -m "ci: failure log [skip ci]"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
