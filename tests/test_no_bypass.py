@@ -38,7 +38,7 @@ def test_no_module_over_the_line_budget():
 
 
 def test_only_the_device_boundary_imports_subprocess_or_httpx_and_only_research_the_network():
-    allowed = {"subprocess": {"tiiny_client", "gallery"}, "httpx": {"tiiny_client"}, "urllib": {"research"}}  # gallery: the local ui_check gate script
+    allowed = {"subprocess": {"tiiny_client", "gallery"}, "httpx": {"tiiny_client"}, "urllib": {"research", "gateway_client"}}  # gallery: the local ui_check gate script; gateway_client: the fleet-gateway boundary (:4000 health probe, calls via fleet_loader)
     for name, path in MODULES.items():
         for kind, target in _imports(_tree(name)):
             root = target.split(".")[0]

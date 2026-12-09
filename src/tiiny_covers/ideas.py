@@ -17,7 +17,8 @@ from tiiny_covers.config import BookConfig
 from tiiny_covers.extract import parse_pages
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.templates import render_template
-from tiiny_covers.tiiny_client import ARG_SAFE, RunContext, build_run_cmd, format_cmd
+from tiiny_covers.gateway_client import describe_call
+from tiiny_covers.tiiny_client import ARG_SAFE, RunContext
 
 STEP = "ideas"
 PERSONAS = {
@@ -87,7 +88,7 @@ def plan(paths: BookPaths, config: BookConfig) -> list[str]:
     for persona in config.personas:
         prompt, files = build_prompt(config, persona, analysis, book_text)
         for _ in range(config.samples):
-            commands.append(format_cmd(build_run_cmd(f"<prompt: {len(prompt)} chars>", config.model("vlm"), SYSTEM, [paths.text] if files else None)))
+            commands.append(describe_call(config.model("vlm"), f"prompt: {len(prompt)} chars", SYSTEM, [paths.text] if files else None))
     return commands
 
 

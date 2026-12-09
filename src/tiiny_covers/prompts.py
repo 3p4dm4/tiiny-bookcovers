@@ -13,7 +13,8 @@ from typing import Any
 from tiiny_covers.config import BookConfig
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.templates import render_template
-from tiiny_covers.tiiny_client import RunContext, build_run_cmd, format_cmd
+from tiiny_covers.gateway_client import describe_call
+from tiiny_covers.tiiny_client import RunContext
 
 STEP = "prompts"
 NAME_RE = re.compile(r"^[A-Z](?P<number>\d+)_[a-z0-9]+(?:_[a-z0-9]+)*$")
@@ -91,7 +92,7 @@ def plan(paths: BookPaths, config: BookConfig) -> list[str]:
     from tiiny_covers.ideas import load_verified
     verified = load_verified(paths)[0] if paths.citations.is_file() else []  # dry-run: ideas not run yet
     prompt = build_prompt(config, verified, paths.analysis.read_text(encoding="utf-8") if paths.analysis.is_file() else "")
-    return [format_cmd(build_run_cmd(f"<prompt: {len(prompt)} chars>", config.model("vlm")))]
+    return [describe_call(config.model("vlm"), f"prompt: {len(prompt)} chars")]
 
 
 def load(paths: BookPaths) -> dict[str, dict[str, Any]] | str:
@@ -151,8 +152,8 @@ def validate(paths: BookPaths, config: BookConfig) -> list[str]:
     except ValueError as e:
         return [str(e)]
     problems = []
-    if len(entries) < config.min_proposals:
-        problems.append(f"prompts: {len(entries)} prompts, need {config.min_proposals}")
+    if len(entries) < len(verified):
+        problems.append(f"prompts: {len(entries)} prompts, need one per verified proposal ({len(verified)})")
     taken: set[str] = set()
     used: set[str] = set()
     for name, entry in entries.items():

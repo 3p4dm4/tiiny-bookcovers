@@ -26,6 +26,7 @@ MONTserrat = "~/.fonts/Montserrat-Regular.ttf"
 
 SIZE_RE = re.compile(r"^(\d+):(\d+)$")
 MODEL_ID_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+GATEWAY_MODEL_RE = re.compile(r"^gateway:[A-Za-z0-9_.-]+$")  # fleet-gateway text model (gateway_client.py)
 PROPOSALS_PER_SAMPLE = 5  # templates/ideas.md asks for FIVE cover proposals per sample
 SLUG_RE = re.compile(r"^[a-z0-9_]+$")
 
@@ -144,7 +145,8 @@ def validate(merged: dict[str, Any]) -> list[str]:
     v += _check("".join(book["title_parts"]).replace(" ", "") == book["title"].replace(" ", "") if book["title_parts"] else True,
                 "book.title_parts: joined parts must rebuild book.title")
     for role, model_id in models.items():
-        v += _check(bool(MODEL_ID_RE.match(str(model_id))), f"models.{role}: '{model_id}' is not org/name")
+        v += _check(bool(MODEL_ID_RE.match(str(model_id)) or GATEWAY_MODEL_RE.match(str(model_id))),
+                    f"models.{role}: '{model_id}' is not org/name nor gateway:<model>")
     size = SIZE_RE.match(str(image["size"]))
     if size:
         w, h = int(size.group(1)), int(size.group(2))

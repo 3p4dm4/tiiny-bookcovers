@@ -10,6 +10,7 @@ from rich.console import Console
 
 from tiiny_covers import __version__, pipeline, state
 from tiiny_covers.config import BookConfig
+from tiiny_covers.gateway_client import GatewayClient, RouterClient
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.tiiny_client import RunContext, TiinyClient
 
@@ -46,7 +47,7 @@ def _root(version: bool = typer.Option(False, "--version", callback=_version_cal
 
 
 def _context(config: BookConfig, dry_run: bool, offline: bool) -> RunContext:
-    client = None if offline else TiinyClient()
+    client = None if offline else RouterClient(TiinyClient(), GatewayClient())
     return RunContext(client, config.call_timeout, dry_run, log=console.log)
 
 

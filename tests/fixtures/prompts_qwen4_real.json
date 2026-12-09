@@ -1,0 +1,42 @@
+{
+ "I1_glass_of_red_wine_as_moon": {
+  "prompt": "Flat two-pass illustration, crisp outlines, no perspective: one wine glass filled to the brim, isolated at the exact centre of a plain midnight-blue field, the wine surface a single straight, sharp horizontal line. On the upper outer wall of the glass, three or four separate warm ochre droplets. Milky white highlights, wine-red body, nothing else in the field. No table, no bottle, no hands, no cast shadow. The upper third of the field stays completely flat and empty. no text.",
+  "words": 80,
+  "idea": "Il bicchiere-luna",
+  "concept": "campo notturno pieno; nel centro geometrico una sola sagoma di bicchiere dal vino colmo, il cui livello del liquido è una linea retta e netta; sulla parete esterna del bicchiere, in alto, tre-quattro gocce isolate di colore caldo. Nessun tavolo, nessuna bottiglia, nessuna mano. Terzo superiore vuoto: è il fondo su cui poggia il titolo.",
+  "citation": "riconosco che il bicchiere stracolmo di vino, colpito da una flebile luce proveniente dal filo con la lampadina, è la luna che avevo visto",
+  "page": 8,
+  "persona": "art_director",
+  "enlarged": false
+ },
+ "L1_worn_coin_with_hand_drawn_circle": {
+  "prompt": "Botanical-plate exactness reduced to two values, thin contour and fine cross-hatching like an old engraving: a single worn coin seen face-on, resting low in the centre of a plain midnight-blue field. The rim is slightly irregular; on its face only one hand-drawn circle and one small notch, nothing more. Dusty pale blue hatching models the relief, off-white strokes catch the light. Upper third of the field left flat and unbroken. no text.",
+  "words": 72,
+  "idea": "La moneta",
+  "concept": "un solo oggetto tondo, appoggiato nel centro-basso del campo: una moneta usata vista di faccia, bordo lievemente irregolare, su cui si legge solo una circonferenza tracciata a mano e una tacca; niente barca a vela, niente runa, nessuna scritta leggibile. Terzo superiore vuoto.",
+  "citation": "Mi porge la moneta usata per tracciare la circonferenza dicendomi semplicemente di stringerla tra le mani per ricordarmi di lui",
+  "page": 68,
+  "persona": "art_director",
+  "enlarged": false
+ },
+ "L2_ink_strokes_across_the_field": {
+  "prompt": "Hand-drawn ink on rough paper, grain visible, no digital smoothing: one single line of thick, irregular capital strokes crossing the whole width of a plain midnight-blue field low in the composition, brush pressure uneven, edges slightly bleeding. Beneath that line, four smaller separate strokes set apart, one accented in brick red, the rest chalk white. No other mark, no object. The upper third stays flat and empty. no text.",
+  "words": 69,
+  "idea": "La parola scritta",
+  "concept": "campo notturno; nel basso, una riga sola di scritta a mano in maiuscolo, tracciata con un tratto spesso e irregolare, che attraversa il campo per tutta la sua larghezza; sotto la riga, quattro lettere staccate e più piccole, come se qualcuno avessecontinua a dividere la parola. Nessun altro oggetto. Il titolo sta nella banda alta, su campo pulito.",
+  "citation": "Leggo la parola re, poi are. Are, ere, ire.",
+  "page": 9,
+  "persona": "art_director",
+  "enlarged": false
+ },
+ "L3_wax_running_to_a_thumb": {
+  "prompt": "Thick oil paint on panel, one light source only: a single tall, slim lit candle seen three-quarters, standing low in the centre of a plain midnight-blue field. Melted wax runs down its flank in a glossy ridge and stops on one lone thumb. The flame is a soft warm amber halo with one small point of lac red; lead-white highlights, black-green shadows. No table, no other object. Upper third flat and empty. no text.",
+  "words": 74,
+  "idea": "La cera sul pollice",
+  "concept": "campo notturno; nel centro-basso una sola candela accesa, vista di tre quarti, alta e sottile, con la cera liquefatta che scende lungo il fianco e si ferma su un pollice; la fiamma è un alone caldo e niente altro. Nessun tavolino, nessuna lettera, nessuna mano oltre il pollice.",
+  "citation": "La cera, liquefatta dalla fiamma della candela, percorre lentamente la sua lunghezza fermandosi sul pollice della mia mano destra.",
+  "page": 40,
+  "persona": "art_director",
+  "enlarged": false
+ }
+}

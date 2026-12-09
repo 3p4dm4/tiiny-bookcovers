@@ -13,6 +13,7 @@ from typing import Callable
 
 from tiiny_covers import compose, extract, gallery, ideas, prompts, render, research, state, verify
 from tiiny_covers.config import BookConfig
+from tiiny_covers.gateway_client import gateway_health, gateway_url, is_gateway
 from tiiny_covers.paths import BookPaths
 from tiiny_covers.state import Entry, Record
 from tiiny_covers.tiiny_client import (CANNOT_LOAD, MISSING, NOT_RUNNING, RUNNING, TiinyClient, TiinyError, build_load_cmd, format_cmd)
@@ -21,6 +22,7 @@ EXIT_OK, EXIT_FAILED, EXIT_NOT_READY = 0, 1, 2
 UNREACHABLE = "unreachable"
 ENTRY_ERR = (TiinyError, FileNotFoundError, ValueError, OSError, state.StateError)  # what a step may raise; anything else is a bug
 VERSION = {name: 1 for name in ("extract", "research", "ideas", "prompts", "render", "compose", "verify", "gallery")}  # bump a step when its code or template changes
+VERSION["prompts"] = 2  # 2: the model must not use lettering vocabulary inside a prompt (gateway run 2026-12-09: «La parola scritta» kept producing banned words)
 VERSION["gallery"] = 4  # 2: cards reflow at 320 px; 3: long unbreakable words wrap in cards; 4: visual QC badge per card (ui-review 2026-12-02)
 
 
@@ -88,6 +90,10 @@ def readiness(spec: StepSpec, config: BookConfig, client: TiinyClient | None, dr
     if spec.model_role is None:
         return Readiness(spec.name, None, "not needed", "proceeds")
     model = config.model(spec.model_role)
+    if is_gateway(model):
+        ok = gateway_health()
+        return Readiness(spec.name, model, RUNNING if ok else UNREACHABLE,
+                         "gateway model: no device NPU needed" if ok else f"gateway not answering: check `{gateway_url()}/health`")
     if client is None:
         return Readiness(spec.name, model, UNREACHABLE, "no device connection: check `tiiny status`")
     try:
