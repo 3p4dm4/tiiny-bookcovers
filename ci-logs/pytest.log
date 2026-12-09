@@ -1,0 +1,1630 @@
+..F.FEEEEEEEEE..F..........................EEEEEEEEEE.EFFFF............. [ 49%]
+..EFFFFFFFFFF....EFFFFEEE.FF..........................................EE [ 99%]
+E                                                                        [100%]
+==================================== ERRORS ====================================
+________ ERROR at setup of test_enlarge_leaves_a_flat_render_untouched _________
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_enlarge_leaves_a_flat_ren0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_enlarge_leaves_a_flat_ren0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_____ ERROR at setup of test_enlarge_grows_the_motif_below_the_title_band ______
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_enlarge_grows_the_motif_b0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_enlarge_grows_the_motif_b0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+______ ERROR at setup of test_enlarge_refuses_a_render_of_the_wrong_size _______
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_enlarge_refuses_a_render_0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_enlarge_refuses_a_render_0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____ ERROR at setup of test_typeset_uses_the_dark_palette_on_a_night_ground ____
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_typeset_uses_the_dark_pal0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_typeset_uses_the_dark_pal0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____ ERROR at setup of test_typeset_draws_the_author_uppercase_and_tracked _____
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_typeset_draws_the_author_0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_typeset_draws_the_author_0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+__________ ERROR at setup of test_compose_cover_typesets_every_render __________
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_compose_cover_typesets_ev0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_compose_cover_typesets_ev0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+________ ERROR at setup of test_run_builds_every_cover_and_both_sheets _________
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_builds_every_cover_an0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_builds_every_cover_an0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_________ ERROR at setup of test_run_without_renders_is_an_input_error _________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_without_renders_is_an0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_without_renders_is_an0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+___________ ERROR at setup of test_validate_reports_missing_outputs ____________
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_missing_0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_missing_0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+________ ERROR at setup of test_run_extracts_every_page_with_its_marker ________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_extracts_every_page_w0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_extracts_every_page_w0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____________ ERROR at setup of test_validate_flags_marker_mismatch _____________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_flags_marker_mis0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_flags_marker_mis0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_____________ ERROR at setup of test_validate_flags_a_scanned_pdf ______________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_flags_a_scanned_0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_flags_a_scanned_0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____________ ERROR at setup of test_validate_flags_missing_outputs _____________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_flags_missing_ou0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_flags_missing_ou0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+__________ ERROR at setup of test_context_has_cards_chips_and_sheets ___________
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_context_has_cards_chips_a0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_context_has_cards_chips_a0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____ ERROR at setup of test_render_escapes_book_text_and_links_every_cover _____
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_render_escapes_book_text_0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_render_escapes_book_text_0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+______________ ERROR at setup of test_empty_state_without_covers _______________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_empty_state_without_cover0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_empty_state_without_cover0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ ERROR at setup of test_run_writes_the_page_and_validate_is_clean_including_ui_check _
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_writes_the_page_and_v0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_writes_the_page_and_v0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ ERROR at setup of test_validate_catches_a_missing_page_an_unlinked_cover_and_a_raw_color _
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_catches_a_missin0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_catches_a_missin0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+___ ERROR at setup of test_cards_show_the_visual_qc_verdict_when_verify_ran ____
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_cards_show_the_visual_qc_0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_cards_show_the_visual_qc_0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ ERROR at setup of test_build_prompt_inlines_short_text_and_attaches_long_text _
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_build_prompt_inlines_shor0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_build_prompt_inlines_shor0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+__________ ERROR at setup of test_readiness_states_and_their_actions ___________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_readiness_states_and_thei0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_readiness_states_and_thei0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____ ERROR at setup of test_build_prompt_lists_the_proposals_and_the_rules _____
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_build_prompt_lists_the_pr0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_build_prompt_lists_the_pr0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_____ ERROR at setup of test_plan_skips_renders_on_disk_unless_asked_again _____
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_plan_skips_renders_on_dis0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_plan_skips_renders_on_dis0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+___________ ERROR at setup of test_run_renders_only_the_missing_ones ___________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_renders_only_the_miss0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_renders_only_the_miss0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_____ ERROR at setup of test_validate_reports_missing_blank_and_wrong_size _____
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_missing_2/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_missing_2/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ ERROR at setup of test_assess_accepts_the_expected_text_and_flags_title_numbers_and_english _
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_assess_accepts_the_expect0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_assess_accepts_the_expect0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ ERROR at setup of test_real_transcriptions_of_the_fixture_book_get_precise_verdicts _
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_real_transcriptions_of_th0/data/test_book'))
+
+    @pytest.fixture
+    def config(book: BookPaths) -> BookConfig:
+>       return BookConfig.load(book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_real_transcriptions_of_th0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ ERROR at setup of test_run_reads_every_cover_writes_qc_json_and_validate_checks_completeness _
+
+render_book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_reads_every_cover_wri0/data/render_book'))
+
+    @pytest.fixture
+    def real_config(render_book: BookPaths) -> BookConfig:
+        """Config whose fonts Pillow can load (lives in the render_book directory)."""
+>       return BookConfig.load(render_book.config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/conftest.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_reads_every_cover_wri0/data/render_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+=================================== FAILURES ===================================
+_________________ test_run_offline_dry_run_and_real_then_audit _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_offline_dry_run_and_r0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_run_offline_dry_run_and_real_then_audit(tmp_path, real_font):
+        book = _book(tmp_path, real_font)
+        result = runner.invoke(cli.app, ["run", str(book.root), "--offline", "--dry-run"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: invalid book.toml:
+E           sheets.label_font: font not found
+E           tools.ui_check: ui_check.py not found
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_cli.py:46: AssertionError
+______________________________ test_step_and_redo ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_step_and_redo0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x773482ffca10>
+
+    def test_step_and_redo(tmp_path, real_font, monkeypatch):
+        book = _book(tmp_path, real_font)
+        calls: list = []
+        monkeypatch.setattr(cli, "TiinyClient", lambda: __import__("conftest").FakeClient())
+        assert runner.invoke(cli.app, ["step", str(book.root), "gallery"]).exit_code == 2  # no covers yet: not ready
+        result = runner.invoke(cli.app, ["step", str(book.root), "compose"])
+>       assert result.exit_code == 0 and book.cover("D1_finestra_accesa").is_file()
+E       assert (2 == 0)
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_cli.py:77: AssertionError
+________________ test_minimal_book_loads_and_has_no_violations _________________
+
+book = BookPaths(root=PosixPath('/tmp/pytest-of-runner/pytest-0/test_minimal_book_loads_and_ha0/data/test_book'))
+
+    def test_minimal_book_loads_and_has_no_violations(book):
+>       cfg = BookConfig.load(book.config)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_config.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_minimal_book_loads_and_ha0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____________ test_run_verifies_citations_and_drops_the_invented_one ____________
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482079080>
+make_ctx = <function make_ctx.<locals>.make at 0x773482079120>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_verifies_citations_an0/Font.ttf')
+
+    def test_run_verifies_citations_and_drops_the_invented_one(make_book, make_ctx, font_file):
+>       book, config = _book(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ideas.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ideas.py:48: in _book
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_verifies_citations_an0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____________________ test_run_writes_one_answer_per_sample _____________________
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482078b80>
+make_ctx = <function make_ctx.<locals>.make at 0x773482079d00>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_writes_one_answer_per0/Font.ttf')
+
+    def test_run_writes_one_answer_per_sample(make_book, make_ctx, font_file):
+>       book, config = _book(make_book, font_file, "\n[ideas]\npersonas = [\"illustrator\"]\nsamples = 2\nmin_proposals = 1\n")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ideas.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ideas.py:48: in _book
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_writes_one_answer_per0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+____ test_validate_reports_missing_files_too_few_proposals_and_no_verified _____
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482079300>
+make_ctx = <function make_ctx.<locals>.make at 0x7734820799e0>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_missing_1/Font.ttf')
+
+    def test_validate_reports_missing_files_too_few_proposals_and_no_verified(make_book, make_ctx, font_file):
+>       book, config = _book(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ideas.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ideas.py:48: in _book
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_missing_1/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_________ test_a_malformed_citations_file_is_a_problem_not_a_traceback _________
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482079da0>
+make_ctx = <function make_ctx.<locals>.make at 0x773482079bc0>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_a_malformed_citations_fil0/Font.ttf')
+
+    def test_a_malformed_citations_file_is_a_problem_not_a_traceback(make_book, make_ctx, font_file):
+>       book, config = _book(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ideas.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_ideas.py:48: in _book
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_a_malformed_citations_fil0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ test_offline_run_executes_composes_and_galleries_then_skips_unchanged_steps __
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_offline_run_executes_comp0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_offline_run_executes_composes_and_galleries_then_skips_unchanged_steps(tmp_path, real_font):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_offline_run_executes_comp0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+________ test_a_violation_stops_the_run_and_downstream_steps_never_run _________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_a_violation_stops_the_run0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7734820e27e0>
+
+    def test_a_violation_stops_the_run_and_downstream_steps_never_run(tmp_path, real_font, monkeypatch):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_a_violation_stops_the_run0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+________ test_a_validator_that_breaks_is_one_violation_not_a_traceback _________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_a_validator_that_breaks_i0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7734820e10d0>
+
+    def test_a_validator_that_breaks_is_one_violation_not_a_traceback(tmp_path, real_font, monkeypatch):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_a_validator_that_breaks_i0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ test_missing_input_stops_with_exit_2_and_an_exception_in_a_step_is_recorded_as_error _
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_missing_input_stops_with_0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_missing_input_stops_with_exit_2_and_an_exception_in_a_step_is_recorded_as_error(tmp_path, real_font):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_missing_input_stops_with_0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_________ test_budget_caps_the_call_timeout_and_an_overrun_is_recorded _________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_budget_caps_the_call_time0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77348207d730>
+
+    def test_budget_caps_the_call_timeout_and_an_overrun_is_recorded(tmp_path, real_font, monkeypatch):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_budget_caps_the_call_time0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ test_dry_run_printes_every_phase_and_the_planned_commands_without_touching_state _
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_dry_run_printes_every_pha0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_dry_run_printes_every_phase_and_the_planned_commands_without_touching_state(tmp_path, real_font):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_dry_run_printes_every_pha0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ test_dry_run_with_the_vlm_loaded_plans_every_phase_even_before_research_ran __
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_dry_run_with_the_vlm_load0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_dry_run_with_the_vlm_loaded_plans_every_phase_even_before_research_ran(tmp_path, real_font):
+        """Regression (S002 T2, real device 2026-12-03): with the VLM loaded the dry-run reached prompts.plan, which
+        read ideas/citations.json without a guard and crashed on a book whose research had not run."""
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_dry_run_with_the_vlm_load0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ test_real_run_loads_a_stopped_model_once_and_stops_with_exit_2_when_it_cannot _
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_real_run_loads_a_stopped_0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_real_run_loads_a_stopped_model_once_and_stops_with_exit_2_when_it_cannot(tmp_path, real_font):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:142: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_real_run_loads_a_stopped_0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_____________________________ test_redo_and_report _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_redo_and_report0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_redo_and_report(tmp_path, real_font):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_redo_and_report0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+______________ test_unknown_steps_and_invalid_config_fail_cleanly ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_unknown_steps_and_invalid0')
+real_font = PosixPath('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
+
+    def test_unknown_steps_and_invalid_config_fail_cleanly(tmp_path, real_font):
+>       book, config = _prepared(tmp_path, real_font)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline.py:26: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_unknown_steps_and_invalid0/data/pipe_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+___________ test_run_parses_makes_names_unique_and_keeps_provenance ____________
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482099a80>
+make_ctx = <function make_ctx.<locals>.make at 0x773482099d00>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_parses_makes_names_un0/Font.ttf')
+
+    def test_run_parses_makes_names_unique_and_keeps_provenance(make_book, make_ctx, font_file):
+>       book, config = _prepared(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompts.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_prompts.py:33: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_parses_makes_names_un0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_ test_blocks_resolve_to_proposals_by_initial_and_position_and_unknown_ones_are_dropped _
+
+make_book = <function make_book.<locals>.<lambda> at 0x77348209ab60>
+make_ctx = <function make_ctx.<locals>.make at 0x77348209aca0>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_blocks_resolve_to_proposa0/Font.ttf')
+
+    def test_blocks_resolve_to_proposals_by_initial_and_position_and_unknown_ones_are_dropped(make_book, make_ctx, font_file):
+        book = make_book(MINIMAL_TOML.format(font=font_file) + "\n[ideas]\nmin_proposals = 2\n")
+        book.ensure_dirs()
+        book.citations.write_text(json.dumps({"verified": TWO_G, "dropped": [], "checks": []}), encoding="utf-8")
+>       config = BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompts.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_blocks_resolve_to_proposa0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+__________ test_validate_reports_a_missing_prompt_and_rule_violations __________
+
+make_book = <function make_book.<locals>.<lambda> at 0x77348209ac00>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_a_missin0/Font.ttf')
+
+    def test_validate_reports_a_missing_prompt_and_rule_violations(make_book, font_file):
+>       book, config = _prepared(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompts.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_prompts.py:33: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_a_missin0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_________________ test_validate_demands_one_to_one_provenance __________________
+
+make_book = <function make_book.<locals>.<lambda> at 0x77348209b100>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_demands_one_to_o0/Font.ttf')
+
+    def test_validate_demands_one_to_one_provenance(make_book, font_file):
+>       book, config = _prepared(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_prompts.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_prompts.py:33: in _prepared
+    return book, BookConfig.load(book.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_demands_one_to_o0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+______________ test_run_downloads_builds_sheets_and_asks_the_vlm _______________
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482031da0>
+make_ctx = <function make_ctx.<locals>.make at 0x773482031ee0>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_downloads_builds_shee0/Font.ttf')
+
+    def test_run_downloads_builds_sheets_and_asks_the_vlm(make_book, make_ctx, font_file):
+>       book, config = _book(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research.py:20: in _book
+    return root, BookConfig.load(root.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_run_downloads_builds_shee0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+_______________________ test_validate_reports_every_gap ________________________
+
+make_book = <function make_book.<locals>.<lambda> at 0x773482032480>
+make_ctx = <function make_ctx.<locals>.make at 0x773482032700>
+font_file = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_every_ga0/Font.ttf')
+
+    def test_validate_reports_every_gap(make_book, make_ctx, font_file):
+>       book, config = _book(make_book, font_file)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_research.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_research.py:20: in _book
+    return root, BookConfig.load(root.config)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'tiiny_covers.config.BookConfig'>
+path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_validate_reports_every_ga0/data/test_book/book.toml')
+
+    @classmethod
+    def load(cls, path: Path) -> "BookConfig":
+        raw = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        cfg = cls(merge_defaults(raw))
+        problems = cfg.validate()
+        if problems:
+>           raise ValueError("invalid book.toml:\n  " + "\n  ".join(problems))
+E           ValueError: invalid book.toml:
+E             sheets.label_font: font not found
+E             tools.ui_check: ui_check.py not found
+
+src/tiiny_covers/config.py:199: ValueError
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_run_offline_dry_run_and_real_then_audit - AssertionError: invalid book.toml:
+    sheets.label_font: font not found
+    tools.ui_check: ui_check.py not found
+  
+assert 2 == 0
+ +  where 2 = <Result SystemExit(2)>.exit_code
+FAILED tests/test_cli.py::test_step_and_redo - assert (2 == 0)
+ +  where 2 = <Result SystemExit(2)>.exit_code
+FAILED tests/test_config.py::test_minimal_book_loads_and_has_no_violations - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_ideas.py::test_run_verifies_citations_and_drops_the_invented_one - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_ideas.py::test_run_writes_one_answer_per_sample - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_ideas.py::test_validate_reports_missing_files_too_few_proposals_and_no_verified - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_ideas.py::test_a_malformed_citations_file_is_a_problem_not_a_traceback - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_offline_run_executes_composes_and_galleries_then_skips_unchanged_steps - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_a_violation_stops_the_run_and_downstream_steps_never_run - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_a_validator_that_breaks_is_one_violation_not_a_traceback - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_missing_input_stops_with_exit_2_and_an_exception_in_a_step_is_recorded_as_error - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_budget_caps_the_call_timeout_and_an_overrun_is_recorded - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_dry_run_printes_every_phase_and_the_planned_commands_without_touching_state - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_dry_run_with_the_vlm_loaded_plans_every_phase_even_before_research_ran - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_real_run_loads_a_stopped_model_once_and_stops_with_exit_2_when_it_cannot - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_redo_and_report - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_pipeline.py::test_unknown_steps_and_invalid_config_fail_cleanly - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_prompts.py::test_run_parses_makes_names_unique_and_keeps_provenance - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_prompts.py::test_blocks_resolve_to_proposals_by_initial_and_position_and_unknown_ones_are_dropped - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_prompts.py::test_validate_reports_a_missing_prompt_and_rule_violations - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_prompts.py::test_validate_demands_one_to_one_provenance - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_research.py::test_run_downloads_builds_sheets_and_asks_the_vlm - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+FAILED tests/test_research.py::test_validate_reports_every_gap - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_enlarge_leaves_a_flat_render_untouched - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_enlarge_grows_the_motif_below_the_title_band - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_enlarge_refuses_a_render_of_the_wrong_size - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_typeset_uses_the_dark_palette_on_a_night_ground - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_typeset_draws_the_author_uppercase_and_tracked - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_compose_cover_typesets_every_render - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_run_builds_every_cover_and_both_sheets - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_run_without_renders_is_an_input_error - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_compose.py::test_validate_reports_missing_outputs - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_extract.py::test_run_extracts_every_page_with_its_marker - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_extract.py::test_validate_flags_marker_mismatch - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_extract.py::test_validate_flags_a_scanned_pdf - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_extract.py::test_validate_flags_missing_outputs - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_gallery.py::test_context_has_cards_chips_and_sheets - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_gallery.py::test_render_escapes_book_text_and_links_every_cover - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_gallery.py::test_empty_state_without_covers - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_gallery.py::test_run_writes_the_page_and_validate_is_clean_including_ui_check - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_gallery.py::test_validate_catches_a_missing_page_an_unlinked_cover_and_a_raw_color - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_gallery.py::test_cards_show_the_visual_qc_verdict_when_verify_ran - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_ideas.py::test_build_prompt_inlines_short_text_and_attaches_long_text - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_pipeline.py::test_readiness_states_and_their_actions - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_prompts.py::test_build_prompt_lists_the_proposals_and_the_rules - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_render.py::test_plan_skips_renders_on_disk_unless_asked_again - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_render.py::test_run_renders_only_the_missing_ones - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_render.py::test_validate_reports_missing_blank_and_wrong_size - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_verify.py::test_assess_accepts_the_expected_text_and_flags_title_numbers_and_english - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_verify.py::test_real_transcriptions_of_the_fixture_book_get_precise_verdicts - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+ERROR tests/test_verify.py::test_run_reads_every_cover_writes_qc_json_and_validate_checks_completeness - ValueError: invalid book.toml:
+  sheets.label_font: font not found
+  tools.ui_check: ui_check.py not found
+23 failed, 94 passed, 1 warning, 28 errors in 1.91s
