@@ -9,12 +9,12 @@ composes — all text, vision and image generation runs on the Tiiny device.
 
 ![Cover proposals gallery](assets/gallery_screenshot.png)
 
-**[Live demo →](https://3p4dm4.github.io/tiiny-covers/)** — a real 12-cover gallery for *Cenere e sole*
+**[Live demo →](https://3p4dm4.github.io/tiiny-bookcovers/)** — a real 12-cover gallery for *Cenere e sole*
 (single self-contained HTML file, no server).
 
 | | |
 |---|---|
-| CI | [![tests](https://github.com/3p4dm4/tiiny-covers/actions/workflows/ci.yml/badge.svg)](https://github.com/3p4dm4/tiiny-covers/actions/workflows/ci.yml) |
+| CI | [![tests](https://github.com/3p4dm4/tiiny-bookcovers/actions/workflows/ci.yml/badge.svg)](https://github.com/3p4dm4/tiiny-bookcovers/actions/workflows/ci.yml) |
 | Python | 3.12+ |
 | Device | Tiiny Pocket (any local model set) |
 | License | MIT |
