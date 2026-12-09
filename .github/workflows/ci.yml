@@ -29,4 +29,16 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           tail -60 pytest.log >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+          { echo "python: $(python3 -V)"; echo "os: $(. /etc/os-release && echo $PRETTY_NAME)"; } > env.log
+          cat pytest.log env.log > ci_diag.log
+          echo "diag bytes: $(wc -c < ci_diag.log)" >> "$GITHUB_STEP_SUMMARY"
           exit "$ec"
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-diag
+          path: |
+            pytest.log
+            env.log
+            ci_diag.log
