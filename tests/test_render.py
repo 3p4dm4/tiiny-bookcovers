@@ -22,7 +22,7 @@ def test_plan_skips_renders_on_disk_unless_asked_again(book, config):
     assert render.pending(book) == [("L1_bicchiere_notte", "a glass")]
     assert render.pending(book, ("D1_finestra_accesa",)) == [("D1_finestra_accesa", "a window"), ("L1_bicchiere_notte", "a glass")]
     planned = render.plan(book, config)
-    assert planned == [f"tiiny run image -p '<prompt: 7 chars>' -m {config.model('image')} -o {book.render('L1_bicchiere_notte')} --size 832x1280 --steps 9"]
+    assert planned == [f"tiiny run image -p '<prompt: 7 chars>' -m {config.model('image')} -o {book.render('L1_bicchiere_notte')} --size 832:1280 --steps 9"]
 
 
 def test_run_renders_only_the_missing_ones(book, config, make_ctx):

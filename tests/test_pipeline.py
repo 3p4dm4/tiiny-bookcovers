@@ -164,6 +164,10 @@ def test_redo_and_report(tmp_path, real_font):
     assert [c[2] for c in fake.calls if c[0] == "image"] == [book.render("L1_bicchiere_notte")]
     rows = pipeline.report(book).splitlines()
     assert rows[0].startswith("| # | step |") and len(rows) == 2 + len(state.load(book)) and "| render | ok |" in rows[-3]
+    # redo after a green render: the step cache must not swallow it (real-run bug 2026-12-09: redo was a silent no-op)
+    fake2 = FakeClient()
+    code, _ = pipeline.redo(book, config, RunContext(fake2, 0, False, log=lambda _: None), ("L1_bicchiere_notte",), out=_lines().append)
+    assert code == pipeline.EXIT_OK and [c[2] for c in fake2.calls if c[0] == "image"] == [book.render("L1_bicchiere_notte")]  # exactly the named cover, again
 
 
 def test_unknown_steps_and_invalid_config_fail_cleanly(tmp_path, real_font):

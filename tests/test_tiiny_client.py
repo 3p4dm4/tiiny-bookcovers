@@ -123,6 +123,8 @@ def test_unload_suggestions_pairs_when_no_single_model_suffices():
 def test_builders_emit_the_observed_cli_flags():
     image = tc.build_image_cmd("a cup", Path("renders/x.png"), ZIMAGE, "832:1280", 9)
     assert image == ["tiiny", "run", "image", "-p", "a cup", "-m", ZIMAGE, "-o", "renders/x.png", "--size", "832:1280", "--steps", "9"]
+    # book.toml carries the human "832x1280"; the device CLI only speaks "832:1280" (real-run failure 2026-12-09)
+    assert tc.build_image_cmd("a cup", Path("r.png"), ZIMAGE, "832x1280", 9)[-4:] == ["--size", "832:1280", "--steps", "9"]
     run = tc.build_run_cmd("q", HUIHUI, system="s", files=[Path("text.txt")], thinking=True, thinking_depth="high")
     assert run == ["tiiny", "run", "-p", "q", "-m", HUIHUI, "-s", "s", "-f", "text.txt", "-t", "--thinking-depth", "high"]
     assert tc.build_load_cmd(HUIHUI) == ["tiiny", "load", HUIHUI] and tc.build_download_cmd(HUIHUI)[1] == "download"

@@ -193,7 +193,8 @@ def run(paths: BookPaths, config: BookConfig, ctx, steps: tuple[str, ...] = ORDE
             outcomes.append(Outcome(name, "planned", "; ".join(planned) or f"would run {name}" + note, rd.state))
             continue
         outputs = digests_of(paths, spec.produces)
-        if state.up_to_date(state.load(paths), name, inputs, outputs) and not _violations(spec, paths, config):
+        if not names and state.up_to_date(state.load(paths), name, inputs, outputs) and not _violations(spec, paths, config):
+            # `names` (redo) disables the step cache: the named covers must be re-rendered even when the step looks up to date
             out(f"  skipped: inputs unchanged, outputs valid")
             outcomes.append(Outcome(name, state.STATUS_SKIPPED, "inputs unchanged, outputs valid", rd.state))
             continue

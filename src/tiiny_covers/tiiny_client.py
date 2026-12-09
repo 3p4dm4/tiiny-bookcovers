@@ -178,7 +178,8 @@ def build_download_cmd(model_id: str) -> list[str]:
 
 
 def build_image_cmd(prompt: str, output: Path, model: str, size: str, steps: int) -> list[str]:
-    return [TIINY, "run", "image", "-p", prompt, "-m", model, "-o", str(output), "--size", size, "--steps", str(steps)]
+    # the device CLI wants the W:H colon form; book.toml carries the human WxH form — normalized here, at the only boundary that talks to the device
+    return [TIINY, "run", "image", "-p", prompt, "-m", model, "-o", str(output), "--size", size.replace("x", ":"), "--steps", str(steps)]
 
 
 def build_run_cmd(prompt: str, model: str, system: str | None = None, files: list[Path] | None = None,
