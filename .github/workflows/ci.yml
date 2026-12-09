@@ -8,40 +8,12 @@ on:
 jobs:
   pytest:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install
-        continue-on-error: true
-        run: pip install -e ".[test]" 2>&1 | tail -30 | tee install.log
+        run: pip install -e ".[test]"
       - name: Test
-        run: |
-          ec=0
-          pytest -q > pytest.log 2>&1 || ec=$?
-          echo "## CI diagnostics" >> "$GITHUB_STEP_SUMMARY"
-          echo "### install (tail)" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -25 install.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo "### pytest (tail)" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          tail -60 pytest.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          { echo "python: $(python3 -V)"; echo "os: $(. /etc/os-release && echo $PRETTY_NAME)"; } > env.log
-          cat pytest.log env.log > ci_diag.log
-          echo "diag bytes: $(wc -c < ci_diag.log)" >> "$GITHUB_STEP_SUMMARY"
-          exit "$ec"
-      - name: Publish diagnostics
-        if: failure()
-        run: |
-          git config user.email "ci@tiiny-bookcovers.local" && git config user.name "ci-diag"
-          mkdir -p ci-logs && cp pytest.log env.log ci-logs/ 2>/dev/null
-          git add -f ci-logs
-          git commit -m "ci: failure log [skip ci]"
-          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pytest -q
