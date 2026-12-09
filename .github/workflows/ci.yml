@@ -18,8 +18,8 @@ jobs:
         run: pip install -e ".[test]" 2>&1 | tail -30 | tee install.log
       - name: Test
         run: |
-          pytest -q > pytest.log 2>&1
-          ec=$?
+          ec=0
+          pytest -q > pytest.log 2>&1 || ec=$?
           echo "## CI diagnostics" >> "$GITHUB_STEP_SUMMARY"
           echo "### install (tail)" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
